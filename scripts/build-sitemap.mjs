@@ -41,6 +41,7 @@ const pages = [
   ...services.map((s) => [`/services/${s}`, 0.8, "monthly", [], true]),
   ["/atelier", 0.7, "monthly", [], true],
   ["/start-project", 0.6, "yearly", [], true],
+  ["/kendin-yap", 0.6, "monthly", [], false],
   ["/blog", 0.7, "weekly", [], false],
   ...blog.posts.map((p) => [`/blog/${p.slug}`, 0.6, "monthly", [], false]),
 ];

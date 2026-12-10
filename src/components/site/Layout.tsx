@@ -101,6 +101,9 @@ function Footer({ lang }: { lang: Language }) {
           <Link to={localePath(lang, "/start-project")} className={link}>
             {nav.startProject}
           </Link>
+          <Link to="/kendin-yap" className={link}>
+            {nav.diy}
+          </Link>
         </nav>
         <div className="flex flex-col gap-2 text-[0.9375rem] md:col-span-4">
           <p className="eyebrow mb-2">{t.reach}</p>

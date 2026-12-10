@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AtelierRouteImport } from './routes/atelier'
+import { Route as KendinYapRouteImport } from './routes/kendin-yap'
 import { Route as StartProjectRouteImport } from './routes/start-project'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
@@ -42,6 +43,11 @@ const IndexRoute = IndexRouteImport.update({
 const AtelierRoute = AtelierRouteImport.update({
   id: '/atelier',
   path: '/atelier',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KendinYapRoute = KendinYapRouteImport.update({
+  id: '/kendin-yap',
+  path: '/kendin-yap',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StartProjectRoute = StartProjectRouteImport.update({
@@ -158,6 +164,7 @@ const TrWorkSlugRoute = TrWorkSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/atelier': typeof AtelierRoute
+  '/kendin-yap': typeof KendinYapRoute
   '/start-project': typeof StartProjectRoute
   '/store': typeof StoreRoute
   '/api/contact': typeof ApiContactRoute
@@ -184,6 +191,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/atelier': typeof AtelierRoute
+  '/kendin-yap': typeof KendinYapRoute
   '/start-project': typeof StartProjectRoute
   '/store': typeof StoreRoute
   '/api/contact': typeof ApiContactRoute
@@ -211,6 +219,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/atelier': typeof AtelierRoute
+  '/kendin-yap': typeof KendinYapRoute
   '/start-project': typeof StartProjectRoute
   '/store': typeof StoreRoute
   '/api/contact': typeof ApiContactRoute
@@ -239,6 +248,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/atelier'
+    | '/kendin-yap'
     | '/start-project'
     | '/store'
     | '/api/contact'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/atelier'
+    | '/kendin-yap'
     | '/start-project'
     | '/store'
     | '/api/contact'
@@ -291,6 +302,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/atelier'
+    | '/kendin-yap'
     | '/start-project'
     | '/store'
     | '/api/contact'
@@ -318,6 +330,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AtelierRoute: typeof AtelierRoute
+  KendinYapRoute: typeof KendinYapRoute
   StartProjectRoute: typeof StartProjectRoute
   StoreRoute: typeof StoreRoute
   ApiContactRoute: typeof ApiContactRoute
@@ -356,6 +369,13 @@ declare module '@tanstack/react-router' {
       path: '/atelier'
       fullPath: '/atelier'
       preLoaderRoute: typeof AtelierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kendin-yap': {
+      id: '/kendin-yap'
+      path: '/kendin-yap'
+      fullPath: '/kendin-yap'
+      preLoaderRoute: typeof KendinYapRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/start-project': {
@@ -518,6 +538,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AtelierRoute: AtelierRoute,
+  KendinYapRoute: KendinYapRoute,
   StartProjectRoute: StartProjectRoute,
   StoreRoute: StoreRoute,
   ApiContactRoute: ApiContactRoute,
