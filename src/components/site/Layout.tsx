@@ -139,18 +139,37 @@ function Footer({ lang }: { lang: Language }) {
           </Reveal>
         </Link>
       </div>
-      <div className="wrap eyebrow flex flex-wrap justify-between gap-3 border-t border-border py-6">
-        <span>© {new Date().getFullYear()} 100KRAFT</span>
+      <div className="wrap eyebrow flex flex-col items-center gap-4 border-t border-border py-6 text-center sm:flex-row sm:flex-wrap sm:justify-between sm:text-left">
+        <span>
+          © {new Date().getFullYear()} 100KRAFT ·{" "}
+          <a
+            href="https://grainzdigital.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            Grainz Digital
+          </a>
+        </span>
+        <a
+          href="https://www.varsakrehberi.com/isletme/100kraft"
+          rel="nofollow noopener"
+          target="_blank"
+          title="100KRAFT · Varsak Rehberi"
+          className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+        >
+          <img
+            src="/varsak-rehberi-rozet.png"
+            alt="Varsak Rehberi'nde"
+            width={20}
+            height={20}
+            loading="lazy"
+            className="h-5 w-5 rounded-full"
+          />
+          Varsak Rehberi
+        </a>
         <a href="#top" className="transition-colors hover:text-foreground">
           {t.top} ↑
-        </a>
-        <a
-          href="https://grainzdigital.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-foreground"
-        >
-          {t.by}
         </a>
       </div>
     </footer>
