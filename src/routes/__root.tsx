@@ -75,6 +75,10 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#f1eeea" },
+      {
+        name: "google-site-verification",
+        content: "Ppyjaz2wp6BpZ23k_gKUDsabwpb4nDjzzO_v7zsNtVU",
+      },
       { name: "author", content: "100KRAFT" },
       { property: "og:site_name", content: "100KRAFT" },
       { property: "og:image:width", content: "1200" },
