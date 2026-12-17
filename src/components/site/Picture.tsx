@@ -45,7 +45,7 @@ export function Picture({
         height={image.height}
         sizes={sizes}
         loading={priority ? "eager" : "lazy"}
-        decoding={priority ? "sync" : "async"}
+        decoding="async"
         fetchPriority={priority ? "high" : "auto"}
         className={cn("h-full w-full object-cover", imgClassName)}
       />

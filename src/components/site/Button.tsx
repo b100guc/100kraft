@@ -6,7 +6,7 @@ type Variant = "solid" | "outline" | "light";
 
 // On hover the fill rises from the bottom in steps, like layers going down on a print.
 const base =
-  "group/btn relative isolate inline-flex h-12 items-center justify-center gap-2 overflow-hidden px-6 text-[0.9375rem] font-medium transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:transition-transform before:duration-300 before:ease-[steps(6,end)] hover:before:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:before:transition-none [&>svg]:transition-transform [&>svg]:duration-300 hover:[&>svg]:translate-x-1";
+  "group/btn relative isolate inline-flex h-12 items-center justify-center gap-2 overflow-hidden px-6 text-[0.9375rem] font-medium transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:before:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:before:transition-none [&>svg]:transition-transform [&>svg]:duration-300 hover:[&>svg]:translate-x-1";
 
 const variants: Record<Variant, string> = {
   solid: "bg-foreground text-background before:bg-accent hover:text-accent-foreground",

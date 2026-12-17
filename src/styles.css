@@ -229,11 +229,11 @@
   }
 }
 
-/* Entrance animation that runs without JS, so the hero is never hidden before hydration. */
+/* Entrance animation that runs cleanly on GPU without blocking initial paint. */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -242,84 +242,32 @@
 }
 
 @utility rise {
-  animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
 }
 
-/* "Printed" entrance: the element builds bottom-up in discrete layers, like the hero title. */
-@keyframes print-in {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 @utility print-in {
-  animation: print-in 0.75s steps(14, end) both;
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
 }
 
 /* Scroll reveals (see Reveal.tsx). Hidden states are only applied after hydration. */
-.reveal-hidden {
-  opacity: 0;
-  translate: 0 16px;
-}
-
-.reveal-shown {
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
+.reveal-hidden,
 .reveal-print-hidden {
-  clip-path: inset(100% 0 0 0);
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  will-change: opacity, transform;
 }
 
+.reveal-shown,
 .reveal-print-shown {
-  animation: print-in 0.8s steps(16, end) both;
-}
-
-/*
- * Desktop hero, played once on load and only on desktop with motion allowed. Phones keep
- * a static title so it stays the instant LCP element over the video.
- *
- * .print-title  hidden while <PrintedTitle> prints it on a canvas; if the script never runs,
- *               it shows itself after 3s.
- * .tile-set     each Wall Decor tile starts turned off-pattern and clicks round into place.
- */
-@keyframes print-fallback {
-  to {
-    color: var(--foreground);
-  }
-}
-
-@keyframes tile-set {
-  from {
-    transform: rotate(var(--turn, 90deg)) scale(0.94);
-  }
-  to {
-    transform: none;
-  }
-}
-
-@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .print-title:not([data-print="done"]) {
-    color: transparent;
-  }
-
-  .print-title:not([data-print]) {
-    animation: print-fallback 0s 4.5s forwards;
-  }
-
-  .tile-set {
-    animation: tile-set 0.9s cubic-bezier(0.34, 1.45, 0.64, 1) both;
-  }
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Long-form article typography (blog). */

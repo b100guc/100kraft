@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
@@ -20,6 +20,7 @@ interface SceneContentProps {
     isDragging: boolean;
     targetYaw: number;
     targetPitch: number;
+    velocityYaw: number;
     pointerX: number;
     pointerY: number;
   }>;
@@ -35,11 +36,20 @@ function FurnitureAssembly({
   onReady,
 }: SceneContentProps) {
   const rootGroupRef = useRef<THREE.Group>(null);
-  const tileGroupRef = useRef<THREE.Group>(null);
-  const groutGroupRef = useRef<THREE.Group>(null);
-  const mdfGroupRef = useRef<THREE.Group>(null);
+  const tileMeshRef = useRef<THREE.InstancedMesh>(null);
+  const groutMeshRef = useRef<THREE.InstancedMesh>(null);
+  const mdfMeshRef = useRef<THREE.InstancedMesh>(null);
+
   const explodeValueRef = useRef(0);
+  const lastPaintedExRef = useRef(-1);
+  const modelScaleRef = useRef(1);
+  const prevModelRef = useRef<TableModelId>(model);
   const readyFiredRef = useRef(false);
+
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const targetTileColor = useMemo(() => new THREE.Color(), []);
+  const targetGroutColor = useMemo(() => new THREE.Color(), []);
+  const camTarget = useMemo(() => new THREE.Vector3(), []);
 
   const { camera, size } = useThree();
 
@@ -83,28 +93,30 @@ function FurnitureAssembly({
     };
   }, [kilnNormalMap]);
 
+  const initialFinish = useRef(finishSpec);
   const tileMaterial = useMemo(() => {
+    const spec = initialFinish.current;
     return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(finishSpec.tileColor),
-      roughness: finishSpec.roughness,
-      metalness: finishSpec.metalness,
-      clearcoat: finishSpec.clearcoat,
-      clearcoatRoughness: finishSpec.clearcoatRoughness,
+      color: new THREE.Color(spec.tileColor),
+      roughness: spec.roughness,
+      metalness: spec.metalness,
+      clearcoat: spec.clearcoat,
+      clearcoatRoughness: spec.clearcoatRoughness,
       reflectivity: 0.9,
       ior: 1.52,
       normalMap: kilnNormalMap,
-      normalScale: new THREE.Vector2(finishSpec.normalScale, finishSpec.normalScale),
+      normalScale: new THREE.Vector2(spec.normalScale, spec.normalScale),
       envMapIntensity: 1.35,
     });
-  }, [finishSpec, kilnNormalMap]);
+  }, [kilnNormalMap]);
 
   const groutMaterial = useMemo(() => {
     return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(finishSpec.groutColor),
+      color: new THREE.Color(initialFinish.current.groutColor),
       roughness: 0.94,
       metalness: 0.0,
     });
-  }, [finishSpec.groutColor]);
+  }, []);
 
   const mdfMaterial = useMemo(() => {
     return new THREE.MeshStandardMaterial({
@@ -122,6 +134,83 @@ function FurnitureAssembly({
     };
   }, [tileMaterial, groutMaterial, mdfMaterial]);
 
+  useEffect(() => {
+    if (prevModelRef.current !== model) {
+      prevModelRef.current = model;
+      modelScaleRef.current = 0.92;
+      dragStateRef.current.velocityYaw += 0.026;
+      lastPaintedExRef.current = -1;
+    }
+  }, [model, dragStateRef]);
+
+  const writeInstances = (ex: number) => {
+    const mdfMesh = mdfMeshRef.current;
+    const groutMesh = groutMeshRef.current;
+    const tileMesh = tileMeshRef.current;
+
+    if (mdfMesh) {
+      const mDist = ex * 0.04;
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(1);
+      for (let i = 0; i < buildData.voxels.length; i++) {
+        const v = buildData.voxels[i];
+        if (!v) continue;
+        dummy.position.set(
+          v.position[0] + v.radialDir[0] * mDist,
+          v.position[1] + v.radialDir[1] * mDist,
+          v.position[2] + v.radialDir[2] * mDist,
+        );
+        dummy.updateMatrix();
+        mdfMesh.setMatrixAt(i, dummy.matrix);
+      }
+      mdfMesh.instanceMatrix.needsUpdate = true;
+    }
+
+    if (groutMesh) {
+      const gDist = ex * 0.14;
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(1 - ex * 0.08);
+      for (let i = 0; i < buildData.voxels.length; i++) {
+        const v = buildData.voxels[i];
+        if (!v) continue;
+        dummy.position.set(
+          v.position[0] + v.radialDir[0] * gDist,
+          v.position[1] + v.radialDir[1] * gDist,
+          v.position[2] + v.radialDir[2] * gDist,
+        );
+        dummy.updateMatrix();
+        groutMesh.setMatrixAt(i, dummy.matrix);
+      }
+      groutMesh.instanceMatrix.needsUpdate = true;
+    }
+
+    if (tileMesh) {
+      const nDist = ex * (model === "y" ? 0.58 : 0.44);
+      const rDist = ex * (model === "y" ? 0.22 : 0.16);
+      dummy.scale.setScalar(1);
+      for (let i = 0; i < buildData.tiles.length; i++) {
+        const t = buildData.tiles[i];
+        if (!t) continue;
+        dummy.position.set(
+          t.position[0] + t.normal[0] * nDist + t.radialDir[0] * rDist,
+          t.position[1] + t.normal[1] * nDist + t.radialDir[1] * rDist,
+          t.position[2] + t.normal[2] * nDist + t.radialDir[2] * rDist,
+        );
+        dummy.rotation.set(t.rotation[0], t.rotation[1], t.rotation[2]);
+        dummy.updateMatrix();
+        tileMesh.setMatrixAt(i, dummy.matrix);
+      }
+      tileMesh.instanceMatrix.needsUpdate = true;
+    }
+
+    lastPaintedExRef.current = ex;
+  };
+
+  useLayoutEffect(() => {
+    lastPaintedExRef.current = -1;
+    writeInstances(explodeValueRef.current);
+  });
+
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
 
@@ -130,161 +219,139 @@ function FurnitureAssembly({
       onReady();
     }
 
+    const matAlpha = 1 - Math.exp(-9 * dt);
+    targetTileColor.set(finishSpec.tileColor);
+    targetGroutColor.set(finishSpec.groutColor);
+
+    tileMaterial.color.lerp(targetTileColor, matAlpha);
+    tileMaterial.roughness = THREE.MathUtils.lerp(
+      tileMaterial.roughness,
+      finishSpec.roughness,
+      matAlpha,
+    );
+    tileMaterial.clearcoat = THREE.MathUtils.lerp(
+      tileMaterial.clearcoat,
+      finishSpec.clearcoat,
+      matAlpha,
+    );
+    tileMaterial.clearcoatRoughness = THREE.MathUtils.lerp(
+      tileMaterial.clearcoatRoughness,
+      finishSpec.clearcoatRoughness,
+      matAlpha,
+    );
+    tileMaterial.metalness = THREE.MathUtils.lerp(
+      tileMaterial.metalness,
+      finishSpec.metalness,
+      matAlpha,
+    );
+    const ns = THREE.MathUtils.lerp(tileMaterial.normalScale.x, finishSpec.normalScale, matAlpha);
+    tileMaterial.normalScale.set(ns, ns);
+    groutMaterial.color.lerp(targetGroutColor, matAlpha);
+
     const targetExplode = exploded ? 1 : 0;
     explodeValueRef.current = THREE.MathUtils.lerp(
       explodeValueRef.current,
       targetExplode,
-      1 - Math.exp(-6 * dt),
+      1 - Math.exp(-6.5 * dt),
     );
     const ex = explodeValueRef.current;
 
+    if (Math.abs(ex - lastPaintedExRef.current) > 0.0004) {
+      writeInstances(ex);
+    }
+
+    modelScaleRef.current = THREE.MathUtils.lerp(modelScaleRef.current, 1, 1 - Math.exp(-10 * dt));
+
     const scrollP = scrollProgressRef.current;
     if (!dragStateRef.current.isDragging) {
-      dragStateRef.current.targetYaw += dt * 0.14;
+      dragStateRef.current.targetYaw += dt * 0.13 + dragStateRef.current.velocityYaw;
+      dragStateRef.current.velocityYaw *= Math.exp(-5.5 * dt);
     }
 
     if (rootGroupRef.current) {
-      const floatY = Math.sin(state.clock.elapsedTime * 0.72) * 0.04;
+      const floatY = Math.sin(state.clock.elapsedTime * 0.72) * 0.035;
       const desiredRotY =
-        dragStateRef.current.targetYaw + dragStateRef.current.pointerX * 0.24 + scrollP * 0.75;
+        dragStateRef.current.targetYaw + dragStateRef.current.pointerX * 0.22 + scrollP * 0.65;
       const desiredRotX =
-        dragStateRef.current.targetPitch + dragStateRef.current.pointerY * 0.1 - scrollP * 0.14;
+        dragStateRef.current.targetPitch + dragStateRef.current.pointerY * 0.08 - scrollP * 0.12;
 
       rootGroupRef.current.position.y = THREE.MathUtils.lerp(
         rootGroupRef.current.position.y,
-        floatY + buildData.boundsHeight * 0.08,
+        floatY + buildData.boundsHeight * 0.06,
         1 - Math.exp(-5 * dt),
       );
       rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
         rootGroupRef.current.rotation.y,
         desiredRotY,
-        1 - Math.exp(-5.5 * dt),
+        1 - Math.exp(-6 * dt),
       );
       rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
         rootGroupRef.current.rotation.x,
         THREE.MathUtils.clamp(desiredRotX, -0.35, 0.45),
-        1 - Math.exp(-5.5 * dt),
+        1 - Math.exp(-6 * dt),
       );
+      rootGroupRef.current.scale.setScalar(modelScaleRef.current);
     }
 
     const aspect = size.width / Math.max(size.height, 1);
-    const portraitScale = aspect < 1 ? Math.min(1.48, 1.04 / Math.max(aspect, 0.68)) : 1;
-    const explodeZoom = 1 + ex * 0.14;
+    const portraitScale = aspect < 1 ? Math.min(1.42, 1.02 / Math.max(aspect, 0.7)) : 1;
+    const explodeZoom = 1 + ex * 0.16;
 
-    const baseCam =
-      model === "y"
-        ? new THREE.Vector3(
-            (4.65 - scrollP * 0.85) * portraitScale * explodeZoom,
-            (3.0 - scrollP * 0.6) * portraitScale * explodeZoom,
-            (5.15 - scrollP * 0.8) * portraitScale * explodeZoom,
-          )
-        : new THREE.Vector3(
-            (5.2 - scrollP * 0.75) * portraitScale * explodeZoom,
-            (3.25 - scrollP * 0.5) * portraitScale * explodeZoom,
-            (5.55 - scrollP * 0.75) * portraitScale * explodeZoom,
-          );
-    camera.position.lerp(baseCam, 1 - Math.exp(-5 * dt));
+    if (model === "y") {
+      camTarget.set(
+        (4.55 - scrollP * 0.7) * portraitScale * explodeZoom,
+        (2.95 - scrollP * 0.5) * portraitScale * explodeZoom,
+        (5.05 - scrollP * 0.7) * portraitScale * explodeZoom,
+      );
+    } else {
+      camTarget.set(
+        (5.1 - scrollP * 0.65) * portraitScale * explodeZoom,
+        (3.2 - scrollP * 0.45) * portraitScale * explodeZoom,
+        (5.45 - scrollP * 0.65) * portraitScale * explodeZoom,
+      );
+    }
+    camera.position.lerp(camTarget, 1 - Math.exp(-5.5 * dt));
     camera.lookAt(0, 0.02, 0);
-
-    if (tileGroupRef.current) {
-      const children = tileGroupRef.current.children;
-      for (let i = 0; i < children.length; i++) {
-        const mesh = children[i];
-        const data = buildData.tiles[i];
-        if (!mesh || !data) continue;
-        const nDist = ex * (model === "y" ? 0.58 : 0.44);
-        const rDist = ex * (model === "y" ? 0.22 : 0.16);
-        mesh.position.set(
-          data.position[0] + data.normal[0] * nDist + data.radialDir[0] * rDist,
-          data.position[1] + data.normal[1] * nDist + data.radialDir[1] * rDist,
-          data.position[2] + data.normal[2] * nDist + data.radialDir[2] * rDist,
-        );
-      }
-    }
-
-    if (groutGroupRef.current) {
-      const children = groutGroupRef.current.children;
-      for (let i = 0; i < children.length; i++) {
-        const mesh = children[i];
-        const data = buildData.voxels[i];
-        if (!mesh || !data) continue;
-        const gDist = ex * 0.14;
-        mesh.position.set(
-          data.position[0] + data.radialDir[0] * gDist,
-          data.position[1] + data.radialDir[1] * gDist,
-          data.position[2] + data.radialDir[2] * gDist,
-        );
-        mesh.scale.setScalar(1 - ex * 0.08);
-      }
-    }
-
-    if (mdfGroupRef.current) {
-      const children = mdfGroupRef.current.children;
-      for (let i = 0; i < children.length; i++) {
-        const mesh = children[i];
-        const data = buildData.voxels[i];
-        if (!mesh || !data) continue;
-        const mDist = ex * 0.04;
-        mesh.position.set(
-          data.position[0] + data.radialDir[0] * mDist,
-          data.position[1] + data.radialDir[1] * mDist,
-          data.position[2] + data.radialDir[2] * mDist,
-        );
-      }
-    }
   });
 
   return (
     <>
       <group ref={rootGroupRef}>
-        <group ref={mdfGroupRef}>
-          {buildData.voxels.map((voxel) => (
-            <mesh
-              key={`mdf-${voxel.id}`}
-              geometry={mdfGeometry}
-              material={mdfMaterial}
-              position={voxel.position}
-              castShadow
-              receiveShadow
-            />
-          ))}
-        </group>
+        <instancedMesh
+          key={`mdf-${model}-${buildData.voxels.length}`}
+          ref={mdfMeshRef}
+          args={[mdfGeometry, mdfMaterial, buildData.voxels.length]}
+          castShadow
+          receiveShadow
+          frustumCulled={false}
+        />
 
-        <group ref={groutGroupRef}>
-          {buildData.voxels.map((voxel) => (
-            <mesh
-              key={`grout-${voxel.id}`}
-              geometry={groutGeometry}
-              material={groutMaterial}
-              position={voxel.position}
-              castShadow
-              receiveShadow
-            />
-          ))}
-        </group>
+        <instancedMesh
+          key={`grout-${model}-${buildData.voxels.length}`}
+          ref={groutMeshRef}
+          args={[groutGeometry, groutMaterial, buildData.voxels.length]}
+          castShadow
+          receiveShadow
+          frustumCulled={false}
+        />
 
-        <group ref={tileGroupRef}>
-          {buildData.tiles.map((tile) => (
-            <mesh
-              key={tile.id}
-              geometry={tileGeometry}
-              material={tileMaterial}
-              position={tile.position}
-              rotation={tile.rotation}
-              castShadow
-              receiveShadow
-            />
-          ))}
-        </group>
+        <instancedMesh
+          key={`tile-${model}-${buildData.tiles.length}`}
+          ref={tileMeshRef}
+          args={[tileGeometry, tileMaterial, buildData.tiles.length]}
+          castShadow
+          receiveShadow
+          frustumCulled={false}
+        />
       </group>
 
       <ContactShadows
         key={`shadow-${model}-${exploded ? "e" : "a"}`}
         frames={1}
         position={[0, -buildData.boundsHeight * 0.56, 0]}
-        opacity={0.34}
+        opacity={0.32}
         scale={11}
-        blur={2.2}
+        blur={2.3}
         far={5}
         resolution={256}
         color="#1d1812"
@@ -314,8 +381,9 @@ export default function TileFurnitureCanvas({
 }: TileFurnitureCanvasProps) {
   const dragStateRef = useRef({
     isDragging: false,
-    targetYaw: 0.32,
+    targetYaw: 0.34,
     targetPitch: 0.06,
+    velocityYaw: 0,
     pointerX: 0,
     pointerY: 0,
   });
@@ -326,6 +394,7 @@ export default function TileFurnitureCanvas({
       style={{ width: "100%", height: "100%", cursor: "grab", touchAction: "pan-y" }}
       onPointerDown={(e) => {
         dragStateRef.current.isDragging = true;
+        dragStateRef.current.velocityYaw = 0;
         lastPointerRef.current = { x: e.clientX, y: e.clientY };
       }}
       onPointerMove={(e) => {
@@ -339,6 +408,7 @@ export default function TileFurnitureCanvas({
           const dx = e.clientX - lastPointerRef.current.x;
           const dy = e.clientY - lastPointerRef.current.y;
           dragStateRef.current.targetYaw += dx * 0.0085;
+          dragStateRef.current.velocityYaw = THREE.MathUtils.clamp(dx * 0.004, -0.055, 0.055);
           dragStateRef.current.targetPitch = THREE.MathUtils.clamp(
             dragStateRef.current.targetPitch + dy * 0.005,
             -0.32,

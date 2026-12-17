@@ -162,11 +162,12 @@ function Footer({ lang }: { lang: Language }) {
           className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
         >
           <img
-            src="/varsak-rehberi-rozet.png"
+            src="/varsak-rehberi-rozet.webp"
             alt="Varsak Rehberi'nde"
             width={20}
             height={20}
             loading="lazy"
+            decoding="async"
             className="h-5 w-5 rounded-full"
           />
           Varsak Rehberi

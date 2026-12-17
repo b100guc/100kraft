@@ -84,22 +84,27 @@ export function WorkIndex({ lang }: { lang: Language }) {
         <div className="lg:col-span-5">
           <div className="sticky top-24">
             <div className="relative aspect-square overflow-hidden bg-tile">
-              {projects.map((p, i) => (
-                <div
-                  key={`${p.slug}-${i === active ? "on" : "off"}`}
-                  className={`absolute inset-0 ${
-                    i === active ? "print-in z-20" : i === previous ? "z-10" : "z-0"
-                  }`}
-                >
-                  <Picture
-                    image={p.cover}
-                    alt={i === active ? p.cover.alt[lang] : ""}
-                    sizes="(min-width: 1024px) 40vw, 1px"
-                    media="(min-width: 1024px)"
-                    className="h-full w-full"
-                  />
-                </div>
-              ))}
+              {projects.map((p, i) => {
+                if (i !== active && i !== previous) return null;
+                return (
+                  <div
+                    key={p.slug}
+                    className={`absolute inset-0 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      i === active
+                        ? "z-20 scale-100 opacity-100"
+                        : "pointer-events-none z-10 scale-[1.015] opacity-0"
+                    }`}
+                  >
+                    <Picture
+                      image={p.cover}
+                      alt={i === active ? p.cover.alt[lang] : ""}
+                      sizes="(min-width: 1024px) 40vw, 1px"
+                      media="(min-width: 1024px)"
+                      className="h-full w-full"
+                    />
+                  </div>
+                );
+              })}
             </div>
             <div className="eyebrow mt-3 flex justify-between">
               <span>{projects[active]!.summary[lang]}</span>
