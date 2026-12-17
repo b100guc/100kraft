@@ -1,5 +1,6 @@
 import type { Language } from "@/data/translations";
 import storeData from "@/data/store.generated.json";
+import tileCollectionsData from "@/data/tileCollections.generated.json";
 
 type Localized = Record<Language, string>;
 
@@ -34,6 +35,14 @@ export interface ProjectItem {
   slug: string;
   name: string;
   category: Localized;
+  metaLabel?: Localized | undefined;
+  model3d?: "y" | "h" | undefined;
+  customOrder?:
+    | {
+        whatsappText: Localized;
+        configuratorHref: string;
+      }
+    | undefined;
   summary: Localized;
   body: Localized;
   specs: { label: Localized; value: Localized }[];
@@ -45,6 +54,22 @@ export interface ProjectItem {
 
 export const storeProducts = storeData.products as StoreProduct[];
 export const storeSyncedAt = storeData.syncedAt;
+
+const tileCollections = tileCollectionsData as Record<
+  "y-koleksiyon" | "h-koleksiyon",
+  StoreImage[]
+>;
+
+function collectionImg(
+  slug: "y-koleksiyon" | "h-koleksiyon",
+  index: number,
+  tr: string,
+  en: string,
+): Img {
+  const image = tileCollections[slug][index];
+  if (!image) throw new Error(`Collection image ${index} of "${slug}" missing`);
+  return { ...image, alt: { tr, en } };
+}
 
 function product(slug: string): StoreProduct {
   const p = storeProducts.find((x) => x.slug === slug);
@@ -72,6 +97,169 @@ export const heroPanels: Img[] = [
 ];
 
 export const projects: ProjectItem[] = [
+  {
+    slug: "y-koleksiyon",
+    name: "Y Koleksiyon",
+    category: { tr: "Karo yan sehpa", en: "Tile side table" },
+    metaLabel: { tr: "40 × 40 × 50 cm", en: "40 × 40 × 50 cm" },
+    model3d: "y",
+    customOrder: {
+      whatsappText: {
+        tr: "Merhaba, Y Koleksiyon karo yan sehpa hakkında bilgi ve fiyat almak istiyorum.",
+        en: "Hi, I'd like to ask about pricing and bespoke options for the Y Collection tiled side table.",
+      },
+      configuratorHref: "/kendin-yap",
+    },
+    summary: {
+      tr: "Ön yüzeyinde açık kitap cepli, el yapımı 10 × 10 cm seramik karo yan sehpa.",
+      en: "Handmade 10 × 10 cm glazed ceramic tile side table with an integrated front book pocket.",
+    },
+    body: {
+      tr: "Antalya atölyesinde üretilen Y Koleksiyon yan sehpa, güçlendirilmiş MDF iskelet üzerine tek tek elde hizalanan 10 × 10 cm sırlı seramik karolardan oluşur. Gövde içinde açılan dikey cep bölümü kitap ve dergiler için ayrıldı; karo rengi, derz tonu ve ölçüsü siparişe göre özelleştirilebilir.",
+      en: "Built around a reinforced MDF structural core at our Antalya workshop, the Y Collection side table is hand-clad in 10 × 10 cm glazed ceramic tiles with coloured epoxy grout. Its signature recessed pocket keeps bedside or sofa-side books within reach, with bespoke glaze, grout and sizing made to order.",
+    },
+    specs: [
+      {
+        label: { tr: "Ölçü", en: "Dimensions" },
+        value: { tr: "40 × 40 × 50 cm", en: "40 × 40 × 50 cm" },
+      },
+      {
+        label: { tr: "Modül", en: "Tile module" },
+        value: { tr: "10 × 10 cm sırlı seramik karo", en: "10 × 10 cm glazed ceramic tile" },
+      },
+      {
+        label: { tr: "Gövde", en: "Structure" },
+        value: { tr: "MDF iskelet · Renkli epoksi derz", en: "MDF core · Tinted epoxy grout" },
+      },
+      {
+        label: { tr: "Yüzey", en: "Finishes" },
+        value: {
+          tr: "Kobalt, vizon bej, terracotta, beton + özel sipariş",
+          en: "Cobalt, warm taupe, terracotta, concrete + custom order",
+        },
+      },
+    ],
+    products: [],
+    cover: collectionImg(
+      "y-koleksiyon",
+      0,
+      "Kobalt mavi seramik karolu ve beyaz derzli Y Koleksiyon yan sehpa",
+      "Y Collection tiled side table in cobalt blue glaze with white grout",
+    ),
+    gallery: [
+      collectionImg(
+        "y-koleksiyon",
+        1,
+        "Y Koleksiyon yan sehpa kitap cebi ve köşe derz detayı",
+        "Close-up of the Y Collection side table book pocket and grout lines",
+      ),
+      collectionImg(
+        "y-koleksiyon",
+        2,
+        "Mekân içinde Y Koleksiyon karo yan sehpa",
+        "Y Collection ceramic tile side table styled indoors",
+      ),
+      collectionImg(
+        "y-koleksiyon",
+        3,
+        "Atölye üretiminde Y Koleksiyon sehpa",
+        "Y Collection side table in the studio",
+      ),
+      collectionImg(
+        "y-koleksiyon",
+        4,
+        "Y Koleksiyon yan sehpa yüzey dokusu",
+        "Glazed ceramic surface texture on Y Collection side table",
+      ),
+    ],
+    services: ["product-design", "3d-design-cad", "manufacturing-consulting"],
+  },
+  {
+    slug: "h-koleksiyon",
+    name: "H Koleksiyon",
+    category: { tr: "Karo orta sehpa", en: "Tile coffee table" },
+    metaLabel: { tr: "80 × 80 × 40 cm", en: "80 × 80 × 40 cm" },
+    model3d: "h",
+    customOrder: {
+      whatsappText: {
+        tr: "Merhaba, H Koleksiyon karo orta sehpa hakkında bilgi ve fiyat almak istiyorum.",
+        en: "Hi, I'd like to ask about pricing and bespoke options for the H Collection tiled coffee table.",
+      },
+      configuratorHref: "/kendin-yap",
+    },
+    summary: {
+      tr: "Çevresel alt raf boşluğu ve H kesitli kaidesiyle geniş karo orta sehpa.",
+      en: "Architectural low coffee table on an 8 × 8 ceramic tile grid with a perimeter lower shelf.",
+    },
+    body: {
+      tr: "80 × 80 cm üst tablaya sahip H Koleksiyon orta sehpa, merkez kaideyi saran sürekli alt raf boşluğu sayesinde kitaplar, dergiler ve tasarım objeleri için geniş depolama alanı sunar. Her parça Antalya’daki atölyemizde seçilen karo sırrı ve derz rengiyle elde üretilir.",
+      en: "Centered on an 8 × 8 grid of 10 × 10 cm tiles, the H Collection coffee table introduces a continuous perimeter recess beneath its tabletop to house books and objects. Every piece is hand-tiled and grouted to order in our Antalya workshop.",
+    },
+    specs: [
+      {
+        label: { tr: "Ölçü", en: "Dimensions" },
+        value: { tr: "80 × 80 × 40 cm", en: "80 × 80 × 40 cm" },
+      },
+      {
+        label: { tr: "Modül", en: "Tile grid" },
+        value: { tr: "10 × 10 cm seramik karo (8 × 8)", en: "10 × 10 cm ceramic tile (8 × 8)" },
+      },
+      {
+        label: { tr: "Form", en: "Profile" },
+        value: {
+          tr: "H kesitli gövde · Çevreleyen alt raf",
+          en: "H-profile base · Perimeter shelf",
+        },
+      },
+      {
+        label: { tr: "Üretim", en: "Production" },
+        value: {
+          tr: "Antalya atölyede sipariş üzerine el işçiliği",
+          en: "Handcrafted to order in Antalya",
+        },
+      },
+    ],
+    products: [],
+    cover: collectionImg(
+      "h-koleksiyon",
+      0,
+      "Sıcak vizon bej karolu H Koleksiyon orta sehpa",
+      "H Collection tiled coffee table in warm taupe glaze",
+    ),
+    gallery: [
+      collectionImg(
+        "h-koleksiyon",
+        1,
+        "H Koleksiyon orta sehpa köşe ve alt raf detayı",
+        "Corner and recessed shelf detail of the H Collection coffee table",
+      ),
+      collectionImg(
+        "h-koleksiyon",
+        2,
+        "Oturma alanında H Koleksiyon karo orta sehpa",
+        "H Collection coffee table in living space setting",
+      ),
+      collectionImg(
+        "h-koleksiyon",
+        3,
+        "H Koleksiyon alt raf kitap yerleşimi",
+        "Books arranged inside the H Collection perimeter shelf",
+      ),
+      collectionImg(
+        "h-koleksiyon",
+        4,
+        "Seramik karo ızgara ve derz birleşimleri",
+        "Ceramic tile grid and crisp grout joints",
+      ),
+      collectionImg(
+        "h-koleksiyon",
+        5,
+        "Farklı ışık altında H Koleksiyon yüzey parıltısı",
+        "Studio lighting across the H Collection ceramic glaze",
+      ),
+    ],
+    services: ["product-design", "3d-design-cad", "manufacturing-consulting"],
+  },
   {
     slug: "wall-decor-series",
     name: "Wall Decor",

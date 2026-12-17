@@ -25,7 +25,7 @@ export function ProjectCard({
         : `${count} products`
       : price != null
         ? formatPrice(price)
-        : null;
+        : (project.metaLabel?.[lang] ?? null);
   const second = project.gallery[0];
   // Only fetch the hover image once someone actually hovers (saves bandwidth on touch).
   const [hovered, setHovered] = useState(false);
@@ -59,7 +59,9 @@ export function ProjectCard({
       </div>
       <div className="eyebrow mt-3 flex items-center justify-between gap-3">
         <span>
-          {index != null && <span className="mr-2 text-accent">0{index + 1}</span>}
+          {index != null && (
+            <span className="mr-2 text-accent">{String(index + 1).padStart(2, "0")}</span>
+          )}
           {project.category[lang]}
         </span>
         {meta && <span className="shrink-0">{meta}</span>}

@@ -26,18 +26,22 @@ export function workDetailHead(project: ProjectItem, lang: Language) {
     description: `${project.summary[lang]} ${project.body[lang]}`.slice(0, 158),
     image: largest(project.cover),
     jsonLd: [
-      productsLd(
-        project.products.map((prod) => ({
-          name: productLabel(prod, lang),
-          url: prod.url,
-          price: prod.price,
-          inStock: prod.inStock,
-          description: project.summary[lang],
-          ...(prod.images[0]
-            ? { image: largest({ ...prod.images[0], alt: { tr: "", en: "" } }) }
-            : {}),
-        })),
-      ),
+      ...(project.products.length > 0
+        ? [
+            productsLd(
+              project.products.map((prod) => ({
+                name: productLabel(prod, lang),
+                url: prod.url,
+                price: prod.price,
+                inStock: prod.inStock,
+                description: project.summary[lang],
+                ...(prod.images[0]
+                  ? { image: largest({ ...prod.images[0], alt: { tr: "", en: "" } }) }
+                  : {}),
+              })),
+            ),
+          ]
+        : []),
       breadcrumbLd([
         { name: home[lang], path: p || "/" },
         { name: siteContent[lang].work.title, path: `${p}/work` },

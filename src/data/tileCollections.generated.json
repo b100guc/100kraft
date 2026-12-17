@@ -1,0 +1,94 @@
+{
+  "y-koleksiyon": [
+    {
+      "src": "/collections/y-koleksiyon/0",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 1440,
+      "lqip": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZAC7ABtZ7SQYYDakhEAA/i/BNTlYEQGlS20iyEL4flsmnYHI94r2Gpv9EBxwzy7IIGLyRcwKqmo9LkJdfdla/Iip4WuZi0sGfSN7PGMzMxYf5MK1fwBIyYEuNWet5e5Zsb9Ctm/+TLgYZV+eHx4AAAA=",
+      "color": "#f8d8a8"
+    },
+    {
+      "src": "/collections/y-koleksiyon/1",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 1440,
+      "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JZACw7Yss5i2mWAbiMbJojwAAAP1Tb9v5sKI/Ls2p6MWL7LllJi1FLA0gBp94Uo+P7t3E6Ttb3UBp1pEAvYOznzaHHw1XnMCORz8xCoDkAXr2sDzIZ1/x+pQqA+gV8b7RJrxpuPMgdnBikfdIgwLa3YnLGA/y+AAAAA==",
+      "color": "#c8a878"
+    },
+    {
+      "src": "/collections/y-koleksiyon/2",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 1440,
+      "lqip": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABwBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYgCsAYyywOuIxr8Oe/3E7k6JMAD+6R6ZJMTayHOZ4ZEGJaLwEK5sE7AcyNcW8w3clwOKmK9lG7XUxMeBHGoRiycGd1rUxqePbaZ9is3dv9uwXaAYoNnfs9GdGbwNa6ZdYEp8i+ofakvixJuBaeZfyP9mk0wmPpMHyLYdb1XKt5886z/jvAgLycsoX1iAwfmo2jXXwAA=",
+      "color": "#181828"
+    },
+    {
+      "src": "/collections/y-koleksiyon/3",
+      "widths": [480],
+      "width": 480,
+      "height": 853,
+      "lqip": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAACwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JagCdMoADf7zHhgWrhPbsOmsVEdeIAP7m0GQha6dAu3gE3zEOsFfS06HWtUPucQqLInmLHl+t0HATVEU2BVL3HA6mFwJJfHIAIVwz5h+tLp3P1YC4onH+0ufVp0NU9Dsev8MtGyFHlDJjs9ZQTtECI77fQf03HKupUY1b2lYO04Umbf9lpqRFC3yQ9a2JVV6LGbgIwtyUOygCZlDCgmo29HbKe5SERGfy+9sXYXlsc9AAAAA=",
+      "color": "#d8b888"
+    },
+    {
+      "src": "/collections/y-koleksiyon/4",
+      "widths": [480],
+      "width": 640,
+      "height": 1138,
+      "lqip": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBACdASoQABwAPu1iqU2ppaQiMAgBMB2JQBYjUAAI8wLik4xf8XHk54gzwAD+724OibMKAmSOtMsoXrrmXViDKDj7Gn9vct14rPWgl3pp6l0rwgWP9mIn6Jh/dpdHppcHaWnQ68xomzycb+zlx1OWbA2HdXcsxS54TYDPjcWmXH4b9OJoGzpHvG2k5vbfoI9HFN7A4gigjORQROYT/HJAROKeDb8WxRzUAAAA",
+      "color": "#080808"
+    }
+  ],
+  "h-koleksiyon": [
+    {
+      "src": "/collections/h-koleksiyon/0",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 1440,
+      "lqip": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAABQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgMZAVYkGazs72odoX28rAAP6mTbEl4mXIW7zAsmehLLMCVekAJPPk0JD+JNvT13XubAcdbNn9HOlsyYoLFyxSYbsyEFsB9vSWJ7g4ZXuldq7I90BPXHkJHxnnzeJP/cAPDWxxrbcdNyqZmt/o/8WpUc1vtcSZmndwsP4g8lzA8zTAAA==",
+      "color": "#584838"
+    },
+    {
+      "src": "/collections/h-koleksiyon/1",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 1440,
+      "lqip": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOgAzpTZxZFdywzfxoloAD+nxicMr7EixJK3o6d8LFd/ab3DqOzjeOb2Yg5O17BN26DtkCWAC6h8Ohy1fjGJ922YTjuoo/Hd7d6MWoHIQgcM1ip8H25FM0ISd0PvB5Ii4Km/M/QknzlswYoMpsvzfLgtsgA",
+      "color": "#584838"
+    },
+    {
+      "src": "/collections/h-koleksiyon/2",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 720,
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAsAA4BaJYwCdADAZVMf0AD+76u0LJsFXvavdNkypBOTRgo+N7mTRyKOPXjS/tNC9ZCyD/QQRw8Ydnm7twllh/W2mDuT4xuEqzSDWJKCvngAAAA=",
+      "color": "#080808"
+    },
+    {
+      "src": "/collections/h-koleksiyon/3",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 720,
+      "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQAAsAA4BaJZQCdAYuvD36gGTm4AD+44kIKxNnTmFcIZb8GeT6SSv8Ix/QVjqb+fzRMZ5LgeB8/bVeYxq07TvEFEFLhoZWotZ1jOGU+fG9ZoA2URcq5bE0AAA=",
+      "color": "#080808"
+    },
+    {
+      "src": "/collections/h-koleksiyon/4",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 720,
+      "lqip": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQAgCdASoQAAsAA4BaJYgCdAEWQL3SLPegAPw76bZK/e33uhtK02XMGzCbMRlMTptiLsHaka9zFxmWBMPcIpJi0ZmeouA1C8+pBAkSyHbtUsGr9B9GQKTIAAA=",
+      "color": "#b8a888"
+    },
+    {
+      "src": "/collections/h-koleksiyon/5",
+      "widths": [480, 960],
+      "width": 1080,
+      "height": 1440,
+      "lqip": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBOmUABdaOMqo4eLLDfgAP5x6CIs2fUwlS8VEF84LauVntg1OZLxCHUOCFUAGsHGbXHO01IhCk90Mz7bxTxNjoAzAgAOG3i9LUPDKGB0j8+1DCe6J0CV3tM6O303OzFIi98nrOZIzjiv9tR7b7IF8If83w/dCQPcC859SHTmX7Z+AAA=",
+      "color": "#180808"
+    }
+  ]
+}

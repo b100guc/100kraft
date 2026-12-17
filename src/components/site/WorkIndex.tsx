@@ -11,7 +11,8 @@ function meta(project: ProjectItem, lang: Language) {
   const count = project.products.length;
   const price = collectionPrice(project);
   if (count > 1) return `${count} ${siteContent[lang].work.products}`;
-  return price != null ? formatPrice(price) : "";
+  if (price != null) return formatPrice(price);
+  return project.metaLabel?.[lang] ?? "";
 }
 
 /**
@@ -31,46 +32,53 @@ export function WorkIndex({ lang }: { lang: Language }) {
     <>
       <div className="hidden lg:grid lg:grid-cols-12 lg:gap-10">
         <ul className="lg:col-span-7">
-          {projects.map((p, i) => (
-            <li key={p.slug} className="border-t border-border last:border-b">
-              <Link
-                to={localePath(lang, `/work/${p.slug}`)}
-                onMouseEnter={() => show(i)}
-                onFocus={() => show(i)}
-                onClick={() =>
-                  trackEvent({ name: "project_view", slug: p.slug, projectName: p.name })
-                }
-                className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-5 xl:py-6"
-              >
-                <span
-                  className={`spec transition-colors ${i === active ? "text-accent" : "text-muted-foreground"}`}
+          {projects.map((p, i) => {
+            const detailMeta = meta(p, lang);
+            return (
+              <li key={p.slug} className="border-t border-border last:border-b">
+                <Link
+                  to={localePath(lang, `/work/${p.slug}`)}
+                  onMouseEnter={() => show(i)}
+                  onFocus={() => show(i)}
+                  onClick={() =>
+                    trackEvent({ name: "project_view", slug: p.slug, projectName: p.name })
+                  }
+                  className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 py-5 xl:py-6"
                 >
-                  0{i + 1}
-                </span>
-                <span>
                   <span
-                    className={`display block whitespace-nowrap text-5xl transition-[translate,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] xl:text-6xl ${
-                      i === active ? "translate-x-3" : "text-foreground/35"
-                    }`}
+                    className={`spec transition-colors ${i === active ? "text-accent" : "text-muted-foreground"}`}
                   >
-                    {p.name}
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                </span>
-                <span className="flex items-center gap-4 text-right">
-                  <span className="eyebrow">
-                    {p.category[lang]}
-                    <span className="mx-2 text-border">/</span>
-                    {meta(p, lang)}
+                  <span>
+                    <span
+                      className={`display block whitespace-nowrap text-5xl transition-[translate,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] xl:text-6xl ${
+                        i === active ? "translate-x-3" : "text-foreground/35"
+                      }`}
+                    >
+                      {p.name}
+                    </span>
                   </span>
-                  <Arrow
-                    className={`transition-all duration-300 ${
-                      i === active ? "opacity-100" : "-translate-x-2 opacity-0"
-                    }`}
-                  />
-                </span>
-              </Link>
-            </li>
-          ))}
+                  <span className="flex items-center gap-4 text-right">
+                    <span className="eyebrow">
+                      {p.category[lang]}
+                      {detailMeta && (
+                        <>
+                          <span className="mx-2 text-border">/</span>
+                          {detailMeta}
+                        </>
+                      )}
+                    </span>
+                    <Arrow
+                      className={`transition-all duration-300 ${
+                        i === active ? "opacity-100" : "-translate-x-2 opacity-0"
+                      }`}
+                    />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="lg:col-span-5">
@@ -96,7 +104,7 @@ export function WorkIndex({ lang }: { lang: Language }) {
             <div className="eyebrow mt-3 flex justify-between">
               <span>{projects[active]!.summary[lang]}</span>
               <span className="shrink-0 pl-4">
-                0{active + 1} / 0{projects.length}
+                {String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
               </span>
             </div>
           </div>
