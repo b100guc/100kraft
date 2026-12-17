@@ -1,10 +1,9 @@
-import type { CSSProperties } from "react";
-import { heroPanels, projects, storeProducts, type Img } from "@/data/projects";
+import { projects, storeProducts } from "@/data/projects";
 import { contact, localePath, siteContent, type Language } from "@/data/translations";
 import { trackEvent } from "@/lib/analytics";
 import { Arrow, ButtonLink } from "@/components/site/Button";
+import { HeroTileStage } from "@/components/site/HeroTileStage";
 import { InstagramIcon } from "@/components/site/Instagram";
-import { Picture } from "@/components/site/Picture";
 import { PrintedTitle } from "@/components/site/PrintedTitle";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
 import { ReelPhone } from "@/components/site/ReelPhone";
@@ -16,6 +15,14 @@ export function HomePage({ lang }: { lang: Language }) {
   return (
     <SiteLayout lang={lang} navOverlay>
       <Hero lang={lang} />
+      <section
+        className="border-t border-border bg-background md:hidden"
+        aria-label={lang === "tr" ? "İnteraktif 3D karo sehpalar" : "Interactive 3D tile tables"}
+      >
+        <div className="wrap py-8">
+          <HeroTileStage lang={lang} />
+        </div>
+      </section>
       <Chain lang={lang} />
       <Work lang={lang} />
       <Workshop lang={lang} />
@@ -31,7 +38,7 @@ function Hero({ lang }: { lang: Language }) {
   return (
     <section className="relative overflow-hidden bg-ink text-background md:bg-background md:text-foreground">
       {/* Phones: the vertical "process" reel behind the title. Its sources only match
-          below md, so desktop never downloads it; desktop gets the Wall Decor row instead. */}
+          below md, so desktop never downloads it; desktop gets the interactive 3D tile table stage. */}
       <div aria-hidden className="absolute inset-0 md:hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -94,46 +101,10 @@ function Hero({ lang }: { lang: Language }) {
           </div>
         </div>
 
-        {/* Desktop: Wall Decor #2 in its four colours. */}
-        <div className="mt-12 hidden grid-cols-4 gap-3 md:grid">
-          {heroPanels.map((panel, i) => (
-            <WallTile key={panel.src + i} panel={panel} index={i} lang={lang} />
-          ))}
-        </div>
+        {/* Desktop: interactive 3D Y & H tile furniture showcase. */}
+        <HeroTileStage lang={lang} className="mt-12 hidden md:grid" />
       </div>
     </section>
-  );
-}
-
-/** Starting angles: each tile arrives turned off-pattern, then clicks round into place. */
-const tileTurns = ["90deg", "-180deg", "-90deg", "180deg"];
-
-/** One Wall Decor tile. It sets itself on load and turns a quarter while hovered. */
-function WallTile({ panel, index, lang }: { panel: Img; index: number; lang: Language }) {
-  return (
-    <div className="group aspect-square overflow-hidden bg-tile">
-      <div
-        className="tile-set h-full w-full"
-        style={
-          {
-            "--turn": tileTurns[index],
-            animationDelay: `${450 + index * 120}ms`,
-          } as CSSProperties
-        }
-      >
-        <div className="h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.34,1.45,0.64,1)] group-hover:rotate-90 motion-reduce:transition-none">
-          <Picture
-            image={panel}
-            alt={panel.alt[lang]}
-            sizes="25vw"
-            media="(min-width: 768px)"
-            priority={index < 2}
-            className="h-full w-full"
-            imgClassName="scale-[1.3]"
-          />
-        </div>
-      </div>
-    </div>
   );
 }
 

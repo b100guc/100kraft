@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   getNextProject,
@@ -12,6 +13,7 @@ import { contact, localePath, siteContent, type Language } from "@/data/translat
 import { trackEvent } from "@/lib/analytics";
 import { Arrow, ArrowUpRight, ButtonLink } from "@/components/site/Button";
 import { CatalogueGrid, CollectionGrid, Price } from "@/components/site/Catalogue";
+import { HeroTileStage } from "@/components/site/HeroTileStage";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
 import { Picture } from "@/components/site/Picture";
 import { Reveal } from "@/components/site/Reveal";
@@ -29,6 +31,12 @@ const copy = {
     all: "Tüm ürünler",
     allLead: "Mağazadaki her ürün, güncel fiyatıyla.",
     store: "Mağazaya git",
+    photoTab: "Fotoğraf",
+    view3dTab: "3D İncele",
+    bespoke: "Sipariş ve özelleştirme",
+    bespokeLead: "Her sehpa seçtiğiniz karo sırrı, derz rengi ve ölçüyle Antalya’da elde üretilir.",
+    configurator: "3D Stüdyoda Tasarla",
+    whatsappOrder: "WhatsApp ile fiyat al",
   },
   en: {
     back: "Work",
@@ -41,6 +49,13 @@ const copy = {
     all: "All products",
     allLead: "Everything in the store, at current prices.",
     store: "Visit the store",
+    photoTab: "Photos",
+    view3dTab: "3D View",
+    bespoke: "Bespoke order",
+    bespokeLead:
+      "Every table is tiled to order in your choice of glaze colour, grout and dimensions.",
+    configurator: "Open 3D Configurator",
+    whatsappOrder: "Inquire on WhatsApp",
   },
 };
 
@@ -87,6 +102,14 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
   const next = getNextProject(project.slug);
   const related = services.filter((s) => project.services.includes(s.slug));
   const position = projects.findIndex((p) => p.slug === project.slug);
+  const [viewMode, setViewMode] = useState<"photo" | "3d">("photo");
+
+  useEffect(() => {
+    setViewMode("photo");
+    if (!import.meta.env.SSR && project.model3d) {
+      void import("@/components/site/TileFurnitureCanvas").catch(() => {});
+    }
+  }, [project.slug, project.model3d]);
 
   return (
     <SiteLayout lang={lang}>
@@ -103,19 +126,50 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
           <span className="text-accent">{project.name}</span>
           <span aria-hidden className="h-px flex-1 bg-border" />
           <span>
-            0{position + 1} / 0{projects.length}
+            {String(position + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
         </div>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <Picture
-              image={project.cover}
-              alt={project.cover.alt[lang]}
-              sizes="(min-width: 1024px) 56vw, 100vw"
-              priority
-              className="print-in aspect-square overflow-hidden bg-tile"
-            />
+            {project.model3d && (
+              <div className="mb-3 inline-flex border border-border bg-background">
+                <button
+                  type="button"
+                  onClick={() => setViewMode("photo")}
+                  className={`spec cursor-pointer px-4 py-2 text-xs uppercase tracking-[0.12em] transition-colors ${
+                    viewMode === "photo"
+                      ? "bg-foreground text-background"
+                      : "text-foreground hover:bg-tile"
+                  }`}
+                >
+                  {c.photoTab}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode("3d")}
+                  className={`spec cursor-pointer border-l border-border px-4 py-2 text-xs uppercase tracking-[0.12em] transition-colors ${
+                    viewMode === "3d"
+                      ? "bg-foreground text-background"
+                      : "text-foreground hover:bg-tile"
+                  }`}
+                >
+                  {c.view3dTab}
+                </button>
+              </div>
+            )}
+
+            {project.model3d && viewMode === "3d" ? (
+              <HeroTileStage lang={lang} lockedModel={project.model3d} variant="detail" />
+            ) : (
+              <Picture
+                image={project.cover}
+                alt={project.cover.alt[lang]}
+                sizes="(min-width: 1024px) 56vw, 100vw"
+                priority
+                className="print-in aspect-square overflow-hidden bg-tile"
+              />
+            )}
           </div>
 
           <div className="lg:col-span-5">
@@ -151,39 +205,64 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
                 </div>
               </dl>
 
-              <h2 className="eyebrow mt-10">{c.inStore}</h2>
-              <ul className="mt-3 border-t border-border">
-                {project.products.map((p) => (
-                  <li key={p.slug} className="border-b border-border">
-                    <a
-                      href={p.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() =>
-                        trackEvent({
-                          name: "store_click",
-                          destination: p.url,
-                          location: `work_${project.slug}`,
-                        })
-                      }
-                      className="group flex items-center justify-between gap-4 py-4"
-                    >
-                      <span className="min-w-0">
-                        <span className="block font-medium transition-colors group-hover:text-accent">
-                          {productLabel(p, lang)}
-                        </span>
-                        <span className="block text-sm text-muted-foreground">
-                          {p.inStock ? optionSummary(p, lang) : c.soldOut}
-                        </span>
-                      </span>
-                      <span className="flex shrink-0 items-center gap-3">
-                        <Price product={p} className="spec" />
+              {project.products.length > 0 ? (
+                <>
+                  <h2 className="eyebrow mt-10">{c.inStore}</h2>
+                  <ul className="mt-3 border-t border-border">
+                    {project.products.map((p) => (
+                      <li key={p.slug} className="border-b border-border">
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent({
+                              name: "store_click",
+                              destination: p.url,
+                              location: `work_${project.slug}`,
+                            })
+                          }
+                          className="group flex items-center justify-between gap-4 py-4"
+                        >
+                          <span className="min-w-0">
+                            <span className="block font-medium transition-colors group-hover:text-accent">
+                              {productLabel(p, lang)}
+                            </span>
+                            <span className="block text-sm text-muted-foreground">
+                              {p.inStock ? optionSummary(p, lang) : c.soldOut}
+                            </span>
+                          </span>
+                          <span className="flex shrink-0 items-center gap-3">
+                            <Price product={p} className="spec" />
+                            <ArrowUpRight />
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                project.customOrder && (
+                  <div className="mt-10 border-t border-border pt-6">
+                    <h2 className="eyebrow">{c.bespoke}</h2>
+                    <p className="mt-3 text-[0.9375rem] text-muted-foreground">{c.bespokeLead}</p>
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      <ButtonLink href={project.customOrder.configuratorHref} variant="solid">
+                        {c.configurator}
+                        <Arrow />
+                      </ButtonLink>
+                      <ButtonLink
+                        href={`${contact.whatsapp}?text=${encodeURIComponent(project.customOrder.whatsappText[lang])}`}
+                        external
+                        variant="outline"
+                      >
+                        {c.whatsappOrder}
                         <ArrowUpRight />
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                      </ButtonLink>
+                    </div>
+                  </div>
+                )
+              )}
 
               <div className="mt-8">
                 <ButtonLink href={localePath(lang, "/start-project")} variant="outline">

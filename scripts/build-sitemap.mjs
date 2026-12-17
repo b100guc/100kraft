@@ -10,11 +10,17 @@ const ORIGIN = "https://100kraft.com";
 const today = new Date().toISOString().slice(0, 10);
 const store = JSON.parse(await readFile(path.join(root, "src/data/store.generated.json"), "utf8"));
 const blog = JSON.parse(await readFile(path.join(root, "src/data/blog.generated.json"), "utf8"));
+const tileCollections = JSON.parse(
+  await readFile(path.join(root, "src/data/tileCollections.generated.json"), "utf8"),
+);
 
 const productImages = (slug) =>
   (store.products.find((p) => p.slug === slug)?.images ?? [])
     .slice(0, 4)
     .map((i) => `${ORIGIN}${i.src}-${i.widths.at(-1)}.webp`);
+
+const collectionImages = (slug) =>
+  (tileCollections[slug] ?? []).slice(0, 4).map((i) => `${ORIGIN}${i.src}-${i.widths.at(-1)}.webp`);
 
 const works = {
   "wall-decor-series": "wall-decor-1",
@@ -36,6 +42,8 @@ const services = [
 const pages = [
   ["/", 1.0, "weekly", [], true],
   ["/work", 0.9, "weekly", [], true],
+  ["/work/y-koleksiyon", 0.85, "weekly", collectionImages("y-koleksiyon"), true],
+  ["/work/h-koleksiyon", 0.85, "weekly", collectionImages("h-koleksiyon"), true],
   ...Object.entries(works).map(([w, p]) => [`/work/${w}`, 0.8, "weekly", productImages(p), true]),
   ["/services", 0.8, "monthly", [], true],
   ...services.map((s) => [`/services/${s}`, 0.8, "monthly", [], true]),
