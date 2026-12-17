@@ -24,7 +24,7 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) return;
     setState("hidden");
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -33,20 +33,14 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -60px 0px" },
+      { rootMargin: "0px 0px -16px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const base = variant === "print" ? "reveal-print" : "reveal";
-  const stateClass = state === "idle" ? "" : `${base}-${state}`;
-  const delayStyle =
-    state === "shown" && delay
-      ? variant === "print"
-        ? { animationDelay: `${delay}s` }
-        : { transitionDelay: `${delay}s` }
-      : undefined;
+  const stateClass = state === "idle" ? "" : `reveal-${state}`;
+  const delayStyle = state === "shown" && delay ? { transitionDelay: `${delay}s` } : undefined;
 
   return (
     <div ref={ref} className={`${className} ${stateClass}`} style={delayStyle}>

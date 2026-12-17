@@ -105,7 +105,7 @@ export function ServicesIndexPage({ lang }: { lang: Language }) {
             <Link
               key={s.title}
               to={localePath(lang, `/services/${s.slug}`)}
-              className="group relative isolate flex min-h-56 overflow-hidden flex-col justify-between bg-background p-6 transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-foreground before:transition-transform before:duration-300 before:ease-[steps(8,end)] hover:text-background hover:before:translate-y-0 motion-reduce:before:transition-none"
+              className="group relative isolate flex min-h-56 overflow-hidden flex-col justify-between bg-background p-6 transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-foreground before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-background hover:before:translate-y-0 motion-reduce:before:transition-none"
             >
               <div>
                 <span className="spec text-accent">{String.fromCharCode(65 + i)}</span>

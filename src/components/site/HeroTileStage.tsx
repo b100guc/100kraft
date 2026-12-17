@@ -4,7 +4,7 @@ import tileCollectionsData from "@/data/tileCollections.generated.json";
 import type { StoreImage } from "@/data/projects";
 import { localePath, type Language } from "@/data/translations";
 import { cn } from "@/lib/utils";
-import { Arrow, ArrowUpRight } from "./Button";
+import { Arrow } from "./Button";
 import { Picture } from "./Picture";
 import type { GlazeFinishId, TableModelId } from "./tileGeometry";
 import type { TileFurnitureCanvasProps } from "./TileFurnitureCanvas";
@@ -17,32 +17,49 @@ const tileCollections = tileCollectionsData as Record<
 
 const copy = {
   tr: {
-    interactiveLabel: "İnteraktif 3D Nesne",
-    dragHint: "Sürükle · Döndür",
-    explodedHint: "MDF · Epoksi Derz · 10×10 Karo",
-    modelLabel: "Model",
-    surfaceLabel: "Karo ve Derz",
-    structureLabel: "Kesit",
-    explodeOff: "Patlatılmış görünüm",
-    explodeOn: "Bütün görünüm",
-    explodeMeta: "MDF + derz + karo katmanları",
-    inspect: "Koleksiyonu incele",
-    openDiy: "Kendin Yap 3D Stüdyo",
+    layers: "Katman görünümü",
+    tileUnit: "10 × 10 cm karo",
   },
   en: {
-    interactiveLabel: "Interactive 3D Object",
-    dragHint: "Drag · Orbit",
-    explodedHint: "MDF · Epoxy Grout · 10×10 Tile",
-    modelLabel: "Form",
-    surfaceLabel: "Tile & Grout",
-    structureLabel: "Explode",
-    explodeOff: "Exploded view",
-    explodeOn: "Assembled view",
-    explodeMeta: "MDF + grout + glazed tile layers",
-    inspect: "Explore collection",
-    openDiy: "Open 3D Configurator",
+    layers: "Exploded layers",
+    tileUnit: "10 × 10 cm ceramic tile",
   },
 };
+
+function LayersIcon({ exploded }: { exploded: boolean }) {
+  return (
+    <svg viewBox="0 0 18 18" aria-hidden className="h-4 w-4 overflow-visible" fill="none">
+      <path
+        d="M9 2.5 16 6l-7 3.5L2 6 9 2.5Z"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinejoin="round"
+        className={cn(
+          "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          exploded && "-translate-y-1",
+        )}
+      />
+      <path
+        d="M2.5 9.2 9 12.5l6.5-3.3"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M2.5 12.5 9 15.8l6.5-3.3"
+        stroke="currentColor"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={cn(
+          "transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          exploded && "translate-y-1",
+        )}
+      />
+    </svg>
+  );
+}
 
 class CanvasErrorBoundary extends Component<
   { fallback: ReactNode; onError?: (() => void) | undefined; children: ReactNode },
@@ -215,55 +232,160 @@ export function HeroTileStage({
     setExploded(false);
   };
 
-  const posterElement = (
+  const fallbackPoster = (
     <Picture
       image={poster}
       alt={meta.name[lang]}
-      sizes={
-        variant === "hero" ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 56vw, 100vw"
-      }
+      sizes="(min-width: 1024px) 55vw, 100vw"
       priority
       className="h-full w-full"
     />
   );
 
-  const stageHeader = (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border bg-background px-4 py-2.5">
-      <span className="spec text-[0.6875rem] uppercase tracking-[0.14em] text-foreground/85">
-        {meta.code} / {meta.name[lang]} · {meta.dimensions}
-      </span>
-      <span className="spec text-[0.6875rem] uppercase tracking-[0.14em] text-muted-foreground">
-        {t.dragHint}
-      </span>
+  const renderDock = (compact: boolean) => (
+    <div
+      className={cn(
+        "inline-flex max-w-full flex-wrap items-center justify-center gap-2 border border-foreground/10 bg-card/85 px-2.5 py-1.5 backdrop-blur-md shadow-[0_14px_40px_-22px_rgba(20,19,18,0.24)] sm:gap-2.5 sm:px-3 sm:py-2",
+      )}
+    >
+      {!compact && (
+        <>
+          <div
+            role="group"
+            aria-label={lang === "tr" ? "Masa formu" : "Table form"}
+            className="relative grid grid-cols-2 border border-border bg-background/80 p-0.5"
+          >
+            <span
+              aria-hidden
+              className={cn(
+                "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                currentModel === "h" ? "translate-x-full" : "translate-x-0",
+              )}
+            />
+            {(["y", "h"] as const).map((id) => {
+              const item = TILE_TABLES[id];
+              const selected = id === currentModel;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-label={`${item.name[lang]} (${item.dimensions})`}
+                  aria-pressed={selected}
+                  onClick={() => handleModelSwitch(id)}
+                  className={cn(
+                    "spec relative z-10 cursor-pointer px-3 py-1 text-xs tracking-[0.06em] transition-colors duration-200",
+                    selected ? "text-background" : "text-foreground/75 hover:text-foreground",
+                  )}
+                >
+                  {item.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <span aria-hidden className="h-4 w-px bg-border" />
+        </>
+      )}
+
+      <div
+        role="group"
+        aria-label={lang === "tr" ? "Karo sırrı" : "Ceramic glaze"}
+        className="flex items-center gap-2 px-0.5"
+      >
+        {TILE_FINISHES.map((item) => {
+          const selected = item.id === finish;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={item.label[lang]}
+              aria-pressed={selected}
+              onClick={() => setFinish(item.id)}
+              className={cn(
+                "relative h-5 w-5 cursor-pointer transition-transform duration-200 sm:h-5.5 sm:w-5.5",
+                selected
+                  ? "scale-110 ring-1 ring-foreground ring-offset-2 ring-offset-card"
+                  : "opacity-85 hover:scale-105 hover:opacity-100",
+              )}
+              style={{
+                backgroundColor: item.tileHex,
+                boxShadow: `inset 0 0 0 2px ${item.groutHex}`,
+              }}
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 50%, rgba(0,0,0,0.1) 100%)",
+                }}
+              />
+            </button>
+          );
+        })}
+        <span className="spec hidden pl-1 text-xs text-foreground/85 sm:inline">
+          {activeFinishMeta.label[lang]}
+        </span>
+      </div>
+
+      <span aria-hidden className="h-4 w-px bg-border" />
+
+      <button
+        type="button"
+        aria-label={t.layers}
+        aria-pressed={exploded}
+        title={t.layers}
+        onClick={() => setExploded((v) => !v)}
+        className={cn(
+          "inline-flex h-7 cursor-pointer items-center justify-center px-2 transition-colors",
+          exploded
+            ? "bg-foreground text-background"
+            : "text-foreground/75 hover:bg-foreground/5 hover:text-foreground",
+        )}
+      >
+        <LayersIcon exploded={exploded} />
+      </button>
+
+      {!compact && (
+        <>
+          <span aria-hidden className="hidden h-4 w-px bg-border sm:block" />
+          <Link
+            to={localePath(lang, `/work/${meta.slug}`)}
+            className="spec group/lnk inline-flex w-full items-center justify-center gap-1.5 border-t border-border/60 pt-1.5 pb-0.5 text-xs text-foreground transition-colors hover:text-accent sm:w-auto sm:border-t-0 sm:px-1.5 sm:py-1"
+          >
+            <span>{meta.name[lang]}</span>
+            <Arrow className="h-3.5 w-3.5 transition-transform duration-200 group-hover/lnk:translate-x-0.5" />
+          </Link>
+        </>
+      )}
     </div>
   );
 
-  const stageViewport = (
+  const stageCanvas = (
     <div
       className={cn(
-        "relative overflow-hidden bg-tile select-none",
-        variant === "hero"
-          ? "aspect-[4/3] sm:aspect-[16/10] lg:flex-1 lg:aspect-auto lg:min-h-[480px]"
-          : "aspect-square",
+        "relative w-full select-none",
+        variant === "hero" ? "h-[330px] sm:h-[420px] lg:h-[500px]" : "aspect-square bg-[#eae5de]",
       )}
     >
       <div
-        className={cn(
-          "absolute inset-0 transition-opacity duration-500",
-          canvasReady && !webglFailed ? "pointer-events-none opacity-0" : "opacity-100",
-        )}
-      >
-        {posterElement}
-      </div>
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 68% 58% at 50% 54%, rgba(224,218,210,0.72) 0%, rgba(241,238,234,0) 76%)",
+        }}
+      />
+
+      {webglFailed && <div className="absolute inset-0 overflow-hidden">{fallbackPoster}</div>}
 
       {hasBox && CanvasComp && !webglFailed && (
         <div
           className={cn(
-            "absolute inset-0 transition-opacity duration-500",
+            "absolute inset-0 transition-opacity duration-300",
             canvasReady ? "opacity-100" : "opacity-0",
           )}
         >
-          <CanvasErrorBoundary fallback={posterElement} onError={() => setWebglFailed(true)}>
+          <CanvasErrorBoundary fallback={fallbackPoster} onError={() => setWebglFailed(true)}>
             <CanvasComp
               model={currentModel}
               finish={finish}
@@ -276,218 +398,31 @@ export function HeroTileStage({
           </CanvasErrorBoundary>
         </div>
       )}
-
-      {exploded && (
-        <div className="pointer-events-none absolute bottom-3 left-4 border border-border bg-background/90 px-2.5 py-1">
-          <span className="spec text-[0.6875rem] uppercase tracking-[0.12em] text-foreground">
-            {t.explodedHint}
-          </span>
-        </div>
-      )}
     </div>
   );
 
   if (variant === "detail") {
     return (
-      <div ref={containerRef} className={cn("border border-border bg-background", className)}>
-        {stageHeader}
-        {stageViewport}
-        <div className="grid gap-4 border-t border-border p-4 sm:grid-cols-[1fr_auto] sm:items-center">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="eyebrow">{t.surfaceLabel}</span>
-            <div className="flex items-center gap-1.5">
-              {TILE_FINISHES.map((item) => {
-                const active = item.id === finish;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-label={item.label[lang]}
-                    aria-pressed={active}
-                    onClick={() => setFinish(item.id)}
-                    className={cn(
-                      "flex h-8 w-8 items-center justify-center border transition-colors cursor-pointer",
-                      active
-                        ? "border-foreground bg-foreground/5"
-                        : "border-border hover:border-foreground/50",
-                    )}
-                  >
-                    <span
-                      className="h-5 w-5 border border-black/10"
-                      style={{
-                        backgroundColor: item.tileHex,
-                        boxShadow: `inset 0 0 0 2px ${item.groutHex}`,
-                      }}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-            <span className="spec text-xs text-muted-foreground">
-              {activeFinishMeta.label[lang]}
-            </span>
-          </div>
-          <button
-            type="button"
-            aria-pressed={exploded}
-            onClick={() => setExploded((v) => !v)}
-            className={cn(
-              "spec cursor-pointer border px-3.5 py-2 text-xs uppercase tracking-[0.12em] transition-colors",
-              exploded
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-background text-foreground hover:border-foreground",
-            )}
-          >
-            {exploded ? t.explodeOn : t.explodeOff}
-          </button>
+      <div
+        ref={containerRef}
+        className={cn("relative border border-border bg-[#eae5de]", className)}
+      >
+        {stageCanvas}
+        <div className="pointer-events-none absolute inset-x-0 bottom-4 z-10 flex justify-center px-3">
+          <div className="pointer-events-auto">{renderDock(true)}</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div
-      ref={containerRef}
-      className={cn("grid border border-border bg-background lg:grid-cols-12", className)}
-    >
-      <div className="flex flex-col lg:col-span-8">
-        {stageHeader}
-        {stageViewport}
-      </div>
-
-      <div className="flex flex-col justify-between border-t border-border bg-background lg:col-span-4 lg:border-t-0 lg:border-l">
-        <div>
-          <div className="flex items-center justify-between border-b border-border px-5 py-3">
-            <span className="eyebrow !text-accent">{t.interactiveLabel}</span>
-            <span className="spec text-[0.6875rem] uppercase tracking-[0.12em] text-muted-foreground">
-              {meta.tileModule}
-            </span>
-          </div>
-
-          <div className="border-b border-border p-5">
-            <p className="eyebrow">{t.modelLabel}</p>
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              {(["y", "h"] as const).map((id) => {
-                const item = TILE_TABLES[id];
-                const selected = id === currentModel;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => handleModelSwitch(id)}
-                    className={cn(
-                      "cursor-pointer border p-3 text-left transition-colors",
-                      selected
-                        ? "border-foreground bg-foreground text-background"
-                        : "border-border bg-background text-foreground hover:border-foreground/50",
-                    )}
-                  >
-                    <span
-                      className={cn(
-                        "spec block text-[0.6875rem] tracking-[0.12em]",
-                        selected ? "text-background/70" : "text-muted-foreground",
-                      )}
-                    >
-                      {item.code}
-                    </span>
-                    <span className="display mt-1 block text-xl">{item.name[lang]}</span>
-                    <span
-                      className={cn(
-                        "spec mt-1 block text-[0.6875rem]",
-                        selected ? "text-background/75" : "text-muted-foreground",
-                      )}
-                    >
-                      {item.dimensions}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-            <p className="mt-3 text-sm text-muted-foreground">{meta.subtitle[lang]}</p>
-          </div>
-
-          <div className="border-b border-border p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="eyebrow">{t.surfaceLabel}</p>
-              <span className="spec text-xs text-foreground">{activeFinishMeta.label[lang]}</span>
-            </div>
-            <div className="mt-3 grid grid-cols-4 gap-2">
-              {TILE_FINISHES.map((item) => {
-                const selected = item.id === finish;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-label={item.label[lang]}
-                    aria-pressed={selected}
-                    onClick={() => setFinish(item.id)}
-                    className={cn(
-                      "flex h-11 cursor-pointer items-center justify-center border transition-colors",
-                      selected
-                        ? "border-foreground bg-foreground/5"
-                        : "border-border hover:border-foreground/50",
-                    )}
-                  >
-                    <span
-                      className="h-6 w-6 border border-black/10"
-                      style={{
-                        backgroundColor: item.tileHex,
-                        boxShadow: `inset 0 0 0 2.5px ${item.groutHex}`,
-                      }}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="border-b border-border p-5 lg:border-b-0">
-            <button
-              type="button"
-              aria-pressed={exploded}
-              onClick={() => setExploded((v) => !v)}
-              className={cn(
-                "flex w-full cursor-pointer items-center justify-between border px-4 py-3 text-left transition-colors",
-                exploded
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-background text-foreground hover:border-foreground",
-              )}
-            >
-              <span>
-                <span className="spec block text-xs uppercase tracking-[0.12em]">
-                  {exploded ? t.explodeOn : t.explodeOff}
-                </span>
-                <span
-                  className={cn(
-                    "mt-0.5 block text-xs",
-                    exploded ? "text-background/75" : "text-muted-foreground",
-                  )}
-                >
-                  {t.explodeMeta}
-                </span>
-              </span>
-              <span className="spec text-sm">{exploded ? "−" : "+"}</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="grid gap-2 border-t border-border p-5">
-          <Link
-            to={localePath(lang, `/work/${meta.slug}`)}
-            className="group/lnk flex items-center justify-between bg-foreground px-4 py-3 text-sm font-medium text-background transition-colors hover:bg-accent"
-          >
-            <span>{t.inspect}</span>
-            <Arrow className="h-4 w-4 transition-transform group-hover/lnk:translate-x-1" />
-          </Link>
-          <Link
-            to="/kendin-yap"
-            className="flex items-center justify-between border border-border px-4 py-2.5 text-sm text-foreground transition-colors hover:border-foreground"
-          >
-            <span>{t.openDiy}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" />
-          </Link>
-        </div>
+    <div ref={containerRef} className={cn("relative flex flex-col items-center", className)}>
+      {stageCanvas}
+      <div className="relative z-10 -mt-3 flex flex-col items-center gap-2.5 sm:-mt-5">
+        {renderDock(false)}
+        <p className="spec text-center text-[0.6875rem] tracking-[0.02em] text-muted-foreground sm:text-xs">
+          {meta.name[lang]} · {meta.dimensions} · {t.tileUnit}
+        </p>
       </div>
     </div>
   );

@@ -1,29 +1,23 @@
-import { projects, storeProducts } from "@/data/projects";
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { getProjectBySlug, projects, storeProducts, type ProjectItem } from "@/data/projects";
 import { contact, localePath, siteContent, type Language } from "@/data/translations";
 import { trackEvent } from "@/lib/analytics";
 import { Arrow, ButtonLink } from "@/components/site/Button";
 import { HeroTileStage } from "@/components/site/HeroTileStage";
 import { InstagramIcon } from "@/components/site/Instagram";
-import { PrintedTitle } from "@/components/site/PrintedTitle";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
+import { Picture } from "@/components/site/Picture";
 import { ReelPhone } from "@/components/site/ReelPhone";
-import { Reveal } from "@/components/site/Reveal";
 import { Label, SectionHead, ServiceList } from "@/components/site/Sections";
 import { WorkIndex } from "@/components/site/WorkIndex";
 
 export function HomePage({ lang }: { lang: Language }) {
   return (
-    <SiteLayout lang={lang} navOverlay>
+    <SiteLayout lang={lang} navOverlay={false}>
       <Hero lang={lang} />
-      <section
-        className="border-t border-border bg-background md:hidden"
-        aria-label={lang === "tr" ? "İnteraktif 3D karo sehpalar" : "Interactive 3D tile tables"}
-      >
-        <div className="wrap py-8">
-          <HeroTileStage lang={lang} />
-        </div>
-      </section>
       <Chain lang={lang} />
+      <TileSpotlight lang={lang} />
       <Work lang={lang} />
       <Workshop lang={lang} />
       <Services lang={lang} />
@@ -36,52 +30,20 @@ function Hero({ lang }: { lang: Language }) {
   const t = siteContent[lang].hero;
 
   return (
-    <section className="relative overflow-hidden bg-ink text-background md:bg-background md:text-foreground">
-      {/* Phones: the vertical "process" reel behind the title. Its sources only match
-          below md, so desktop never downloads it; desktop gets the interactive 3D tile table stage. */}
-      <div aria-hidden className="absolute inset-0 md:hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url(/reels/hero-tall.webp)" }}
-        />
-        <video
-          className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-        >
-          <source
-            src="/reels/hero-tall.mp4"
-            type="video/mp4"
-            media="(max-width: 767px) and (max-aspect-ratio: 4/5)"
-          />
-          <source src="/reels/hero-wide.mp4" type="video/mp4" media="(max-width: 767px)" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-ink/30" />
-      </div>
-
-      <div className="wrap relative flex min-h-[100svh] flex-col justify-end pt-32 pb-12 md:min-h-0 md:pt-32 md:pb-20">
-        <div className="md:grid md:grid-cols-12 md:items-end md:gap-6">
-          <div className="md:col-span-7">
-            <p className="eyebrow !text-background/75 md:!text-muted-foreground">{t.eyebrow}</p>
-            <PrintedTitle className="display mt-5 text-[19vw] leading-[0.92] sm:text-[13vw] md:w-fit md:text-[8.4vw] 2xl:text-[8.5rem]">
+    <section className="overflow-hidden bg-background text-foreground">
+      <div className="wrap pt-24 pb-12 md:pt-28 md:pb-16 lg:flex lg:min-h-[84svh] lg:items-center lg:py-24">
+        <div className="grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <p className="eyebrow">{t.eyebrow}</p>
+            <h1 className="display mt-4 text-[13.5vw] leading-[0.9] sm:text-[9vw] lg:text-[5.4vw] 2xl:text-[4.85rem]">
               {t.title}
-            </PrintedTitle>
-          </div>
-          <div
-            className="rise mt-8 md:col-span-5 md:mt-0 md:pb-3"
-            style={{ animationDelay: "120ms" }}
-          >
-            <p className="max-w-md text-lg leading-snug text-background/80 md:text-muted-foreground">
+            </h1>
+            <p className="mt-5 max-w-md text-lg leading-snug text-muted-foreground md:text-xl">
               {t.lead}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-8 hidden flex-wrap gap-3 lg:flex">
               <ButtonLink
                 href={localePath(lang, "/start-project")}
-                variant="light"
-                className="md:bg-foreground md:text-background"
                 onClick={() => trackEvent({ name: "start_project_click", location: "hero" })}
               >
                 {t.cta}
@@ -90,7 +52,6 @@ function Hero({ lang }: { lang: Language }) {
               <ButtonLink
                 href={contact.store}
                 variant="outline"
-                className="border-background/40 text-background hover:border-background md:border-border md:text-foreground md:hover:border-foreground"
                 onClick={() =>
                   trackEvent({ name: "store_click", destination: contact.store, location: "hero" })
                 }
@@ -99,37 +60,160 @@ function Hero({ lang }: { lang: Language }) {
               </ButtonLink>
             </div>
           </div>
-        </div>
 
-        {/* Desktop: interactive 3D Y & H tile furniture showcase. */}
-        <HeroTileStage lang={lang} className="mt-12 hidden md:grid" />
+          <div className="lg:col-span-7">
+            <HeroTileStage lang={lang} />
+          </div>
+
+          <div className="flex flex-wrap gap-3 lg:hidden">
+            <ButtonLink
+              href={localePath(lang, "/start-project")}
+              onClick={() => trackEvent({ name: "start_project_click", location: "hero" })}
+            >
+              {t.cta}
+              <Arrow />
+            </ButtonLink>
+            <ButtonLink
+              href={contact.store}
+              variant="outline"
+              onClick={() =>
+                trackEvent({ name: "store_click", destination: contact.store, location: "hero" })
+              }
+            >
+              {t.secondary}
+            </ButtonLink>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
-/** The whole chain under one roof, lit step by step like a job moving down the bench. */
 function Chain({ lang }: { lang: Language }) {
   const t = siteContent[lang].chain;
   return (
-    <section className="on-ink layers">
+    <section className="on-ink border-y border-border">
       <div className="wrap flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10 md:py-7">
         <p className="eyebrow shrink-0 !text-accent">{t.label}</p>
         <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 md:flex-1 md:justify-between md:gap-x-4">
           {t.steps.map((step, i) => (
             <li key={step} className="flex items-center gap-3 md:flex-1 md:gap-4">
-              <span
-                className="rise display text-2xl md:text-3xl xl:text-4xl"
-                style={{ animationDelay: `${500 + i * 140}ms` }}
-              >
-                {step}
-              </span>
+              <span className="display text-2xl md:text-3xl xl:text-4xl">{step}</span>
               {i < t.steps.length - 1 && (
                 <span aria-hidden className="h-px w-4 bg-border md:w-auto md:flex-1" />
               )}
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+function SpotlightCard({
+  project,
+  lang,
+  aspectClass,
+  sizes,
+}: {
+  project: ProjectItem;
+  lang: Language;
+  aspectClass: string;
+  sizes: string;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const altImage = project.gallery[0];
+
+  return (
+    <Link
+      to={localePath(lang, `/work/${project.slug}`)}
+      onClick={() =>
+        trackEvent({ name: "project_view", slug: project.slug, projectName: project.name })
+      }
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setHovered(true);
+      }}
+      onFocus={() => setHovered(true)}
+      className="group block"
+    >
+      <div className={`relative overflow-hidden bg-tile ${aspectClass}`}>
+        <Picture
+          image={project.cover}
+          alt={project.cover.alt[lang]}
+          sizes={sizes}
+          className="absolute inset-0"
+          imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+        />
+        {altImage && hovered && (
+          <Picture
+            image={altImage}
+            alt=""
+            sizes={sizes}
+            className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+          />
+        )}
+      </div>
+      <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-border pt-3">
+        <div>
+          <h2 className="display text-3xl transition-colors group-hover:text-accent md:text-4xl">
+            {project.name}
+          </h2>
+          <p className="mt-1 text-[0.9375rem] text-muted-foreground">{project.summary[lang]}</p>
+        </div>
+        <span className="spec shrink-0 text-muted-foreground">{project.metaLabel?.[lang]}</span>
+      </div>
+    </Link>
+  );
+}
+
+function TileSpotlight({ lang }: { lang: Language }) {
+  const yCol = getProjectBySlug("y-koleksiyon");
+  const hCol = getProjectBySlug("h-koleksiyon");
+  if (!yCol || !hCol) return null;
+
+  return (
+    <section className="border-b border-border">
+      <div className="wrap py-20 md:py-28">
+        <Label index="01" aside="10 × 10 CM" className="mb-8 md:mb-10">
+          {lang === "tr" ? "Karo mobilya koleksiyonları" : "Ceramic tile furniture"}
+        </Label>
+
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <SpotlightCard
+              project={yCol}
+              lang={lang}
+              aspectClass="aspect-[4/5]"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+            />
+          </div>
+
+          <div className="lg:col-span-7 lg:pt-12">
+            <SpotlightCard
+              project={hCol}
+              lang={lang}
+              aspectClass="aspect-[4/3]"
+              sizes="(min-width: 1024px) 54vw, 100vw"
+            />
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-border bg-card p-5 sm:px-6">
+              <div>
+                <p className="eyebrow text-accent">
+                  {lang === "tr" ? "Karo stüdyo" : "Tile studio"}
+                </p>
+                <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
+                  {lang === "tr"
+                    ? "Karo rengi, derz tonu ve ölçüyü odana göre 3D olarak seç."
+                    : "Choose your glaze colour, grout tone and table proportions in 3D."}
+                </p>
+              </div>
+              <ButtonLink href="/kendin-yap" variant="outline">
+                {lang === "tr" ? "Kendin Yap 3D" : "Open 3D Studio"}
+                <Arrow />
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -142,7 +226,7 @@ function Work({ lang }: { lang: Language }) {
       <div className="wrap py-20 md:py-28">
         <SectionHead
           title={t.title}
-          index="01"
+          index="02"
           label={t.label}
           aside={`${projects.length} ${t.collections} · ${storeProducts.length} ${t.products}`}
           href={localePath(lang, "/work")}
@@ -160,16 +244,14 @@ function Work({ lang }: { lang: Language }) {
 function Workshop({ lang }: { lang: Language }) {
   const t = siteContent[lang].workshop;
   return (
-    <section className="on-ink layers overflow-hidden">
+    <section className="on-ink overflow-hidden">
       <div className="wrap py-20 md:py-28">
-        <Label index="02" aside="@100kraft">
+        <Label index="03" aside="@100kraft">
           {t.label}
         </Label>
-        <div className="mt-10 grid items-center gap-14 md:mt-0 md:grid-cols-12">
-          <div className="md:col-span-6 lg:col-span-5">
-            <Reveal>
-              <h2 className="display text-[15vw] md:text-7xl lg:text-8xl">{t.title}</h2>
-            </Reveal>
+        <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="display text-[15vw] md:text-7xl lg:text-8xl">{t.title}</h2>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">{t.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={contact.instagram}>
@@ -182,7 +264,7 @@ function Workshop({ lang }: { lang: Language }) {
               </ButtonLink>
             </div>
           </div>
-          <div className="md:col-span-6 lg:col-start-7">
+          <div className="lg:col-span-8">
             <ReelPhone lang={lang} />
           </div>
         </div>
@@ -198,7 +280,7 @@ function Services({ lang }: { lang: Language }) {
       <div className="wrap py-20 md:py-28">
         <SectionHead
           title={t.title}
-          index="03"
+          index="04"
           label={t.label}
           href={localePath(lang, "/services")}
           linkLabel={t.all}

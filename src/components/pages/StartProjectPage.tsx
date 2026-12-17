@@ -234,7 +234,7 @@ export function StartProjectPage({ lang }: { lang: Language }) {
             <button
               type="submit"
               disabled={status === "sending" || status === "done"}
-              className="group relative isolate inline-flex h-12 items-center gap-2 overflow-hidden bg-foreground px-8 text-[0.9375rem] font-medium text-background transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-accent before:transition-transform before:duration-300 before:ease-[steps(6,end)] hover:text-accent-foreground hover:before:translate-y-0 disabled:opacity-60"
+              className="group relative isolate inline-flex h-12 items-center gap-2 overflow-hidden bg-foreground px-8 text-[0.9375rem] font-medium text-background transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-accent before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-accent-foreground hover:before:translate-y-0 disabled:opacity-60"
             >
               {status === "sending" ? c.sending : c.submit}
               <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />

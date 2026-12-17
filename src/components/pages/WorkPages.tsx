@@ -133,29 +133,39 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
         <div className="mt-6 grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             {project.model3d && (
-              <div className="mb-3 inline-flex border border-border bg-background">
-                <button
-                  type="button"
-                  onClick={() => setViewMode("photo")}
-                  className={`spec cursor-pointer px-4 py-2 text-xs uppercase tracking-[0.12em] transition-colors ${
-                    viewMode === "photo"
-                      ? "bg-foreground text-background"
-                      : "text-foreground hover:bg-tile"
-                  }`}
-                >
-                  {c.photoTab}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode("3d")}
-                  className={`spec cursor-pointer border-l border-border px-4 py-2 text-xs uppercase tracking-[0.12em] transition-colors ${
-                    viewMode === "3d"
-                      ? "bg-foreground text-background"
-                      : "text-foreground hover:bg-tile"
-                  }`}
-                >
-                  {c.view3dTab}
-                </button>
+              <div className="mb-3 inline-flex items-center">
+                <div className="relative inline-grid grid-cols-2 border border-border bg-card p-0.5">
+                  <span
+                    aria-hidden
+                    className={`pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] bg-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      viewMode === "3d" ? "translate-x-full" : "translate-x-0"
+                    }`}
+                  />
+                  <button
+                    type="button"
+                    aria-pressed={viewMode === "photo"}
+                    onClick={() => setViewMode("photo")}
+                    className={`spec relative z-10 cursor-pointer px-4 py-1.5 text-xs transition-colors duration-200 ${
+                      viewMode === "photo"
+                        ? "text-background"
+                        : "text-foreground/75 hover:text-foreground"
+                    }`}
+                  >
+                    {c.photoTab}
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={viewMode === "3d"}
+                    onClick={() => setViewMode("3d")}
+                    className={`spec relative z-10 cursor-pointer px-4 py-1.5 text-xs transition-colors duration-200 ${
+                      viewMode === "3d"
+                        ? "text-background"
+                        : "text-foreground/75 hover:text-foreground"
+                    }`}
+                  >
+                    {c.view3dTab}
+                  </button>
+                </div>
               </div>
             )}
 
