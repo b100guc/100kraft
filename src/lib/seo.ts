@@ -1,6 +1,6 @@
 import type { Language } from "@/data/translations";
 
-const ORIGIN = "https://100kraft.com";
+const ORIGIN = "https://www.100kraft.com";
 
 /** Head tags for a page that exists in both languages. `path` is the Turkish path, e.g. "/work". */
 export function pageHead({

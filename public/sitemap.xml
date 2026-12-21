@@ -1,453 +1,453 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://100kraft.com/</loc>
+    <loc>https://www.100kraft.com/</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/"/>
     <changefreq>weekly</changefreq>
     <priority>1</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en</loc>
+    <loc>https://www.100kraft.com/en</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/"/>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work</loc>
+    <loc>https://www.100kraft.com/work</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work</loc>
+    <loc>https://www.100kraft.com/en/work</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/y-koleksiyon</loc>
+    <loc>https://www.100kraft.com/work/y-koleksiyon</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/y-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/y-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/y-koleksiyon"/>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/0-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/1-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/2-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/3-480.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/y-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/y-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/y-koleksiyon"/>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/0-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/1-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/2-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/3-480.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/y-koleksiyon</loc>
+    <loc>https://www.100kraft.com/en/work/y-koleksiyon</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/y-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/y-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/y-koleksiyon"/>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/0-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/1-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/2-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/y-koleksiyon/3-480.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/y-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/y-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/y-koleksiyon"/>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/0-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/1-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/2-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/y-koleksiyon/3-480.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/h-koleksiyon</loc>
+    <loc>https://www.100kraft.com/work/h-koleksiyon</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/h-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/h-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/h-koleksiyon"/>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/0-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/1-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/2-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/3-960.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/h-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/h-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/h-koleksiyon"/>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/0-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/1-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/2-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/3-960.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/h-koleksiyon</loc>
+    <loc>https://www.100kraft.com/en/work/h-koleksiyon</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/h-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/h-koleksiyon"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/h-koleksiyon"/>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/0-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/1-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/2-960.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/collections/h-koleksiyon/3-960.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/h-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/h-koleksiyon"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/h-koleksiyon"/>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/0-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/1-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/2-960.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/collections/h-koleksiyon/3-960.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/wall-decor-series</loc>
+    <loc>https://www.100kraft.com/work/wall-decor-series</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/wall-decor-series"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/wall-decor-series"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/wall-decor-series"/>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/0-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/1-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/2-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/3-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/wall-decor-series"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/wall-decor-series"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/wall-decor-series"/>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/0-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/1-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/2-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/3-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/wall-decor-series</loc>
+    <loc>https://www.100kraft.com/en/work/wall-decor-series</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/wall-decor-series"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/wall-decor-series"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/wall-decor-series"/>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/0-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/1-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/2-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/wall-decor-1/3-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/wall-decor-series"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/wall-decor-series"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/wall-decor-series"/>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/0-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/1-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/2-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/wall-decor-1/3-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/the-dragons-keeper</loc>
+    <loc>https://www.100kraft.com/work/the-dragons-keeper</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/the-dragons-keeper"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/the-dragons-keeper"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/the-dragons-keeper"/>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/0-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/1-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/2-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/3-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/the-dragons-keeper"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/the-dragons-keeper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/the-dragons-keeper"/>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/0-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/1-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/2-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/3-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/the-dragons-keeper</loc>
+    <loc>https://www.100kraft.com/en/work/the-dragons-keeper</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/the-dragons-keeper"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/the-dragons-keeper"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/the-dragons-keeper"/>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/0-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/1-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/2-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/3-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/the-dragons-keeper"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/the-dragons-keeper"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/the-dragons-keeper"/>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/0-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/1-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/2-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/the-dragons-keeper-ejderha-taki-askisi-ve-duvar-dekoru/3-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/flexi-dragons</loc>
+    <loc>https://www.100kraft.com/work/flexi-dragons</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/flexi-dragons"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/flexi-dragons"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/flexi-dragons"/>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/0-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/1-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/2-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/3-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/flexi-dragons"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/flexi-dragons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/flexi-dragons"/>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/0-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/1-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/2-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/3-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/flexi-dragons</loc>
+    <loc>https://www.100kraft.com/en/work/flexi-dragons</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/flexi-dragons"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/flexi-dragons"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/flexi-dragons"/>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/0-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/1-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/2-1600.webp</image:loc></image:image>
-    <image:image><image:loc>https://100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/3-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/flexi-dragons"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/flexi-dragons"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/flexi-dragons"/>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/0-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/1-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/2-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.100kraft.com/store/toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajli-set/3-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/kamp-atesi</loc>
+    <loc>https://www.100kraft.com/work/kamp-atesi</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/kamp-atesi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/kamp-atesi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/kamp-atesi"/>
-    <image:image><image:loc>https://100kraft.com/store/kamp-atesi/0-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/kamp-atesi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/kamp-atesi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/kamp-atesi"/>
+    <image:image><image:loc>https://www.100kraft.com/store/kamp-atesi/0-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/kamp-atesi</loc>
+    <loc>https://www.100kraft.com/en/work/kamp-atesi</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/kamp-atesi"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/kamp-atesi"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/kamp-atesi"/>
-    <image:image><image:loc>https://100kraft.com/store/kamp-atesi/0-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/kamp-atesi"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/kamp-atesi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/kamp-atesi"/>
+    <image:image><image:loc>https://www.100kraft.com/store/kamp-atesi/0-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/work/grainztag-pet</loc>
+    <loc>https://www.100kraft.com/work/grainztag-pet</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/grainztag-pet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/grainztag-pet"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/grainztag-pet"/>
-    <image:image><image:loc>https://100kraft.com/store/grainztag-pet2/0-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/grainztag-pet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/grainztag-pet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/grainztag-pet"/>
+    <image:image><image:loc>https://www.100kraft.com/store/grainztag-pet2/0-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/work/grainztag-pet</loc>
+    <loc>https://www.100kraft.com/en/work/grainztag-pet</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/work/grainztag-pet"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/work/grainztag-pet"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/work/grainztag-pet"/>
-    <image:image><image:loc>https://100kraft.com/store/grainztag-pet2/0-1600.webp</image:loc></image:image>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/work/grainztag-pet"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/work/grainztag-pet"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/work/grainztag-pet"/>
+    <image:image><image:loc>https://www.100kraft.com/store/grainztag-pet2/0-1600.webp</image:loc></image:image>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services</loc>
+    <loc>https://www.100kraft.com/services</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services</loc>
+    <loc>https://www.100kraft.com/en/services</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services/product-design</loc>
+    <loc>https://www.100kraft.com/services/product-design</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/product-design"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/product-design"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/product-design"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/product-design"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/product-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/product-design"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services/product-design</loc>
+    <loc>https://www.100kraft.com/en/services/product-design</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/product-design"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/product-design"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/product-design"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/product-design"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/product-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/product-design"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services/3d-design-cad</loc>
+    <loc>https://www.100kraft.com/services/3d-design-cad</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/3d-design-cad"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/3d-design-cad"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/3d-design-cad"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/3d-design-cad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/3d-design-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/3d-design-cad"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services/3d-design-cad</loc>
+    <loc>https://www.100kraft.com/en/services/3d-design-cad</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/3d-design-cad"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/3d-design-cad"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/3d-design-cad"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/3d-design-cad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/3d-design-cad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/3d-design-cad"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services/3d-printing</loc>
+    <loc>https://www.100kraft.com/services/3d-printing</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/3d-printing"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/3d-printing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/3d-printing"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/3d-printing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/3d-printing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/3d-printing"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services/3d-printing</loc>
+    <loc>https://www.100kraft.com/en/services/3d-printing</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/3d-printing"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/3d-printing"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/3d-printing"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/3d-printing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/3d-printing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/3d-printing"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services/rapid-prototyping</loc>
+    <loc>https://www.100kraft.com/services/rapid-prototyping</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/rapid-prototyping"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/rapid-prototyping"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/rapid-prototyping"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/rapid-prototyping"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/rapid-prototyping"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/rapid-prototyping"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services/rapid-prototyping</loc>
+    <loc>https://www.100kraft.com/en/services/rapid-prototyping</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/rapid-prototyping"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/rapid-prototyping"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/rapid-prototyping"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/rapid-prototyping"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/rapid-prototyping"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/rapid-prototyping"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services/mold-design</loc>
+    <loc>https://www.100kraft.com/services/mold-design</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/mold-design"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/mold-design"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/mold-design"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/mold-design"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/mold-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/mold-design"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services/mold-design</loc>
+    <loc>https://www.100kraft.com/en/services/mold-design</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/mold-design"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/mold-design"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/mold-design"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/mold-design"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/mold-design"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/mold-design"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/services/manufacturing-consulting</loc>
+    <loc>https://www.100kraft.com/services/manufacturing-consulting</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/manufacturing-consulting"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/manufacturing-consulting"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/manufacturing-consulting"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/manufacturing-consulting"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/manufacturing-consulting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/manufacturing-consulting"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/services/manufacturing-consulting</loc>
+    <loc>https://www.100kraft.com/en/services/manufacturing-consulting</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/services/manufacturing-consulting"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/services/manufacturing-consulting"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/services/manufacturing-consulting"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/services/manufacturing-consulting"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/services/manufacturing-consulting"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/services/manufacturing-consulting"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/atelier</loc>
+    <loc>https://www.100kraft.com/atelier</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/atelier"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/atelier"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/atelier"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/atelier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/atelier"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/atelier"/>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/atelier</loc>
+    <loc>https://www.100kraft.com/en/atelier</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/atelier"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/atelier"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/atelier"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/atelier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/atelier"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/atelier"/>
     <changefreq>monthly</changefreq>
     <priority>0.65</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/start-project</loc>
+    <loc>https://www.100kraft.com/start-project</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/start-project"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/start-project"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/start-project"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/start-project"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/start-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/start-project"/>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/en/start-project</loc>
+    <loc>https://www.100kraft.com/en/start-project</loc>
     <lastmod>2026-12-17</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://100kraft.com/start-project"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://100kraft.com/en/start-project"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://100kraft.com/start-project"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.100kraft.com/start-project"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.100kraft.com/en/start-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.100kraft.com/start-project"/>
     <changefreq>yearly</changefreq>
     <priority>0.55</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/kendin-yap</loc>
+    <loc>https://www.100kraft.com/kendin-yap</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog</loc>
+    <loc>https://www.100kraft.com/blog</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/3d-baski-fiyatlari-nasil-belirlenir</loc>
+    <loc>https://www.100kraft.com/blog/3d-baski-fiyatlari-nasil-belirlenir</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/3d-baski-icin-dosya-hazirlama-stl-step</loc>
+    <loc>https://www.100kraft.com/blog/3d-baski-icin-dosya-hazirlama-stl-step</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/3d-baski-malzeme-secimi-pla-petg-abs-tpu</loc>
+    <loc>https://www.100kraft.com/blog/3d-baski-malzeme-secimi-pla-petg-abs-tpu</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/3d-baski-yuzey-islemleri-zimpara-astar-boya</loc>
+    <loc>https://www.100kraft.com/blog/3d-baski-yuzey-islemleri-zimpara-astar-boya</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/eklemli-flexi-figur-nasil-tasarlanir</loc>
+    <loc>https://www.100kraft.com/blog/eklemli-flexi-figur-nasil-tasarlanir</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/fdm-sla-sls-hangi-3d-baski-teknolojisi</loc>
+    <loc>https://www.100kraft.com/blog/fdm-sla-sls-hangi-3d-baski-teknolojisi</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/fikirden-prototipe-urun-gelistirme-sureci</loc>
+    <loc>https://www.100kraft.com/blog/fikirden-prototipe-urun-gelistirme-sureci</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/hizli-prototipleme-ile-kalip-maliyeti-dusurmek</loc>
+    <loc>https://www.100kraft.com/blog/hizli-prototipleme-ile-kalip-maliyeti-dusurmek</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/moduler-duvar-dekoru-wall-decor</loc>
+    <loc>https://www.100kraft.com/blog/moduler-duvar-dekoru-wall-decor</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/nfc-etiketli-akilli-urunler-grainztag</loc>
+    <loc>https://www.100kraft.com/blog/nfc-etiketli-akilli-urunler-grainztag</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/silikon-kalip-ve-dokum-kucuk-seri-uretim</loc>
+    <loc>https://www.100kraft.com/blog/silikon-kalip-ve-dokum-kucuk-seri-uretim</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://100kraft.com/blog/tersine-muhendislik-kirik-parcayi-yeniden-uretmek</loc>
+    <loc>https://www.100kraft.com/blog/tersine-muhendislik-kirik-parcayi-yeniden-uretmek</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

@@ -64,7 +64,7 @@ export function serviceDetailHead(service: ServiceItem, lang: Language) {
         name: service.title[lang],
         description: service.intro[lang],
         areaServed: "TR",
-        provider: { "@id": "https://100kraft.com/#business" },
+        provider: { "@id": "https://www.100kraft.com/#business" },
       },
       faqLd(service.faq.map((f) => ({ q: f.q[lang], a: f.a[lang] }))),
       breadcrumbLd([
@@ -96,8 +96,8 @@ export function blogPostHead(post: BlogPost) {
         inLanguage: "tr-TR",
         wordCount: post.words,
         mainEntityOfPage: absolute(url),
-        author: { "@type": "Organization", name: "100KRAFT", url: "https://100kraft.com" },
-        publisher: { "@id": "https://100kraft.com/#business" },
+        author: { "@type": "Organization", name: "100KRAFT", url: "https://www.100kraft.com" },
+        publisher: { "@id": "https://www.100kraft.com/#business" },
       },
       ...(post.faq.length ? [faqLd(post.faq)] : []),
       breadcrumbLd([

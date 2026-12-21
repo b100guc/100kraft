@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ORIGIN = "https://100kraft.com";
+const ORIGIN = "https://www.100kraft.com";
 const today = new Date().toISOString().slice(0, 10);
 const store = JSON.parse(await readFile(path.join(root, "src/data/store.generated.json"), "utf8"));
 const blog = JSON.parse(await readFile(path.join(root, "src/data/blog.generated.json"), "utf8"));
