@@ -72,7 +72,7 @@ interface SceneProps {
   dressed: boolean;
   paused: boolean;
   dragRef: React.MutableRefObject<DragState>;
-  onReady?: (() => void) | undefined;
+  onSlow: () => void;
 }
 
 /** Large pale floor tiles, drawn once into a repeating texture (joints only, transparent). */
@@ -137,7 +137,7 @@ function Scene({
   dressed,
   paused,
   dragRef,
-  onReady,
+  onSlow,
 }: SceneProps) {
   const rootRef = useRef<THREE.Group>(null);
   const tileRef = useRef<THREE.InstancedMesh>(null);
@@ -148,12 +148,11 @@ function Scene({
   const cladRef = useRef(still || dressed ? 1 : 0);
   const paintedRef = useRef("");
   const modelRef = useRef(model);
-  const readyRef = useRef(false);
   const timeRef = useRef(0);
 
   const slowRef = useRef({ frames: 0, seconds: 0 });
 
-  const { camera, size, setDpr } = useThree();
+  const { camera, size } = useThree();
   const scratch = useMemo(
     () => ({ dummy: new THREE.Object3D(), color: new THREE.Color(), pos: new THREE.Vector3() }),
     [],
@@ -303,11 +302,7 @@ function Scene({
     const slow = slowRef.current;
     if (lite && slow.frames < 30 && ++slow.frames > 6) {
       slow.seconds += delta;
-      if (slow.frames === 30 && slow.seconds / 24 > 1 / 28) setDpr(1);
-    }
-    if (!readyRef.current) {
-      readyRef.current = true;
-      onReady?.();
+      if (slow.frames === 30 && slow.seconds / 24 > 1 / 28) onSlow();
     }
 
     cladRef.current = Math.min(1, cladRef.current + dt / CLAD_SECONDS);
@@ -556,6 +551,7 @@ export default function TileFurnitureCanvas({
   const aliveRef = useRef(true);
   const [box, setBox] = useState<{ width: number; height: number } | null>(null);
   const [compiled, setCompiled] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   const release = () => {
     dragRef.current.isDragging = false;
@@ -601,7 +597,7 @@ export default function TileFurnitureCanvas({
         shadows: true,
         // Nothing is drawn until the shaders are ready, so the page stays responsive meanwhile.
         frameloop: !compiled ? "never" : lite || paused ? "demand" : "always",
-        dpr: lite ? [1, 1.5] : [1, 1.75],
+        dpr: slow ? 1 : lite ? [1, 1.5] : [1, 1.75],
         size: { ...box, top: 0, left: 0 },
         gl: {
           antialias: true,
@@ -644,12 +640,22 @@ export default function TileFurnitureCanvas({
             dressed={dressed}
             paused={paused}
             dragRef={dragRef}
-            onReady={onReady}
+            onSlow={() => setSlow(true)}
           />
         </>,
       );
       if (mounting) {
         const { gl, scene, camera } = store.getState();
+        // Show the canvas once a frame is really in it. Reading a pixel waits for the graphics
+        // chip, and a corner of the floor is never black unless drawing silently failed.
+        scene.onAfterRender = () => {
+          scene.onAfterRender = () => {};
+          const pixel = new Uint8Array(4);
+          const context = gl.getContext();
+          context.readPixels(4, 4, 1, 1, context.RGBA, context.UNSIGNED_BYTE, pixel);
+          if (pixel[0]! + pixel[1]! + pixel[2]! === 0) fail();
+          else if (aliveRef.current) onReady?.();
+        };
         await gl.compileAsync(scene, camera);
         if (aliveRef.current) setCompiled(true);
       }
