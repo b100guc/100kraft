@@ -265,15 +265,15 @@ export const projects: ProjectItem[] = [
     name: "Wall Decor",
     category: { tr: "Duvar dekoru", en: "Wall decor" },
     summary: {
-      tr: "Geometrik kabartmalı, modüler duvar panelleri.",
-      en: "Modular wall panels with a geometric relief.",
+      tr: "Geometrik kabartmalı, modüler beton duvar panelleri.",
+      en: "Modular concrete wall panels with a geometric relief.",
     },
     body: {
-      tr: "İki desen, dört renk, üç çerçeve. Paneller tek başına ya da yan yana kullanılıyor; üçlü formatta her bölümün rengi ayrı seçiliyor. Tasarım, baskı ve montaj atölyede.",
-      en: "Two patterns, four colours, three frames. Panels work alone or side by side; in the triptych each section takes its own colour. Design, printing and assembly happen in the workshop.",
+      tr: "İki desen, dört renk, üç çerçeve. Paneller tek başına ya da yan yana kullanılıyor; üçlü formatta her bölümün rengi ayrı seçiliyor. Tasarım, beton döküm ve montaj atölyede.",
+      en: "Two patterns, four colours, three frames. Panels work alone or side by side; in the triptych each section takes its own colour. Design, concrete casting and assembly happen in the workshop.",
     },
     specs: [
-      { label: { tr: "Üretim", en: "Process" }, value: { tr: "3D baskı", en: "3D printed" } },
+      { label: { tr: "Üretim", en: "Process" }, value: { tr: "Beton döküm", en: "Cast concrete" } },
       {
         label: { tr: "Ölçü", en: "Size" },
         value: {
@@ -312,7 +312,7 @@ export const projects: ProjectItem[] = [
       img("wall-decor-2", 3, "Wall Decor #2, mavi", "Wall Decor #2, blue"),
       ...heroPanels,
     ],
-    services: ["product-design", "3d-design-cad", "3d-printing"],
+    services: ["product-design", "3d-design-cad", "mold-design"],
   },
   {
     slug: "the-dragons-keeper",
