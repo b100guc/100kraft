@@ -127,7 +127,9 @@ export function HeroTileStage({
       priority
       className={cn(
         "absolute",
-        variant === "hero" ? "inset-x-0 top-[42%] bottom-0 lg:top-0 lg:left-1/2" : "inset-0",
+        variant === "hero"
+          ? "inset-x-0 top-[max(50%,22rem)] bottom-0 lg:top-16 lg:left-[58%]"
+          : "inset-0",
       )}
     />
   );
@@ -147,7 +149,11 @@ export function HeroTileStage({
                 onClick={() => pickModel(id)}
                 className={cn(
                   "rounded-md px-3 py-2 text-left text-sm leading-tight transition-colors",
-                  on ? "bg-foreground text-background" : "bg-white/35 hover:bg-white/70",
+                  on
+                    ? "bg-foreground text-background"
+                    : failed
+                      ? "bg-white"
+                      : "bg-white/35 hover:bg-white/70",
                 )}
               >
                 <span className="block font-semibold">{item.kind[lang]}</span>
@@ -157,40 +163,45 @@ export function HeroTileStage({
           })}
         </div>
       )}
-      <div role="group" aria-label={t.glaze} className="flex items-center gap-3">
-        <div className="flex gap-[3px] rounded-md bg-white p-[3px]">
-          {TILE_FINISHES.map((item) => {
-            const on = item.id === finish;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={item.label[lang]}
-                aria-pressed={on}
-                onClick={() => {
-                  picked.current = true;
-                  setFinish(item.id);
-                }}
-                className="flex h-11 w-11 items-center justify-center rounded-sm transition-[filter] hover:brightness-115"
-                style={{ backgroundColor: item.tileHex }}
-              >
-                {on && <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-white" />}
-              </button>
-            );
-          })}
-        </div>
-        <span className="hidden w-20 text-sm font-semibold sm:block" aria-live="polite">
-          {finishMeta.label[lang]}
-        </span>
-      </div>
-      <button
-        type="button"
-        aria-pressed={exploded}
-        onClick={() => setExploded((v) => !v)}
-        className="link py-2.5 text-sm font-semibold"
-      >
-        {exploded ? t.close : t.open}
-      </button>
+      {/* A photo can't change colour or come apart. */}
+      {!failed && (
+        <>
+          <div role="group" aria-label={t.glaze} className="flex items-center gap-3">
+            <div className="flex gap-[3px] rounded-md bg-white p-[3px]">
+              {TILE_FINISHES.map((item) => {
+                const on = item.id === finish;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-label={item.label[lang]}
+                    aria-pressed={on}
+                    onClick={() => {
+                      picked.current = true;
+                      setFinish(item.id);
+                    }}
+                    className="flex h-11 w-11 items-center justify-center rounded-sm transition-[filter] hover:brightness-115"
+                    style={{ backgroundColor: item.tileHex }}
+                  >
+                    {on && <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-white" />}
+                  </button>
+                );
+              })}
+            </div>
+            <span className="hidden w-20 text-sm font-semibold sm:block" aria-live="polite">
+              {finishMeta.label[lang]}
+            </span>
+          </div>
+          <button
+            type="button"
+            aria-pressed={exploded}
+            onClick={() => setExploded((v) => !v)}
+            className="link py-2.5 text-sm font-semibold"
+          >
+            {exploded ? t.close : t.open}
+          </button>
+        </>
+      )}
     </div>
   );
 
