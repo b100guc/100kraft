@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { posts, type BlogPost } from "@/data/blog";
+import { posts, type BlogPost, type FullBlogPost } from "@/data/blog";
 import { services } from "@/data/services";
 import { localePath } from "@/data/translations";
 import { cn } from "@/lib/utils";
@@ -77,7 +77,7 @@ export function BlogIndexPage() {
   );
 }
 
-export function BlogPostPage({ post }: { post: BlogPost }) {
+export function BlogPostPage({ post }: { post: FullBlogPost }) {
   const related = services.filter((s) => s.posts.includes(post.slug));
   const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 

@@ -67,6 +67,12 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRoute({
+  // Pages only change with a deploy, which empties Vercel's cache. Serving them from the edge
+  // spares visitors the trip to the server; browsers still check for a newer page every time.
+  headers: () => ({
+    "cache-control": "public, max-age=0, must-revalidate",
+    "vercel-cdn-cache-control": "max-age=86400, stale-while-revalidate=604800",
+  }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -91,13 +97,13 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon-32x32.png", type: "image/png", sizes: "32x32" },
       { rel: "manifest", href: "/site.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      {
+      ...["latin", "tr"].map((subset) => ({
         rel: "preload",
-        href: "/fonts/special-gothic-latin.woff2",
+        href: `/fonts/special-gothic-${subset}.woff2`,
         as: "font",
         type: "font/woff2",
-        crossOrigin: "anonymous",
-      },
+        crossOrigin: "anonymous" as const,
+      })),
     ],
     scripts: [
       {

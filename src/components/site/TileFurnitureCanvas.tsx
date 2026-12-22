@@ -1,7 +1,6 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer } from "@react-three/drei";
+import { createRoot, extend, invalidate, useFrame, useThree } from "@react-three/fiber";
 import {
   buildTileFurniture,
   createBeveledTileGeometry,
@@ -10,6 +9,20 @@ import {
   type GlazeFinishId,
   type TableModelId,
 } from "./tileGeometry";
+
+// Only what the scene uses. <Canvas> would register, and so ship, all of three.js.
+extend({
+  BoxGeometry: THREE.BoxGeometry,
+  CircleGeometry: THREE.CircleGeometry,
+  DirectionalLight: THREE.DirectionalLight,
+  Group: THREE.Group,
+  HemisphereLight: THREE.HemisphereLight,
+  InstancedMesh: THREE.InstancedMesh,
+  Mesh: THREE.Mesh,
+  MeshBasicMaterial: THREE.MeshBasicMaterial,
+  PlaneGeometry: THREE.PlaneGeometry,
+  RingGeometry: THREE.RingGeometry,
+});
 
 /**
  * Sunlit floor and the colour its shadows take on, per glaze. `shade` is floor
@@ -27,9 +40,13 @@ const LIGHT: Record<
 
 const MDF = "#9f8468";
 const SUN: [number, number, number] = [9, 7.2, 1.2];
+const FLOOR_RADIUS = 15;
 const CLAD_SECONDS = 2.6;
 /** Share of the cladding time one tile needs to land. */
 const TILE_WINDOW = 0.22;
+/** On phones the table sways this long, then comes to rest and nothing is drawn until it is touched. */
+const SWAY_SECONDS = 6;
+const SWAY_FADE = 3;
 
 const smooth = (from: number, to: number, rate: number, dt: number) =>
   THREE.MathUtils.lerp(from, to, 1 - Math.exp(-rate * dt));
@@ -49,6 +66,11 @@ interface SceneProps {
   exploded: boolean;
   variant: StageVariant;
   still: boolean;
+  /** Phones and tablets: smaller buffers, and frames only while something moves. */
+  lite: boolean;
+  /** Start with the tiles already on, to take over from the still image. */
+  dressed: boolean;
+  paused: boolean;
   dragRef: React.MutableRefObject<DragState>;
   onReady?: (() => void) | undefined;
 }
@@ -105,20 +127,33 @@ function WindowFrame() {
   );
 }
 
-function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: SceneProps) {
+function Scene({
+  model,
+  finish,
+  exploded,
+  variant,
+  still,
+  lite,
+  dressed,
+  paused,
+  dragRef,
+  onReady,
+}: SceneProps) {
   const rootRef = useRef<THREE.Group>(null);
   const tileRef = useRef<THREE.InstancedMesh>(null);
   const bodyRef = useRef<THREE.InstancedMesh>(null);
   const coreRef = useRef<THREE.InstancedMesh>(null);
 
   const explodeRef = useRef(0);
-  const cladRef = useRef(still ? 1 : 0);
+  const cladRef = useRef(still || dressed ? 1 : 0);
   const paintedRef = useRef("");
   const modelRef = useRef(model);
   const readyRef = useRef(false);
   const timeRef = useRef(0);
 
-  const { camera, size } = useThree();
+  const slowRef = useRef({ frames: 0, seconds: 0 });
+
+  const { camera, size, setDpr } = useThree();
   const scratch = useMemo(
     () => ({ dummy: new THREE.Object3D(), color: new THREE.Color(), pos: new THREE.Vector3() }),
     [],
@@ -141,8 +176,8 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
   const light = LIGHT[finish];
 
   const tileGeometry = useMemo(
-    () => createBeveledTileGeometry(build.tileSize, build.tileThickness),
-    [build],
+    () => createBeveledTileGeometry(build.tileSize, build.tileThickness, lite),
+    [build, lite],
   );
   const bodyGeometry = useMemo(() => {
     const s = build.pitch * 0.998;
@@ -161,9 +196,9 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
     [tileGeometry, bodyGeometry, coreGeometry],
   );
 
-  const first = useRef({ spec, light, still });
+  const first = useRef({ spec, light, clad: still || dressed });
   const materials = useMemo(() => {
-    const { spec: s, light: l, still: dressed } = first.current;
+    const { spec: s, light: l, clad } = first.current;
     const normalMap = createKilnNormalTexture();
     return {
       normalMap,
@@ -180,7 +215,7 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
       }),
       // Bare MDF while the tiles go on, grout once they are all in place.
       body: new THREE.MeshStandardMaterial({
-        color: dressed ? s.groutColor : MDF,
+        color: clad ? s.groutColor : MDF,
         roughness: 0.94,
       }),
       core: new THREE.MeshStandardMaterial({ color: MDF, roughness: 0.9 }),
@@ -190,6 +225,13 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
         color: l.shadow,
         opacity: l.opacity,
         toneMapped: false,
+      }),
+      beyond: new THREE.MeshBasicMaterial({
+        color: l.shadow,
+        opacity: l.opacity,
+        transparent: true,
+        toneMapped: false,
+        depthWrite: false,
       }),
     };
   }, []);
@@ -251,11 +293,18 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
   useLayoutEffect(() => {
     paintedRef.current = "";
     paint(explodeRef.current, cladRef.current);
+    invalidate();
   });
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     timeRef.current += dt;
+    // A phone that can't keep up gets fewer pixels. The first frames only warm up.
+    const slow = slowRef.current;
+    if (lite && slow.frames < 30 && ++slow.frames > 6) {
+      slow.seconds += delta;
+      if (slow.frames === 30 && slow.seconds / 24 > 1 / 28) setDpr(1);
+    }
     if (!readyRef.current) {
       readyRef.current = true;
       onReady?.();
@@ -272,7 +321,7 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
       paintedRef.current = key;
     }
 
-    const { tile, body, floor, far, shadow } = materials;
+    const { tile, body, floor, far, shadow, beyond } = materials;
     const k = still ? 1 : 1 - Math.exp(-6 * dt);
     const lerp = THREE.MathUtils.lerp;
     tile.color.lerp(scratch.color.set(spec.tileColor), k);
@@ -286,6 +335,8 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
     far.color.lerp(scratch.color.set(light.shade), k);
     shadow.color.lerp(scratch.color.set(light.shadow), k);
     shadow.opacity = lerp(shadow.opacity, light.opacity, k);
+    beyond.color.copy(shadow.color);
+    beyond.opacity = shadow.opacity;
 
     const drag = dragRef.current;
     if (!drag.isDragging) {
@@ -294,7 +345,10 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
     }
     const root = rootRef.current;
     if (root) {
-      const sway = still ? 0 : Math.sin(timeRef.current * 0.28) * 0.22;
+      const rest = lite
+        ? THREE.MathUtils.smoothstep(timeRef.current, SWAY_SECONDS, SWAY_SECONDS + SWAY_FADE)
+        : 0;
+      const sway = still ? 0 : Math.sin(timeRef.current * 0.28) * 0.22 * (1 - rest);
       const yaw = drag.yaw + sway;
       root.rotation.y = still ? yaw : smooth(root.rotation.y, yaw, 7, dt);
       root.position.y = build.boundsHeight / 2 + build.tileThickness + ex * build.pitch * 1.5;
@@ -331,7 +385,31 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
       size.width,
       size.height,
     );
+
+    if (lite && !paused && !still) {
+      const off = (a: THREE.Color, b: string) => {
+        const c = scratch.color.set(b);
+        return Math.abs(a.r - c.r) + Math.abs(a.g - c.g) + Math.abs(a.b - c.b) > 0.004;
+      };
+      const moving =
+        timeRef.current < SWAY_SECONDS + SWAY_FADE ||
+        cladRef.current < 1 ||
+        Math.abs(ex - Number(exploded)) > 0.001 ||
+        drag.isDragging ||
+        Math.abs(drag.velocity) > 0.0001 ||
+        (root !== null && Math.abs(root.rotation.y - drag.yaw) > 0.0005) ||
+        cam.position.distanceToSquared(scratch.pos) > 0.00001 ||
+        off(tile.color, spec.tileColor) ||
+        off(body.color, spec.groutColor) ||
+        off(far.color, light.shade) ||
+        off(shadow.color, light.shadow);
+      if (moving) invalidate();
+    }
   });
+
+  // Phones see less floor, so their shadow map covers less of it at the same sharpness. The
+  // floor beyond is out of the sun anyway: a ring in the shadow's colour stands in for it.
+  const shadowRadius = lite ? 8.4 : FLOOR_RADIUS;
 
   return (
     <>
@@ -375,7 +453,7 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
         material={materials.floor}
         renderOrder={-2}
       >
-        <circleGeometry args={[15, 48]} />
+        <circleGeometry args={[FLOOR_RADIUS, 48]} />
       </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0.18]} position={[0.4, -0.01, 0.3]}>
         <planeGeometry args={[60, 60]} />
@@ -388,10 +466,62 @@ function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: Sc
         receiveShadow
         renderOrder={1}
       >
-        <circleGeometry args={[15, 48]} />
+        <circleGeometry args={[shadowRadius, 48]} />
       </mesh>
+      {lite && (
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[0, -0.01, 0]}
+          material={materials.beyond}
+          renderOrder={1}
+        >
+          <ringGeometry args={[shadowRadius, FLOOR_RADIUS, 48]} />
+        </mesh>
+      )}
     </>
   );
+}
+
+/** What the glaze reflects: a warm window, a cool sky and a little light off the floor. */
+const PANELS: {
+  color: string;
+  intensity: number;
+  size: [number, number];
+  position: [number, number, number];
+}[] = [
+  { color: "#ffe9c4", intensity: 3.2, size: [4, 5], position: [7, 4, 1] },
+  { color: "#dfeaff", intensity: 1.1, size: [7, 4], position: [-2, 5, 7] },
+  { color: "#ffd9a0", intensity: 0.22, size: [20, 20], position: [0, -4, 0] },
+];
+
+/** Draws PANELS once into the cube map the scene is lit by. */
+function Reflections({ resolution }: { resolution: number }) {
+  const { gl, scene } = useThree();
+  useLayoutEffect(() => {
+    const room = new THREE.Scene();
+    room.background = new THREE.Color("#1d2636");
+    const plane = new THREE.PlaneGeometry();
+    const materials = PANELS.map(({ color, intensity, size, position }) => {
+      const material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, toneMapped: false });
+      material.color.set(color).multiplyScalar(intensity);
+      const mesh = new THREE.Mesh(plane, material);
+      mesh.scale.set(size[0], size[1], 1);
+      mesh.position.set(...position);
+      mesh.lookAt(0, 0, 0);
+      room.add(mesh);
+      return material;
+    });
+    const target = new THREE.WebGLCubeRenderTarget(resolution, { type: THREE.HalfFloatType });
+    new THREE.CubeCamera(0.1, 100, target).update(gl, room);
+    scene.environment = target.texture;
+    plane.dispose();
+    materials.forEach((m) => m.dispose());
+    return () => {
+      scene.environment = null;
+      target.dispose();
+    };
+  }, [gl, scene, resolution]);
+  return null;
 }
 
 export interface TileFurnitureCanvasProps {
@@ -399,6 +529,7 @@ export interface TileFurnitureCanvasProps {
   finish: GlazeFinishId;
   exploded: boolean;
   variant: StageVariant;
+  dressed?: boolean | undefined;
   paused?: boolean | undefined;
   onReady?: (() => void) | undefined;
   onWebGLError?: (() => void) | undefined;
@@ -409,6 +540,7 @@ export default function TileFurnitureCanvas({
   finish,
   exploded,
   variant,
+  dressed = false,
   paused = false,
   onReady,
   onWebGLError,
@@ -416,20 +548,124 @@ export default function TileFurnitureCanvas({
   const dragRef = useRef<DragState>({ isDragging: false, yaw: 0.12, tilt: 0, velocity: 0 });
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const still = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
-  const shadowMap = useMemo(() => (window.innerWidth >= 1024 ? 4096 : 2048), []);
+  const lite = useMemo(() => window.innerWidth < 1024, []);
+
+  const boxRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rootRef = useRef<ReturnType<typeof createRoot> | null>(null);
+  const aliveRef = useRef(true);
+  const [box, setBox] = useState<{ width: number; height: number } | null>(null);
+  const [compiled, setCompiled] = useState(false);
 
   const release = () => {
     dragRef.current.isDragging = false;
     pointerRef.current = null;
+    invalidate();
   };
+
+  useEffect(() => {
+    const el = boxRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      if (el.clientWidth && el.clientHeight)
+        setBox({ width: el.clientWidth, height: el.clientHeight });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+      rootRef.current?.unmount();
+      rootRef.current = null;
+    };
+  }, []);
+
+  const reach = lite ? 9 : 18;
+  const shadowMap = lite ? 1024 : 4096;
+
+  useLayoutEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !box) return;
+    const fail = () => {
+      if (aliveRef.current) onWebGLError?.();
+    };
+    const mounting = !rootRef.current;
+    const root = (rootRef.current ??= createRoot(canvas));
+    if (mounting) canvas.addEventListener("webglcontextlost", fail);
+
+    const draw = async () => {
+      await root.configure({
+        shadows: true,
+        // Nothing is drawn until the shaders are ready, so the page stays responsive meanwhile.
+        frameloop: !compiled ? "never" : lite || paused ? "demand" : "always",
+        dpr: lite ? [1, 1.5] : [1, 1.75],
+        size: { ...box, top: 0, left: 0 },
+        gl: {
+          antialias: true,
+          alpha: false,
+          powerPreference: "high-performance",
+          toneMapping: THREE.ACESFilmicToneMapping,
+          toneMappingExposure: 1.0,
+        },
+        camera: { fov: 26, near: 0.5, far: 90 },
+      });
+      if (!aliveRef.current) return;
+      const store = root.render(
+        <>
+          <hemisphereLight args={["#dfe9ff", "#e8c48a", 0.7]} />
+          <directionalLight
+            position={SUN}
+            intensity={4.2}
+            color="#ffecca"
+            castShadow
+            shadow-mapSize-width={shadowMap}
+            shadow-mapSize-height={shadowMap}
+            shadow-camera-near={0.5}
+            shadow-camera-far={48}
+            shadow-camera-left={-reach}
+            shadow-camera-right={reach}
+            shadow-camera-top={reach}
+            shadow-camera-bottom={-reach}
+            shadow-bias={-0.0006}
+            shadow-normalBias={0.02}
+          />
+          <WindowFrame />
+          <Reflections resolution={lite ? 128 : 256} />
+          <Scene
+            model={model}
+            finish={finish}
+            exploded={exploded}
+            variant={variant}
+            still={still}
+            lite={lite}
+            dressed={dressed}
+            paused={paused}
+            dragRef={dragRef}
+            onReady={onReady}
+          />
+        </>,
+      );
+      if (mounting) {
+        const { gl, scene, camera } = store.getState();
+        await gl.compileAsync(scene, camera);
+        if (aliveRef.current) setCompiled(true);
+      }
+    };
+    draw().catch(fail);
+  });
 
   return (
     <div
+      ref={boxRef}
       className="h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
       onPointerDown={(e) => {
         dragRef.current.isDragging = true;
         dragRef.current.velocity = 0;
         pointerRef.current = { x: e.clientX, y: e.clientY };
+        invalidate();
       }}
       onPointerMove={(e) => {
         const drag = dragRef.current;
@@ -446,79 +682,7 @@ export default function TileFurnitureCanvas({
       onPointerCancel={release}
       onPointerLeave={release}
     >
-      <Canvas
-        shadows
-        frameloop={paused ? "demand" : "always"}
-        dpr={[1, 1.75]}
-        gl={{
-          antialias: true,
-          alpha: false,
-          powerPreference: "high-performance",
-          toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.0,
-        }}
-        camera={{ fov: 26, near: 0.5, far: 90 }}
-        onCreated={({ gl }) => {
-          gl.domElement.addEventListener("webglcontextlost", () => onWebGLError?.());
-        }}
-      >
-        <hemisphereLight args={["#dfe9ff", "#e8c48a", 0.7]} />
-        <directionalLight
-          position={SUN}
-          intensity={4.2}
-          color="#ffecca"
-          castShadow
-          shadow-mapSize-width={shadowMap}
-          shadow-mapSize-height={shadowMap}
-          shadow-camera-near={0.5}
-          shadow-camera-far={48}
-          shadow-camera-left={-18}
-          shadow-camera-right={18}
-          shadow-camera-top={18}
-          shadow-camera-bottom={-18}
-          shadow-bias={-0.0006}
-          shadow-normalBias={0.02}
-        />
-        <WindowFrame />
-
-        <Environment resolution={256} frames={1}>
-          <color attach="background" args={["#1d2636"]} />
-          <Lightformer
-            form="rect"
-            intensity={3.2}
-            color="#ffe9c4"
-            scale={[4, 5, 1]}
-            position={[7, 4, 1]}
-            target={[0, 0, 0]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.1}
-            color="#dfeaff"
-            scale={[7, 4, 1]}
-            position={[-2, 5, 7]}
-            target={[0, 0, 0]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={0.22}
-            color="#ffd9a0"
-            scale={[20, 20, 1]}
-            position={[0, -4, 0]}
-            rotation={[-Math.PI / 2, 0, 0]}
-          />
-        </Environment>
-
-        <Scene
-          model={model}
-          finish={finish}
-          exploded={exploded}
-          variant={variant}
-          still={still}
-          dragRef={dragRef}
-          onReady={onReady}
-        />
-      </Canvas>
+      <canvas ref={canvasRef} className="block" />
     </div>
   );
 }

@@ -3,8 +3,9 @@ import tileCollectionsData from "@/data/tileCollections.generated.json";
 import type { StoreImage } from "@/data/projects";
 import type { Language } from "@/data/translations";
 import { setGlaze } from "@/lib/glaze";
+import { whenIdle } from "@/lib/idle";
 import { cn } from "@/lib/utils";
-import { Picture } from "./Picture";
+import { BLANK, Picture } from "./Picture";
 import type { GlazeFinishId, TableModelId } from "./tileVoxels";
 import type { TileFurnitureCanvasProps } from "./TileFurnitureCanvas";
 import { TILE_FINISHES, TILE_TABLES } from "./tileFurnitureMeta";
@@ -62,6 +63,27 @@ async function loadCanvas(): Promise<ComponentType<TileFurnitureCanvasProps>> {
 }
 
 /**
+ * The scene's first frame as an image, so a phone shows the table before three.js arrives.
+ * The camera fits the table to the stage's width there, so the image lines up at any height.
+ */
+function StagePoster() {
+  return (
+    <picture className="absolute inset-0 sm:hidden">
+      <source media="(min-width: 640px)" srcSet={BLANK} />
+      <source type="image/avif" srcSet="/stage/y-kobalt.avif" />
+      <img
+        src="/stage/y-kobalt.webp"
+        alt=""
+        width={840}
+        height={2000}
+        decoding="async"
+        className="h-full w-full object-cover object-[50%_67%]"
+      />
+    </picture>
+  );
+}
+
+/**
  * The 3D table with its controls. "hero" fills its positioned parent and shows
  * both tables; "detail" is a square stage locked to one table.
  */
@@ -89,27 +111,54 @@ export function HeroTileStage({
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(true);
+  const [dressed, setDressed] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
   // The site wears whatever glaze the table on screen wears.
   useEffect(() => setGlaze(finish), [finish]);
 
   useEffect(() => {
+    const stage = stageRef.current;
     let cancelled = false;
-    loadCanvas()
-      .then((Comp) => {
-        if (!cancelled) setCanvasComp(() => Comp);
-      })
-      .catch(() => {
-        if (!cancelled) setFailed(true);
+    let started = false;
+    let due = false;
+    let onScreen = true;
+    const start = () => {
+      if (started) return;
+      started = true;
+      loadCanvas()
+        .then((Comp) => {
+          if (!cancelled) setCanvasComp(() => Comp);
+        })
+        .catch(() => {
+          if (!cancelled) setFailed(true);
+        });
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      onScreen = Boolean(entry?.isIntersecting);
+      setVisible(onScreen);
+      if (due && onScreen) start();
+    });
+    if (stage) io.observe(stage);
+
+    // On phones the page comes first and the 3D scene follows, at once if someone reaches for it.
+    const phone = variant === "hero" && window.matchMedia("(max-width: 1023px)").matches;
+    let stopWaiting: (() => void) | undefined;
+    if (phone) {
+      setDressed(window.matchMedia("(max-width: 639px)").matches);
+      stage?.addEventListener("pointerdown", start, { once: true });
+      stopWaiting = whenIdle(() => {
+        due = true;
+        if (onScreen) start();
       });
-    const io = new IntersectionObserver(([entry]) => setVisible(Boolean(entry?.isIntersecting)));
-    if (stageRef.current) io.observe(stageRef.current);
+    } else start();
     return () => {
       cancelled = true;
       io.disconnect();
+      stopWaiting?.();
+      stage?.removeEventListener("pointerdown", start);
     };
-  }, []);
+  }, [variant]);
 
   const pickModel = (next: TableModelId) => {
     setChosen(next);
@@ -214,6 +263,7 @@ export function HeroTileStage({
         className,
       )}
     >
+      {variant === "hero" && !failed && <StagePoster />}
       {failed && photo}
       {CanvasComp && !failed && (
         <div
@@ -230,6 +280,7 @@ export function HeroTileStage({
               finish={finish}
               exploded={exploded}
               variant={variant}
+              dressed={dressed}
               paused={!visible}
               onReady={() => setReady(true)}
               onWebGLError={() => setFailed(true)}

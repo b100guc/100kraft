@@ -4,8 +4,8 @@ import { getPost } from "@/data/blog";
 import { blogPostHead } from "@/lib/heads";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    const post = getPost(params.slug);
+  loader: async ({ params }) => {
+    const post = await getPost(params.slug);
     if (!post) throw notFound();
     return { post };
   },

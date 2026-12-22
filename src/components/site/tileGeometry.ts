@@ -162,7 +162,11 @@ export function buildTileFurniture(model: TableModelId): FurnitureBuildData {
   };
 }
 
-export function createBeveledTileGeometry(size: number, thickness: number): THREE.ExtrudeGeometry {
+export function createBeveledTileGeometry(
+  size: number,
+  thickness: number,
+  lite = false,
+): THREE.ExtrudeGeometry {
   const half = size * 0.5;
   const corner = size * 0.04;
   const shape = new THREE.Shape();
@@ -185,8 +189,8 @@ export function createBeveledTileGeometry(size: number, thickness: number): THRE
     bevelEnabled: true,
     bevelThickness: bevel,
     bevelSize: bevel,
-    bevelSegments: 2,
-    curveSegments: 4,
+    bevelSegments: lite ? 1 : 2,
+    curveSegments: lite ? 2 : 4,
   });
 
   geo.center();

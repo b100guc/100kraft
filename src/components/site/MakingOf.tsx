@@ -125,6 +125,8 @@ export function MakingOf({ lang }: { lang: Language }) {
   const clips = useRef<(HTMLDivElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const [laid, setLaid] = useState(0);
+  /** The other steps' stills load once the page starts moving, not along with the hero. */
+  const [moved, setMoved] = useState(false);
   const c = copy[lang];
 
   useEffect(() => {
@@ -165,6 +167,7 @@ export function MakingOf({ lang }: { lang: Language }) {
       if (shown !== to) raf = requestAnimationFrame(tick);
     };
     const onScroll = () => {
+      setMoved(true);
       if (!raf) raf = requestAnimationFrame(tick);
     };
     tick(0);
@@ -208,6 +211,7 @@ export function MakingOf({ lang }: { lang: Language }) {
                   label={s.name[lang]}
                   active={i === index}
                   once
+                  poster={i === 0 || moved}
                   className="h-full w-full"
                 />
               </div>

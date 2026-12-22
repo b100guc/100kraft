@@ -1,4 +1,5 @@
-// Turns the drafts in content/blog/*.json into src/data/blog.generated.json:
+// Turns the drafts in content/blog/*.json into src/data/blog.generated.json (titles and
+// covers, used all over the site) and src/data/blog/<slug>.json (the article, loaded on its own page):
 // sanitised HTML (allow-listed tags, no attributes), heading ids, table of contents,
 // FAQ pairs for FAQPage schema and reading time.
 // Usage: npm run build:blog
@@ -128,6 +129,8 @@ async function figure(slug, title) {
 }
 
 const files = (await readdir(dir)).filter((f) => f.endsWith(".json"));
+const bodyDir = path.join(root, "src/data/blog");
+await mkdir(bodyDir, { recursive: true });
 const posts = [];
 for (const f of files) {
   const raw = JSON.parse(await readFile(path.join(dir, f), "utf8"));
@@ -157,14 +160,13 @@ for (const f of files) {
     }
   }
 
+  const body = { html, toc: toc.filter((t) => t.id !== "sik-sorulanlar"), faq };
+  await writeFile(path.join(bodyDir, `${raw.slug}.json`), `${JSON.stringify(body, null, 2)}\n`);
   const words = text(html).split(" ").length;
   posts.push({
     slug: raw.slug,
     title: raw.title,
     description: raw.meta,
-    html,
-    toc: toc.filter((t) => t.id !== "sik-sorulanlar"),
-    faq,
     words,
     minutes: Math.max(1, Math.round(words / 200)),
     cover: await cover(raw.slug),

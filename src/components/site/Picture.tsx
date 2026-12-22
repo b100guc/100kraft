@@ -5,7 +5,7 @@ const srcSet = (image: StoreImage, ext: "avif" | "webp") =>
   image.widths.map((w) => `${image.src}-${w}.${ext} ${w}w`).join(", ");
 
 /** A 1×1 transparent GIF: what a `media`-limited Picture loads outside its media query. */
-const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+export const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
 /**
  * Responsive AVIF/WebP image from the store sync. The blurred LQIP sits behind the

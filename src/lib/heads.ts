@@ -2,7 +2,7 @@ import { faq } from "@/data/faq";
 import { productLabel, type Img, type ProjectItem } from "@/data/projects";
 import type { ServiceItem } from "@/data/services";
 import { siteContent, type Language } from "@/data/translations";
-import type { BlogPost } from "@/data/blog";
+import type { FullBlogPost } from "@/data/blog";
 import { absolute, breadcrumbLd, faqLd, pageHead, productsLd } from "@/lib/seo";
 
 const home = { tr: "Ana sayfa", en: "Home" };
@@ -76,7 +76,7 @@ export function serviceDetailHead(service: ServiceItem, lang: Language) {
   });
 }
 
-export function blogPostHead(post: BlogPost) {
+export function blogPostHead(post: FullBlogPost) {
   const url = `/blog/${post.slug}`;
   const image = `${post.cover.src}-${post.cover.widths[post.cover.widths.length - 1]}.webp`;
   const head = pageHead({

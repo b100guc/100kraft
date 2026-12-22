@@ -10,6 +10,7 @@ import {
 import { services } from "@/data/services";
 import { contact, localePath, siteContent, whatsappLink, type Language } from "@/data/translations";
 import { trackEvent } from "@/lib/analytics";
+import { whenIdle } from "@/lib/idle";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/site/Button";
 import { CatalogueGrid, Price } from "@/components/site/Catalogue";
@@ -135,9 +136,10 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
 
   useEffect(() => {
     setView("photo");
-    if (!import.meta.env.SSR && project.model3d) {
+    if (import.meta.env.SSR || !project.model3d) return;
+    return whenIdle(() => {
       void import("@/components/site/TileFurnitureCanvas").catch(() => {});
-    }
+    });
   }, [project.slug, project.model3d]);
 
   return (

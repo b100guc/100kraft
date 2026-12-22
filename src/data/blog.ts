@@ -5,9 +5,6 @@ export interface BlogPost {
   slug: string;
   title: string;
   description: string;
-  html: string;
-  toc: { id: string; title: string }[];
-  faq: { q: string; a: string }[];
   words: number;
   minutes: number;
   category: string;
@@ -15,6 +12,17 @@ export interface BlogPost {
   cover: StoreImage;
   coverAlt: string;
 }
+
+/** The article itself, one JSON file per post so that no other page downloads it. */
+export interface BlogBody {
+  html: string;
+  toc: { id: string; title: string }[];
+  faq: { q: string; a: string }[];
+}
+
+export type FullBlogPost = BlogPost & BlogBody;
+
+const bodies = import.meta.glob<BlogBody>("./blog/*.json", { import: "default" });
 
 const PUBLISHED = "2026-11-01";
 
@@ -112,8 +120,10 @@ export const posts: BlogPost[] = (blogData.posts as RawPost[]).flatMap((p) => {
 const order = Object.keys(meta);
 posts.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
 
-export function getPost(slug: string): BlogPost | undefined {
-  return posts.find((p) => p.slug === slug);
+export async function getPost(slug: string): Promise<FullBlogPost | undefined> {
+  const post = posts.find((p) => p.slug === slug);
+  const body = await bodies[`./blog/${slug}.json`]?.();
+  return post && body && { ...post, ...body };
 }
 
 export function postsBySlugs(slugs: string[]): BlogPost[] {
