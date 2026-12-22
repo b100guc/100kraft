@@ -51,20 +51,24 @@ export function BackLink({
 /** Service names with one plain sentence each. The whole row is the link. */
 export function ServiceList({ lang, exclude }: { lang: Language; exclude?: string }) {
   return (
-    <ul className="grid gap-[3px] sm:grid-cols-2">
+    <ul>
       {services
         .filter((s) => s.slug !== exclude)
         .map((s) => (
-          <li key={s.slug} className="flex sm:last:odd:col-span-2">
+          <li key={s.slug} className="border-b border-border first:border-t">
             <Link
               to={localePath(lang, `/services/${s.slug}`)}
               onClick={() =>
                 trackEvent({ name: "service_view", slug: s.slug, title: s.title[lang] })
               }
-              className="flex w-full flex-col justify-between gap-6 rounded-md bg-card p-5 transition-colors duration-200 hover:bg-glaze hover:text-white sm:min-h-44 md:p-7"
+              className="group grid gap-x-8 gap-y-2 py-6 md:py-8 lg:grid-cols-12 lg:items-baseline"
             >
-              <span className="title text-2xl md:text-[2rem]">{s.title[lang]}</span>
-              <span className="max-w-[34ch] text-lg leading-snug">{s.short[lang]}</span>
+              <span className="display text-[1.75rem] underline decoration-transparent decoration-[3px] underline-offset-[8px] transition-colors group-hover:decoration-current md:text-[2.75rem] lg:col-span-7">
+                {s.title[lang]}
+              </span>
+              <span className="max-w-[40ch] text-lg leading-snug md:text-xl lg:col-span-5">
+                {s.short[lang]}
+              </span>
             </Link>
           </li>
         ))}
@@ -72,7 +76,7 @@ export function ServiceList({ lang, exclude }: { lang: Language; exclude?: strin
   );
 }
 
-/** Numbered because the steps really do happen in this order. */
+/** An ordered list, because the steps really do happen in this order. */
 export function Steps({
   title,
   steps,
@@ -82,26 +86,13 @@ export function Steps({
 }) {
   return (
     <section className="on-glaze">
-      <div className="wrap py-20 md:py-28">
-        <h2 className={cn(h2Class, "max-w-[18ch]")}>{title}</h2>
-        <ol
-          className={cn(
-            "mt-12 grid gap-x-8 gap-y-10 md:mt-16 md:grid-cols-2",
-            steps.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
-          )}
-        >
-          {steps.map((s, i) => (
-            <li key={s.title} className="flex gap-4 lg:block">
-              <span
-                aria-hidden
-                className="title flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-white text-xl text-glaze tabular-nums"
-              >
-                {i + 1}
-              </span>
-              <div>
-                <h3 className="title text-2xl lg:mt-5">{s.title}</h3>
-                <p className="mt-2 max-w-sm text-muted-foreground">{s.body}</p>
-              </div>
+      <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:gap-8">
+        <h2 className={cn(h2Class, "max-w-[14ch] lg:col-span-5")}>{title}</h2>
+        <ol className="grid gap-9 md:gap-12 lg:col-span-7">
+          {steps.map((s) => (
+            <li key={s.title}>
+              <h3 className="title text-2xl md:text-[2rem]">{s.title}</h3>
+              <p className="mt-2 max-w-[46ch] text-lg leading-snug md:text-xl">{s.body}</p>
             </li>
           ))}
         </ol>

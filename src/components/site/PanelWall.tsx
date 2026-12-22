@@ -18,8 +18,8 @@ const START = [2, 2, 1, 0, 0, 0, 1, 2, 2, 1, 0, 0, 3, 0, 1, 1, 1, 0, 0, 0, 1, 1,
 
 const copy = {
   tr: {
-    title: "Aynı on santim, bu sefer duvarda.",
-    lead: "Wall Decor panelleri de 10 × 10 cm. Bir renk seçip duvarı boyayın, dizilimi bize gönderin.",
+    title: "Duvarınızı kendiniz dizin.",
+    lead: "Wall Decor panelleri de sehpaların karoları gibi 10 × 10 cm. Bir renk seçin, panellere dokunarak yerleştirin.",
     paint: "Panel rengi",
     shuffle: "Karıştır",
     send: "Bu duvarı WhatsApp’tan gönder",
@@ -29,8 +29,8 @@ const copy = {
     panel: "Panel",
   },
   en: {
-    title: "The same ten centimetres, on the wall.",
-    lead: "Wall Decor panels are 10 × 10 cm too. Pick a colour, paint the wall and send us the layout.",
+    title: "Lay out your own wall.",
+    lead: "Wall Decor panels are 10 × 10 cm, like the tiles on the tables. Pick a colour and tap the panels to place it.",
     paint: "Panel colour",
     shuffle: "Shuffle",
     send: "Send this wall on WhatsApp",

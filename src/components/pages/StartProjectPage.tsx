@@ -251,16 +251,10 @@ export function StartProjectPage({ lang }: { lang: Language }) {
 
         <aside className="lg:col-span-4 lg:col-start-9">
           <h2 className="title text-2xl">{c.nextTitle}</h2>
-          <ol className="mt-5 grid gap-5">
-            {c.next.map((step, i) => (
-              <li key={step} className="flex gap-4 leading-snug">
-                <span
-                  aria-hidden
-                  className="title flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-glaze text-lg text-white tabular-nums"
-                >
-                  {i + 1}
-                </span>
-                <span className="pt-1 text-lg leading-snug">{step}</span>
+          <ol className="mt-4 grid list-decimal gap-3 pl-6 text-lg leading-snug">
+            {c.next.map((step) => (
+              <li key={step} className="pl-1">
+                {step}
               </li>
             ))}
           </ol>

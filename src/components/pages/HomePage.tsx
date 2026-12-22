@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { getProjectBySlug, type ProjectItem } from "@/data/projects";
+import { services } from "@/data/services";
 import { localePath, siteContent, whatsappLink, type Language } from "@/data/translations";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ import { ContactBlock, SiteLayout } from "@/components/site/Layout";
 import { MakingOf } from "@/components/site/MakingOf";
 import { PanelWall } from "@/components/site/PanelWall";
 import { Picture } from "@/components/site/Picture";
-import { ProjectCard } from "@/components/site/ProjectCard";
+import { priceLine } from "@/components/site/ProjectCard";
 import { h2Class } from "@/components/site/Sections";
 import { TILE_TABLES } from "@/components/site/tileFurnitureMeta";
 
@@ -22,7 +23,7 @@ export function HomePage({ lang }: { lang: Language }) {
       <MakingOf lang={lang} />
       <Tables lang={lang} />
       <PanelWall lang={lang} />
-      <OtherWork lang={lang} />
+      <Busts lang={lang} />
       <YourPart lang={lang} />
       <ContactBlock lang={lang} />
     </SiteLayout>
@@ -164,44 +165,80 @@ function Tables({ lang }: { lang: Language }) {
   );
 }
 
-function OtherWork({ lang }: { lang: Language }) {
+const bustCopy = {
+  tr: {
+    title: "Büstler",
+    dragon: "Pençelerine ve kanat uçlarına kolye, yüzük, anahtar asılıyor.",
+    wolf: "Kurt büstü",
+    wolfBody: "Rünler ve tüyler fırçayla, elde boyanıyor.",
+    wolfClip: "Kurt büstünün fırçayla boyanması",
+    ask: "WhatsApp’tan sorun",
+    askText: "Merhaba, kurt büstü hakkında bilgi almak istiyorum.",
+  },
+  en: {
+    title: "Busts",
+    dragon: "Necklaces, rings and keys hang from its claws and wing tips.",
+    wolf: "Wolf bust",
+    wolfBody: "The runes and the fur are painted by hand, with a brush.",
+    wolfClip: "Painting a wolf bust by brush",
+    ask: "Ask on WhatsApp",
+    askText: "Hi, I'd like to know more about the wolf bust.",
+  },
+};
+
+function Busts({ lang }: { lang: Language }) {
+  const c = bustCopy[lang];
   const dragon = getProjectBySlug("the-dragons-keeper")!;
-  const flexi = getProjectBySlug("flexi-dragons")!;
-  const fire = getProjectBySlug("kamp-atesi")!;
-  const tag = getProjectBySlug("grainztag-pet")!;
-  const flexiShot = { ...flexi, cover: flexi.gallery[1] ?? flexi.cover };
+  const caption = "mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1";
   return (
-    <section className="wrap pb-20 md:pb-28">
+    <section className="wrap pb-24 md:pb-36">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <h2 className={h2Class}>
-          {lang === "tr" ? "Atölyeden çıkan diğerleri" : "Also from the workshop"}
-        </h2>
+        <h2 className={h2Class}>{c.title}</h2>
         <Link to={localePath(lang, "/work")} className="link text-lg font-semibold">
           {siteContent[lang].work.all}
         </Link>
       </div>
-      <div className="mt-10 grid gap-x-3 gap-y-10 sm:grid-cols-2 md:mt-14 md:gap-x-5 lg:grid-cols-12">
-        <ProjectCard
-          project={dragon}
-          lang={lang}
-          aspect="aspect-square lg:aspect-[16/10]"
-          sizes="(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw"
-          className="lg:col-span-8"
-        />
-        <ProjectCard
-          project={fire}
-          lang={lang}
-          aspect="aspect-square lg:aspect-[78/100]"
-          className="lg:col-span-4"
-        />
-        <ProjectCard project={tag} lang={lang} aspect="aspect-square" className="lg:col-span-5" />
-        <ProjectCard
-          project={flexiShot}
-          lang={lang}
-          aspect="aspect-square lg:aspect-[142/100]"
-          sizes="(min-width: 1024px) 58vw, (min-width: 640px) 50vw, 100vw"
-          className="lg:col-span-7"
-        />
+      <div className="mt-8 grid gap-x-1.5 gap-y-12 md:mt-12 md:grid-cols-[1.6fr_1fr]">
+        <Link
+          to={localePath(lang, `/work/${dragon.slug}`)}
+          onClick={() =>
+            trackEvent({ name: "project_view", slug: dragon.slug, projectName: dragon.name })
+          }
+          className="group"
+        >
+          <Picture
+            image={dragon.cover}
+            alt={dragon.cover.alt[lang]}
+            sizes="(min-width: 768px) 62vw, 100vw"
+            className="aspect-[5/4] overflow-hidden bg-tile md:aspect-auto md:h-[min(44vw,46rem)]"
+          />
+          <div className={cn(caption, "md:pr-8")}>
+            <h3 className="title text-2xl underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current md:text-3xl">
+              {dragon.name}
+            </h3>
+            <p className="text-lg tabular-nums">{priceLine(dragon, lang)}</p>
+          </div>
+          <p className="mt-1 max-w-md text-lg leading-snug">{c.dragon}</p>
+        </Link>
+        <div>
+          <Clip
+            name="kurt"
+            label={c.wolfClip}
+            className="aspect-[4/5] w-full md:aspect-auto md:h-[min(44vw,46rem)]"
+          />
+          <div className={caption}>
+            <h3 className="title text-2xl md:text-3xl">{c.wolf}</h3>
+            <a
+              href={whatsappLink(c.askText)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link text-lg font-semibold"
+            >
+              {c.ask}
+            </a>
+          </div>
+          <p className="mt-1 max-w-md text-lg leading-snug">{c.wolfBody}</p>
+        </div>
       </div>
     </section>
   );
@@ -209,8 +246,7 @@ function OtherWork({ lang }: { lang: Language }) {
 
 const partCopy = {
   tr: {
-    title: "Aklınızda başka bir parça mı var?",
-    lead: "Kendi ürünlerimizi yaptığımız atölye sizin işiniz için de çalışıyor. Size en yakın cümleyi seçin.",
+    title: "Sizin için de üretiyoruz.",
     starts: [
       { title: "Bir fikrim var, çizimi yok.", slug: "product-design" },
       { title: "Dosyam hazır, basılması lazım.", slug: "3d-printing" },
@@ -218,12 +254,9 @@ const partCopy = {
       { title: "Aynısından onlarca lazım.", slug: "mold-design" },
     ],
     all: "Tüm hizmetler",
-    wolf: "Kurt büstünün fırçayla boyanması",
-    cast: "Beton karışımının hazırlanıp silikon kalıba dökülmesi",
   },
   en: {
-    title: "Have another part in mind?",
-    lead: "The workshop that makes our own products works for you too. Pick the sentence closest to yours.",
+    title: "We make things for you, too.",
     starts: [
       { title: "I have an idea but no drawing.", slug: "product-design" },
       { title: "My file is ready and needs printing.", slug: "3d-printing" },
@@ -231,30 +264,15 @@ const partCopy = {
       { title: "I need dozens of the same thing.", slug: "mold-design" },
     ],
     all: "All services",
-    wolf: "Painting a wolf bust by brush",
-    cast: "Mixing concrete and pouring it into a silicone mould",
   },
 };
 
 function YourPart({ lang }: { lang: Language }) {
   const c = partCopy[lang];
   return (
-    <section className="wrap grid gap-10 pb-20 md:pb-28 lg:grid-cols-12 lg:gap-8">
-      <div className="lg:col-span-7">
-        <h2 className={cn(h2Class, "max-w-[14ch]")}>{c.title}</h2>
-        <p className="mt-5 max-w-[34rem] text-lg leading-snug md:text-xl">{c.lead}</p>
-        <ul className="mt-8 grid gap-[3px] md:mt-12">
-          {c.starts.map((s) => (
-            <li key={s.slug}>
-              <Link
-                to={localePath(lang, `/services/${s.slug}`)}
-                className="title block rounded-md bg-card px-5 py-5 text-xl transition-colors duration-200 hover:bg-glaze hover:text-white md:px-7 md:py-6 md:text-[1.75rem]"
-              >
-                {s.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
+    <section className="wrap grid gap-10 pb-24 md:pb-36 lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-5">
+        <h2 className={cn(h2Class, "max-w-[11ch]")}>{c.title}</h2>
         <Link
           to={localePath(lang, "/services")}
           className="link mt-6 inline-block text-lg font-semibold"
@@ -262,10 +280,23 @@ function YourPart({ lang }: { lang: Language }) {
           {c.all}
         </Link>
       </div>
-      <div className="grid grid-cols-2 gap-1.5 lg:col-span-5">
-        <Clip name="kurt" label={c.wolf} className="h-full max-h-[80svh] w-full rounded-md" />
-        <Clip name="dokum" label={c.cast} className="h-full max-h-[80svh] w-full rounded-md" />
-      </div>
+      <ul className="lg:col-span-7">
+        {c.starts.map((s) => (
+          <li key={s.slug} className="border-b border-border first:border-t">
+            <Link
+              to={localePath(lang, `/services/${s.slug}`)}
+              className="group flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-5 md:py-7"
+            >
+              <span className="title text-[1.4rem] underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors group-hover:decoration-current md:text-[2rem]">
+                {s.title}
+              </span>
+              <span className="text-lg text-muted-foreground">
+                {services.find((x) => x.slug === s.slug)?.title[lang]}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

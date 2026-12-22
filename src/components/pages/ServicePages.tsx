@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { postsBySlugs } from "@/data/blog";
 import { projects } from "@/data/projects";
 import type { ServiceItem } from "@/data/services";
@@ -20,29 +19,6 @@ import {
 const copy = {
   tr: {
     lead: "Bir eskizle, hazır bir STL dosyasıyla ya da kırık bir parçayla gelebilirsiniz. Gerisini atölyede birlikte yapıyoruz.",
-    startTitle: "Hangisi size benziyor?",
-    starts: [
-      {
-        title: "Bir fikrim var",
-        body: "Henüz çizim yok, sadece ne yapması gerektiğini biliyorum.",
-        slug: "product-design",
-      },
-      {
-        title: "Dosyam hazır",
-        body: "STL ya da STEP elimde, basılıp bitirilmesi lazım.",
-        slug: "3d-printing",
-      },
-      {
-        title: "Kırık bir parçam var",
-        body: "Yedeği satılmıyor, aynısını ya da daha iyisini istiyorum.",
-        slug: "3d-design-cad",
-      },
-      {
-        title: "Çok adet lazım",
-        body: "Aynı parçadan onlarca tane; döküm mü, baskı mı?",
-        slug: "mold-design",
-      },
-    ],
     includes: "Neler dahil",
     forWhom: "Kimler için",
     steps: "Nasıl ilerliyor?",
@@ -56,29 +32,6 @@ const copy = {
   },
   en: {
     lead: "Come with a sketch, a finished STL or a broken part. We do the rest together in the workshop.",
-    startTitle: "Which one sounds like you?",
-    starts: [
-      {
-        title: "I have an idea",
-        body: "No drawings yet, just what it should do.",
-        slug: "product-design",
-      },
-      {
-        title: "My file is ready",
-        body: "I have an STL or STEP that needs printing and finishing.",
-        slug: "3d-printing",
-      },
-      {
-        title: "Something broke",
-        body: "No spare is sold; I want the same part, or a better one.",
-        slug: "3d-design-cad",
-      },
-      {
-        title: "I need many",
-        body: "Dozens of the same part: casting or printing?",
-        slug: "mold-design",
-      },
-    ],
     includes: "What’s included",
     forWhom: "Who it’s for",
     steps: "How it goes",
@@ -99,27 +52,6 @@ export function ServicesIndexPage({ lang }: { lang: Language }) {
       <PageHeader title={siteContent[lang].services.title} lead={c.lead} />
       <section className="wrap pb-20 md:pb-28">
         <ServiceList lang={lang} />
-      </section>
-
-      <section className="bg-card">
-        <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12">
-          <h2 className={`${h2Class} lg:col-span-5`}>{c.startTitle}</h2>
-          <ul className="lg:col-span-7">
-            {c.starts.map((s) => (
-              <li key={s.title} className="border-b border-border first:border-t">
-                <Link
-                  to={localePath(lang, `/services/${s.slug}`)}
-                  className="group grid gap-1 py-5 md:grid-cols-2 md:items-baseline md:gap-6"
-                >
-                  <span className="title text-2xl underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current md:text-[1.75rem]">
-                    {s.title}
-                  </span>
-                  <span className="text-lg leading-snug">{s.body}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <ProcessSection lang={lang} />
