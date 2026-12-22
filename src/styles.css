@@ -4,128 +4,103 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Archivo variable (wdth 62–100, wght 400–700), self-hosted. */
+/* Special Gothic variable (wdth 75-125, wght 400-700), self-hosted. OFL licence in public/fonts. */
 @font-face {
-  font-family: "Archivo";
+  font-family: "Special Gothic";
   font-style: normal;
   font-weight: 400 700;
-  font-stretch: 62% 100%;
+  font-stretch: 75% 125%;
   font-display: swap;
-  src: url("/fonts/archivo-tr.woff2") format("woff2");
+  src: url("/fonts/special-gothic-tr.woff2") format("woff2");
   unicode-range: U+011E-011F, U+0130, U+015E-015F, U+20BA;
 }
 
 @font-face {
-  font-family: "Archivo";
+  font-family: "Special Gothic";
   font-style: normal;
   font-weight: 400 700;
-  font-stretch: 62% 100%;
+  font-stretch: 75% 125%;
   font-display: swap;
-  src: url("/fonts/archivo-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* IBM Plex Mono 500, for the technical labels (specs, indexes, captions). */
-@font-face {
-  font-family: "Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/plex-mono-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
-    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
-    U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/plex-mono-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/fonts/special-gothic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212;
 }
 
 /*
  * 100KRAFT design system.
- * Warm studio grey (matches the product photography), ink black,
- * and a single terracotta accent taken from the Wall Decor panels.
- * Archivo: condensed width for display, normal for text. Plex Mono for the
- * "job sheet" layer: indexes, specs and captions, set like a workshop traveller.
+ *
+ * The site is built like the tables: flat glaze fields separated by pale grout.
+ * One variable, --glaze, colours every field, button and text ink. The visitor
+ * changes it by picking a tile in the hero (see lib/glaze.ts), which sets
+ * data-glaze on <html>. Sunlight (--sun, --lit) is the only other colour and
+ * comes from the workshop's own photographs.
  */
 
-@theme inline {
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
+@property --glaze {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #183563;
+}
+@property --shade {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8f9fb6;
+}
 
-  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+
+  --font-sans: "Special Gothic", ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-
   --color-tile: var(--tile);
-  --color-ink: var(--ink);
+  --color-glaze: var(--glaze);
+  --color-sun: var(--sun);
+  --color-shade: var(--shade);
 }
 
 :root {
-  --radius: 0px;
+  --glaze: #183563;
+  --shade: #8f9fb6;
+  --sun: #f2c879;
 
-  --background: #f1eeea;
-  --foreground: #171615;
-  --ink: #141312;
+  --background: #edf0f1;
+  --card: #ffffff;
+  --tile: #dfe4e6;
+  --foreground: color-mix(in oklab, var(--glaze) 58%, #000);
+  --muted-foreground: color-mix(in oklab, var(--foreground) 74%, var(--background));
+  --border: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --destructive: #a3231b;
 
-  /* product photo backdrop */
-  --tile: #e6e2de;
+  transition:
+    --glaze 0.7s ease,
+    --shade 0.7s ease;
+}
 
-  --card: #f6f4f1;
-  --card-foreground: var(--foreground);
-  --popover: #f6f4f1;
-  --popover-foreground: var(--foreground);
+:root[data-glaze="taupe"] {
+  --glaze: #7a654e;
+  --shade: #b39e7f;
+}
+:root[data-glaze="terracotta"] {
+  --glaze: #a34b3b;
+  --shade: #cf9e7d;
+}
+:root[data-glaze="concrete"] {
+  --glaze: #5f5c57;
+  --shade: #b1a99a;
+}
 
-  --primary: #171615;
-  --primary-foreground: #f1eeea;
-
-  --secondary: #e6e2de;
-  --secondary-foreground: var(--foreground);
-
-  --muted: #e6e2de;
-  --muted-foreground: #625d58;
-
-  /* terracotta, from Wall Decor */
-  --accent: #b55a49;
-  --accent-foreground: #ffffff;
-
-  --destructive: #b3261e;
-  --destructive-foreground: #ffffff;
-  --border: #d8d3cd;
-  --input: #cfc9c2;
-  --ring: #171615;
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
 }
 
 @layer base {
@@ -148,148 +123,138 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.55;
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--sun);
+    color: #14202e;
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  button {
+    cursor: pointer;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-/* Condensed uppercase display type, echoes the 100KRAFT logotype. */
+/* Headlines: the expanded, heavy end of the family, as square as the tiles. */
 @utility display {
-  font-family: var(--font-display);
-  font-stretch: 70%;
+  font-stretch: 122%;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+/* Names of things: products, services, steps. */
+@utility title {
+  font-stretch: 112%;
   font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 0.92;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
 }
 
-/* Small uppercase label, set in mono like a job sheet. */
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-}
-
-/* Mono data: prices, counts, dimensions. */
-@utility spec {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Faint horizontal print layers, for dark bands. */
-@utility layers {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 5px,
-    color-mix(in oklab, var(--foreground) 5%, transparent) 5px,
-    color-mix(in oklab, var(--foreground) 5%, transparent) 6px
-  );
-}
-
-/* A dark band: flips the tokens so every component inside adapts on its own. */
-@utility on-ink {
-  --background: #141312;
-  --foreground: #f1eeea;
-  --muted-foreground: #aaa49d;
-  --border: #33302d;
-  --tile: #1f1d1b;
-  --accent: #d9826f;
-  --accent-foreground: #141312;
+/* A glaze field. Flips the tokens so every component inside adapts on its own. */
+@utility on-glaze {
+  --background: var(--glaze);
+  --foreground: #fff;
+  --muted-foreground: color-mix(in oklab, #fff 84%, var(--glaze));
+  --border: color-mix(in oklab, #fff 28%, var(--glaze));
+  --card: color-mix(in oklab, #fff 10%, var(--glaze));
+  --tile: color-mix(in oklab, #fff 14%, var(--glaze));
   background-color: var(--background);
   color: var(--foreground);
 }
 
+@utility on-glaze-deep {
+  --background: color-mix(in oklab, var(--glaze) 72%, #000);
+  --foreground: #fff;
+  --muted-foreground: color-mix(in oklab, #fff 80%, var(--glaze));
+  --border: color-mix(in oklab, #fff 24%, var(--glaze));
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Fixed-colour fields for the two collections, whatever glaze the site wears. */
+@utility glaze-cobalt {
+  --glaze: #183563;
+}
+@utility glaze-taupe {
+  --glaze: #7a654e;
+}
+
 @utility wrap {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1680px;
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: 1.25rem;
   @media (width >= 48rem) {
     padding-inline: 2.5rem;
   }
+  @media (width >= 80rem) {
+    padding-inline: 3.5rem;
+  }
 }
 
-/* Entrance animation that runs cleanly on GPU without blocking initial paint. */
-@keyframes rise {
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  transition: text-decoration-color 0.2s;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* A panel in the Wall Decor wall settling into its new colour. */
+@keyframes settle {
   from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: scale(0.9);
+    filter: brightness(1.25);
   }
 }
-
-@utility rise {
-  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+@utility settle {
+  animation: settle 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }
-}
-
-@utility print-in {
-  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-/* Scroll reveals (see Reveal.tsx). Hidden states are only applied after hydration. */
-.reveal-hidden,
-.reveal-print-hidden {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  will-change: opacity, transform;
-}
-
-.reveal-shown,
-.reveal-print-shown {
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Long-form article typography (blog). */
 @utility prose-kraft {
   font-size: 1.125rem;
-  line-height: 1.7;
+  line-height: 1.65;
   & > * + * {
     margin-top: 1.1em;
   }
   & h2 {
-    font-family: var(--font-display);
-    font-stretch: 70%;
-    font-weight: 650;
-    text-transform: uppercase;
-    font-size: 2.25rem;
-    line-height: 1;
-    margin-top: 2.2em;
+    font-stretch: 118%;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-size: clamp(1.625rem, 3vw, 2.25rem);
+    line-height: 1.1;
+    margin-top: 2em;
     scroll-margin-top: 6rem;
   }
   & h3 {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 650;
+    font-stretch: 110%;
     margin-top: 1.8em;
   }
   & h2 + *,
@@ -310,7 +275,7 @@
     margin-top: 0.4em;
   }
   & li::marker {
-    color: var(--accent);
+    color: var(--glaze);
   }
   & strong {
     font-weight: 600;
@@ -348,7 +313,7 @@
     color: var(--muted-foreground);
   }
   & blockquote {
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--glaze);
     padding-left: 1em;
     color: var(--muted-foreground);
   }

@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-/** "Print progress" for an article: a terracotta line under the nav and a layer-style counter. */
+/** How far through the article the reader is: a line along the top edge. */
 export function ReadingProgress({ target }: { target: string }) {
   const bar = useRef<HTMLDivElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const el = document.getElementById(target);
@@ -15,7 +14,6 @@ export function ReadingProgress({ target }: { target: string }) {
       const total = rect.height - window.innerHeight * 0.6;
       const p = Math.min(1, Math.max(0, -rect.top / Math.max(total, 1)));
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
-      if (label.current) label.current.textContent = `${Math.round(p * 100)}%`;
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -31,12 +29,8 @@ export function ReadingProgress({ target }: { target: string }) {
   }, [target]);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-16 z-40">
-      <div ref={bar} className="h-0.5 origin-left scale-x-0 bg-accent" />
-      <span
-        ref={label}
-        className="spec absolute top-2 right-4 hidden text-muted-foreground md:right-10 lg:block"
-      />
+    <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <div ref={bar} className="h-1 origin-left scale-x-0 bg-sun" />
     </div>
   );
 }
@@ -60,23 +54,18 @@ export function Toc({ items }: { items: { id: string; title: string }[] }) {
   }, [items]);
 
   return (
-    <ol className="mt-4 text-[0.9375rem]">
-      {items.map((h, i) => (
+    <ul className="mt-3 grid gap-2.5 leading-snug">
+      {items.map((h) => (
         <li key={h.id}>
           <a
             href={`#${h.id}`}
             aria-current={h.id === active ? "location" : undefined}
-            className={`grid grid-cols-[1.75rem_1fr] items-baseline border-l py-1.5 pl-3 transition-colors ${
-              h.id === active
-                ? "border-accent text-foreground"
-                : "border-border text-muted-foreground hover:text-foreground"
-            }`}
+            className="text-muted-foreground transition-colors hover:text-foreground aria-[current]:font-semibold aria-[current]:text-foreground"
           >
-            <span className="spec text-xs">{String(i + 1).padStart(2, "0")}</span>
             {h.title}
           </a>
         </li>
       ))}
-    </ol>
+    </ul>
   );
 }

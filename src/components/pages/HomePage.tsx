@@ -1,26 +1,29 @@
-import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { getProjectBySlug, projects, storeProducts, type ProjectItem } from "@/data/projects";
-import { contact, localePath, siteContent, type Language } from "@/data/translations";
+import { getProjectBySlug, type ProjectItem } from "@/data/projects";
+import { localePath, siteContent, whatsappLink, type Language } from "@/data/translations";
 import { trackEvent } from "@/lib/analytics";
-import { Arrow, ButtonLink } from "@/components/site/Button";
+import { cn } from "@/lib/utils";
+import { ButtonLink } from "@/components/site/Button";
+import { Clip } from "@/components/site/Clip";
+import { Elevation } from "@/components/site/Elevation";
 import { HeroTileStage } from "@/components/site/HeroTileStage";
-import { InstagramIcon } from "@/components/site/Instagram";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
+import { MakingOf } from "@/components/site/MakingOf";
+import { PanelWall } from "@/components/site/PanelWall";
 import { Picture } from "@/components/site/Picture";
-import { ReelPhone } from "@/components/site/ReelPhone";
-import { Label, SectionHead, ServiceList } from "@/components/site/Sections";
-import { WorkIndex } from "@/components/site/WorkIndex";
+import { ProjectCard } from "@/components/site/ProjectCard";
+import { h2Class } from "@/components/site/Sections";
+import { TILE_TABLES } from "@/components/site/tileFurnitureMeta";
 
 export function HomePage({ lang }: { lang: Language }) {
   return (
-    <SiteLayout lang={lang} navOverlay={false}>
+    <SiteLayout lang={lang}>
       <Hero lang={lang} />
-      <Chain lang={lang} />
-      <TileSpotlight lang={lang} />
-      <Work lang={lang} />
-      <Workshop lang={lang} />
-      <Services lang={lang} />
+      <MakingOf lang={lang} />
+      <Tables lang={lang} />
+      <PanelWall lang={lang} />
+      <OtherWork lang={lang} />
+      <YourPart lang={lang} />
       <ContactBlock lang={lang} />
     </SiteLayout>
   );
@@ -28,271 +31,240 @@ export function HomePage({ lang }: { lang: Language }) {
 
 function Hero({ lang }: { lang: Language }) {
   const t = siteContent[lang].hero;
-
   return (
-    <section className="overflow-hidden bg-background text-foreground">
-      <div className="wrap pt-24 pb-12 md:pt-28 md:pb-16 lg:flex lg:min-h-[84svh] lg:items-center lg:py-24">
-        <div className="grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h1 className="display mt-4 text-[13.5vw] leading-[0.9] sm:text-[9vw] lg:text-[5.4vw] 2xl:text-[4.85rem]">
-              {t.title}
-            </h1>
-            <p className="mt-5 max-w-md text-lg leading-snug text-muted-foreground md:text-xl">
-              {t.lead}
-            </p>
-            <div className="mt-8 hidden flex-wrap gap-3 lg:flex">
-              <ButtonLink
-                href={localePath(lang, "/start-project")}
-                onClick={() => trackEvent({ name: "start_project_click", location: "hero" })}
-              >
-                {t.cta}
-                <Arrow />
-              </ButtonLink>
-              <ButtonLink
-                href={contact.store}
-                variant="outline"
-                onClick={() =>
-                  trackEvent({ name: "store_click", destination: contact.store, location: "hero" })
-                }
-              >
-                {t.secondary}
-              </ButtonLink>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <HeroTileStage lang={lang} />
-          </div>
-
-          <div className="flex flex-wrap gap-3 lg:hidden">
-            <ButtonLink
-              href={localePath(lang, "/start-project")}
-              onClick={() => trackEvent({ name: "start_project_click", location: "hero" })}
-            >
-              {t.cta}
-              <Arrow />
-            </ButtonLink>
-            <ButtonLink
-              href={contact.store}
-              variant="outline"
-              onClick={() =>
-                trackEvent({ name: "store_click", destination: contact.store, location: "hero" })
-              }
-            >
-              {t.secondary}
-            </ButtonLink>
-          </div>
+    <section className="relative h-svh min-h-[640px] overflow-hidden bg-shade lg:min-h-[600px]">
+      <HeroTileStage lang={lang} />
+      <div className="wrap pointer-events-none relative z-10 flex h-full flex-col pt-20 lg:justify-end lg:pb-8">
+        <h1 className="display max-w-[11ch] text-[clamp(2.15rem,9.6vw,4rem)] lg:text-[min(5.7vw,10.5svh)]">
+          {t.title}
+        </h1>
+        <p className="mt-3 max-w-[27rem] leading-snug sm:text-lg lg:mt-6 lg:text-xl">{t.lead}</p>
+        <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 self-start lg:mt-7">
+          <ButtonLink
+            href="/kendin-yap"
+            onClick={() => trackEvent({ name: "configurator_click", location: "hero" })}
+          >
+            {t.cta}
+          </ButtonLink>
+          <a
+            href={whatsappLink(t.whatsappText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link py-2 font-semibold"
+          >
+            {t.secondary}
+          </a>
         </div>
       </div>
     </section>
   );
 }
 
-function Chain({ lang }: { lang: Language }) {
-  const t = siteContent[lang].chain;
-  return (
-    <section className="on-ink border-y border-border">
-      <div className="wrap flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-10 md:py-7">
-        <p className="eyebrow shrink-0 !text-accent">{t.label}</p>
-        <ol className="flex flex-wrap items-center gap-x-3 gap-y-2 md:flex-1 md:justify-between md:gap-x-4">
-          {t.steps.map((step, i) => (
-            <li key={step} className="flex items-center gap-3 md:flex-1 md:gap-4">
-              <span className="display text-2xl md:text-3xl xl:text-4xl">{step}</span>
-              {i < t.steps.length - 1 && (
-                <span aria-hidden className="h-px w-4 bg-border md:w-auto md:flex-1" />
-              )}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+const tableCopy = {
+  tr: {
+    y: "Önündeki dar cep kitabınız, altındaki boşluk dergileriniz için. Koltuğun ya da yatağın yanına.",
+    h: "Üst tabla ile kaide arasındaki boşluk dört yandan raf olarak kullanılıyor. Tablası sekize sekiz karo.",
+    look: "Yakından bak",
+    make: "Kendin tasarla",
+    price: "Fiyat al",
+  },
+  en: {
+    y: "The narrow pocket in front holds your book, the gap below takes the magazines. For beside a sofa or a bed.",
+    h: "The gap between top and base works as a shelf on all four sides. The top is eight tiles by eight.",
+    look: "Look closer",
+    make: "Design your own",
+    price: "Ask for a price",
+  },
+};
 
-function SpotlightCard({
+function TableField({
   project,
   lang,
-  aspectClass,
-  sizes,
+  model,
+  className,
 }: {
   project: ProjectItem;
   lang: Language;
-  aspectClass: string;
-  sizes: string;
+  model: "y" | "h";
+  className: string;
 }) {
-  const [hovered, setHovered] = useState(false);
-  const altImage = project.gallery[0];
-
+  const c = tableCopy[lang];
   return (
-    <Link
-      to={localePath(lang, `/work/${project.slug}`)}
-      onClick={() =>
-        trackEvent({ name: "project_view", slug: project.slug, projectName: project.name })
-      }
-      onPointerEnter={(e) => {
-        if (e.pointerType === "mouse") setHovered(true);
-      }}
-      onFocus={() => setHovered(true)}
-      className="group block"
+    <div
+      className={cn(
+        "flex flex-col justify-between gap-8 p-5 md:aspect-square md:p-8 lg:p-12",
+        className,
+      )}
     >
-      <div className={`relative overflow-hidden bg-tile ${aspectClass}`}>
-        <Picture
-          image={project.cover}
-          alt={project.cover.alt[lang]}
-          sizes={sizes}
-          className="absolute inset-0"
-          imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-        />
-        {altImage && hovered && (
-          <Picture
-            image={altImage}
-            alt=""
-            sizes={sizes}
-            className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
-          />
+      <div>
+        <h2 className="display text-[clamp(1.9rem,4vw,3.75rem)]">
+          {TILE_TABLES[model].kind[lang]} {model.toUpperCase()}
+        </h2>
+        <p className="mt-3 max-w-[26rem] text-lg leading-snug lg:mt-5 lg:text-xl">{c[model]}</p>
+      </div>
+      <Elevation model={model} lang={lang} className="w-[88%] max-w-[26rem] md:w-[62%]" />
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-lg font-semibold">
+        <Link
+          to={localePath(lang, `/work/${project.slug}`)}
+          onClick={() =>
+            trackEvent({ name: "project_view", slug: project.slug, projectName: project.name })
+          }
+          className="link"
+        >
+          {c.look}
+        </Link>
+        <Link
+          to="/kendin-yap"
+          className="link"
+          onClick={() =>
+            trackEvent({ name: "configurator_click", location: `home_${project.slug}` })
+          }
+        >
+          {c.make}
+        </Link>
+        {project.customOrder && (
+          <a
+            href={whatsappLink(project.customOrder.whatsappText[lang])}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link"
+          >
+            {c.price}
+          </a>
         )}
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-border pt-3">
-        <div>
-          <h2 className="display text-3xl transition-colors group-hover:text-accent md:text-4xl">
-            {project.name}
-          </h2>
-          <p className="mt-1 text-[0.9375rem] text-muted-foreground">{project.summary[lang]}</p>
-        </div>
-        <span className="spec shrink-0 text-muted-foreground">{project.metaLabel?.[lang]}</span>
-      </div>
-    </Link>
+    </div>
   );
 }
 
-function TileSpotlight({ lang }: { lang: Language }) {
-  const yCol = getProjectBySlug("y-koleksiyon");
-  const hCol = getProjectBySlug("h-koleksiyon");
-  if (!yCol || !hCol) return null;
-
+/** Four tiles, grouted: a photo and its glaze, then the other way round. */
+function Tables({ lang }: { lang: Language }) {
+  const y = getProjectBySlug("y-koleksiyon")!;
+  const h = getProjectBySlug("h-koleksiyon")!;
+  const photo = (project: ProjectItem, image = project.cover, className = "") => (
+    <Picture
+      image={image}
+      alt={image.alt[lang]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      className={cn("aspect-square", className)}
+    />
+  );
   return (
-    <section className="border-b border-border">
-      <div className="wrap py-20 md:py-28">
-        <Label index="01" aside="10 × 10 CM" className="mb-8 md:mb-10">
-          {lang === "tr" ? "Karo mobilya koleksiyonları" : "Ceramic tile furniture"}
-        </Label>
+    <section className="grid gap-1.5 bg-background pt-1.5 md:grid-cols-2">
+      {photo(y)}
+      <TableField project={y} lang={lang} model="y" className="glaze-cobalt on-glaze" />
+      <TableField
+        project={h}
+        lang={lang}
+        model="h"
+        className="glaze-taupe on-glaze order-1 md:order-none"
+      />
+      {photo(h, h.gallery[4])}
+    </section>
+  );
+}
 
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <SpotlightCard
-              project={yCol}
-              lang={lang}
-              aspectClass="aspect-[4/5]"
-              sizes="(min-width: 1024px) 40vw, 100vw"
-            />
-          </div>
+function OtherWork({ lang }: { lang: Language }) {
+  const dragon = getProjectBySlug("the-dragons-keeper")!;
+  const flexi = getProjectBySlug("flexi-dragons")!;
+  const fire = getProjectBySlug("kamp-atesi")!;
+  const tag = getProjectBySlug("grainztag-pet")!;
+  const flexiShot = { ...flexi, cover: flexi.gallery[1] ?? flexi.cover };
+  return (
+    <section className="wrap pb-20 md:pb-28">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+        <h2 className={h2Class}>
+          {lang === "tr" ? "Atölyeden çıkan diğerleri" : "Also from the workshop"}
+        </h2>
+        <Link to={localePath(lang, "/work")} className="link text-lg font-semibold">
+          {siteContent[lang].work.all}
+        </Link>
+      </div>
+      <div className="mt-10 grid gap-x-3 gap-y-10 sm:grid-cols-2 md:mt-14 md:gap-x-5 lg:grid-cols-12">
+        <ProjectCard
+          project={dragon}
+          lang={lang}
+          aspect="aspect-square lg:aspect-[16/10]"
+          sizes="(min-width: 1024px) 66vw, (min-width: 640px) 50vw, 100vw"
+          className="lg:col-span-8"
+        />
+        <ProjectCard
+          project={fire}
+          lang={lang}
+          aspect="aspect-square lg:aspect-[78/100]"
+          className="lg:col-span-4"
+        />
+        <ProjectCard project={tag} lang={lang} aspect="aspect-square" className="lg:col-span-5" />
+        <ProjectCard
+          project={flexiShot}
+          lang={lang}
+          aspect="aspect-square lg:aspect-[142/100]"
+          sizes="(min-width: 1024px) 58vw, (min-width: 640px) 50vw, 100vw"
+          className="lg:col-span-7"
+        />
+      </div>
+    </section>
+  );
+}
 
-          <div className="lg:col-span-7 lg:pt-12">
-            <SpotlightCard
-              project={hCol}
-              lang={lang}
-              aspectClass="aspect-[4/3]"
-              sizes="(min-width: 1024px) 54vw, 100vw"
-            />
+const partCopy = {
+  tr: {
+    title: "Aklınızda başka bir parça mı var?",
+    lead: "Kendi ürünlerimizi yaptığımız atölye sizin işiniz için de çalışıyor. Size en yakın cümleyi seçin.",
+    starts: [
+      { title: "Bir fikrim var, çizimi yok.", slug: "product-design" },
+      { title: "Dosyam hazır, basılması lazım.", slug: "3d-printing" },
+      { title: "Parça kırıldı, yedeği satılmıyor.", slug: "3d-design-cad" },
+      { title: "Aynısından onlarca lazım.", slug: "mold-design" },
+    ],
+    all: "Tüm hizmetler",
+    wolf: "Kurt büstünün fırçayla boyanması",
+    cast: "Beton karışımının hazırlanıp silikon kalıba dökülmesi",
+  },
+  en: {
+    title: "Have another part in mind?",
+    lead: "The workshop that makes our own products works for you too. Pick the sentence closest to yours.",
+    starts: [
+      { title: "I have an idea but no drawing.", slug: "product-design" },
+      { title: "My file is ready and needs printing.", slug: "3d-printing" },
+      { title: "A part broke and nobody sells it.", slug: "3d-design-cad" },
+      { title: "I need dozens of the same thing.", slug: "mold-design" },
+    ],
+    all: "All services",
+    wolf: "Painting a wolf bust by brush",
+    cast: "Mixing concrete and pouring it into a silicone mould",
+  },
+};
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border border-border bg-card p-5 sm:px-6">
-              <div>
-                <p className="eyebrow text-accent">
-                  {lang === "tr" ? "Karo stüdyo" : "Tile studio"}
-                </p>
-                <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
-                  {lang === "tr"
-                    ? "Karo rengi, derz tonu ve ölçüyü odana göre 3D olarak seç."
-                    : "Choose your glaze colour, grout tone and table proportions in 3D."}
-                </p>
-              </div>
-              <ButtonLink
-                href="/kendin-yap"
-                variant="outline"
-                onClick={() => trackEvent({ name: "configurator_click", location: "home" })}
+function YourPart({ lang }: { lang: Language }) {
+  const c = partCopy[lang];
+  return (
+    <section className="wrap grid gap-10 pb-20 md:pb-28 lg:grid-cols-12 lg:gap-8">
+      <div className="lg:col-span-7">
+        <h2 className={cn(h2Class, "max-w-[14ch]")}>{c.title}</h2>
+        <p className="mt-5 max-w-[34rem] text-lg leading-snug md:text-xl">{c.lead}</p>
+        <ul className="mt-8 grid gap-[3px] md:mt-12">
+          {c.starts.map((s) => (
+            <li key={s.slug}>
+              <Link
+                to={localePath(lang, `/services/${s.slug}`)}
+                className="title block rounded-md bg-card px-5 py-5 text-xl transition-colors duration-200 hover:bg-glaze hover:text-white md:px-7 md:py-6 md:text-[1.75rem]"
               >
-                {lang === "tr" ? "Kendin Yap 3D" : "Open 3D Studio"}
-                <Arrow />
-              </ButtonLink>
-            </div>
-          </div>
-        </div>
+                {s.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to={localePath(lang, "/services")}
+          className="link mt-6 inline-block text-lg font-semibold"
+        >
+          {c.all}
+        </Link>
       </div>
-    </section>
-  );
-}
-
-function Work({ lang }: { lang: Language }) {
-  const t = siteContent[lang].work;
-  return (
-    <section>
-      <div className="wrap py-20 md:py-28">
-        <SectionHead
-          title={t.title}
-          index="02"
-          label={t.label}
-          aside={`${projects.length} ${t.collections} · ${storeProducts.length} ${t.products}`}
-          href={localePath(lang, "/work")}
-          linkLabel={t.all}
-        />
-        <p className="mt-5 max-w-md text-lg text-muted-foreground">{t.lead}</p>
-        <div className="mt-10 md:mt-14">
-          <WorkIndex lang={lang} />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Workshop({ lang }: { lang: Language }) {
-  const t = siteContent[lang].workshop;
-  return (
-    <section className="on-ink overflow-hidden">
-      <div className="wrap py-20 md:py-28">
-        <Label index="03" aside="@100kraft">
-          {t.label}
-        </Label>
-        <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="display text-[15vw] md:text-7xl lg:text-8xl">{t.title}</h2>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">{t.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={contact.instagram}>
-                <InstagramIcon className="h-[18px] w-[18px]" />
-                @100kraft
-              </ButtonLink>
-              <ButtonLink href={localePath(lang, "/atelier")} variant="outline">
-                {t.about}
-                <Arrow />
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="lg:col-span-8">
-            <ReelPhone lang={lang} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function Services({ lang }: { lang: Language }) {
-  const t = siteContent[lang].services;
-  return (
-    <section>
-      <div className="wrap py-20 md:py-28">
-        <SectionHead
-          title={t.title}
-          index="04"
-          label={t.label}
-          href={localePath(lang, "/services")}
-          linkLabel={t.all}
-        />
-        <p className="mt-5 max-w-lg text-lg text-muted-foreground">{t.lead}</p>
-        <div className="mt-10 md:mt-14">
-          <ServiceList lang={lang} />
-        </div>
+      <div className="grid grid-cols-2 gap-1.5 lg:col-span-5">
+        <Clip name="kurt" label={c.wolf} className="h-full max-h-[80svh] w-full rounded-md" />
+        <Clip name="dokum" label={c.cast} className="h-full max-h-[80svh] w-full rounded-md" />
       </div>
     </section>
   );

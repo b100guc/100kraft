@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Language } from "@/data/translations";
+import { buttonClass } from "@/components/site/Button";
 import {
   analyticsEnabled,
   loadAnalytics,
@@ -12,7 +13,7 @@ import {
 const copy = {
   tr: {
     title: "Çerez tercihi",
-    body: "Siteyi geliştirmek için ziyaretleri Google Analytics ile ölçmek istiyoruz. Kabul edersen çerez kullanılır ve kullanım verileri Google’a, yurt dışına aktarılır. Tercihini sayfanın altından değiştirebilirsin.",
+    body: "Siteyi geliştirmek için ziyaretleri Google Analytics ile ölçmek istiyoruz. Kabul ederseniz çerez kullanılır ve kullanım verileri Google’a, yurt dışına aktarılır. Tercihinizi sayfanın altından değiştirebilirsiniz.",
     accept: "Kabul et",
     reject: "Reddet",
   },
@@ -23,9 +24,6 @@ const copy = {
     reject: "Reject",
   },
 };
-
-const button =
-  "h-11 flex-1 cursor-pointer border border-foreground/25 px-5 text-[0.9375rem] font-medium transition-colors hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
 /** Asks before Google Analytics loads. Renders nothing when no measurement ID is set. */
 export function ConsentBanner({ lang }: { lang: Language }) {
@@ -50,15 +48,23 @@ export function ConsentBanner({ lang }: { lang: Language }) {
   return (
     <section
       aria-label={c.title}
-      className="fixed inset-x-3 bottom-3 z-50 border border-border bg-background p-5 shadow-lg sm:right-auto sm:left-5 sm:bottom-5 sm:w-[26rem]"
+      className="fixed inset-x-3 bottom-3 z-50 rounded-md bg-card p-5 shadow-[0_0_0_3px_var(--background)] sm:right-auto sm:left-5 sm:bottom-5 sm:w-[26rem]"
     >
-      <p className="font-medium">{c.title}</p>
-      <p className="mt-2 text-sm text-muted-foreground">{c.body}</p>
+      <p className="title text-xl">{c.title}</p>
+      <p className="mt-2 text-[0.9375rem] leading-snug">{c.body}</p>
       <div className="mt-4 flex gap-3">
-        <button type="button" className={button} onClick={() => choose("denied")}>
+        <button
+          type="button"
+          className={buttonClass("outline", "flex-1")}
+          onClick={() => choose("denied")}
+        >
           {c.reject}
         </button>
-        <button type="button" className={button} onClick={() => choose("granted")}>
+        <button
+          type="button"
+          className={buttonClass("outline", "flex-1")}
+          onClick={() => choose("granted")}
+        >
           {c.accept}
         </button>
       </div>

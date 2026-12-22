@@ -1,5 +1,5 @@
 import type { Language } from "@/data/translations";
-import type { GlazeFinishId, TableModelId } from "./tileGeometry";
+import type { GlazeFinishId, TableModelId } from "./tileVoxels";
 
 type Localized = Record<Language, string>;
 
@@ -13,7 +13,7 @@ export interface TileFinishMeta {
 export interface TileTableMeta {
   id: TableModelId;
   slug: string;
-  shortLabel: string;
+  kind: Localized;
   name: Localized;
   dimensions: string;
   defaultFinish: GlazeFinishId;
@@ -50,7 +50,7 @@ export const TILE_TABLES: Record<TableModelId, TileTableMeta> = {
   y: {
     id: "y",
     slug: "y-koleksiyon",
-    shortLabel: "Y",
+    kind: { tr: "Yan sehpa", en: "Side table" },
     name: { tr: "Y Koleksiyon", en: "Y Collection" },
     dimensions: "40 × 40 × 50 cm",
     defaultFinish: "cobalt",
@@ -58,7 +58,7 @@ export const TILE_TABLES: Record<TableModelId, TileTableMeta> = {
   h: {
     id: "h",
     slug: "h-koleksiyon",
-    shortLabel: "H",
+    kind: { tr: "Orta sehpa", en: "Coffee table" },
     name: { tr: "H Koleksiyon", en: "H Collection" },
     dimensions: "80 × 80 × 40 cm",
     defaultFinish: "taupe",

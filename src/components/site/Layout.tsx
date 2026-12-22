@@ -2,27 +2,24 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { contact, localePath, siteContent, type Language } from "@/data/translations";
 import { analyticsEnabled, openConsentSettings, trackEvent } from "@/lib/analytics";
-import { Arrow, ArrowUpRight, ButtonLink } from "./Button";
-import { Wordmark } from "./Brand";
-import { InstagramIcon } from "./Instagram";
+import { cn } from "@/lib/utils";
+import { ButtonLink } from "./Button";
+import { TiledWordmark } from "./Brand";
 import { Nav } from "./Nav";
-import { Reveal } from "./Reveal";
-import { Label } from "./Sections";
+import { h2Class } from "./Sections";
 
-export function SiteLayout({
-  lang,
-  children,
-  navOverlay = false,
-}: {
-  lang: Language;
-  children: ReactNode;
-  navOverlay?: boolean;
-}) {
+export function SiteLayout({ lang, children }: { lang: Language; children: ReactNode }) {
   return (
     <>
       <span id="top" />
-      <Nav lang={lang} overlay={navOverlay} />
-      <main>{children}</main>
+      <a
+        href="#content"
+        className="fixed top-2 left-2 z-[60] -translate-y-20 rounded-md bg-sun px-4 py-2 font-semibold text-[#14202e] focus:translate-y-0"
+      >
+        {siteContent[lang].nav.skip}
+      </a>
+      <Nav lang={lang} />
+      <main id="content">{children}</main>
       <Footer lang={lang} />
     </>
   );
@@ -31,37 +28,36 @@ export function SiteLayout({
 export function ContactBlock({ lang }: { lang: Language }) {
   const t = siteContent[lang].contact;
   return (
-    <section id="contact" className="border-t border-border">
-      <div className="wrap py-20 md:py-32">
-        <Label aside={t.reply}>{t.label}</Label>
-        <Reveal variant="print" className="mt-8 md:mt-10">
-          <h2 className="display text-[15vw] md:text-[9rem] xl:text-[11rem]">{t.title}</h2>
-        </Reveal>
-        <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:items-end">
-          <p className="max-w-md text-lg text-muted-foreground md:col-span-5">{t.lead}</p>
-          <div className="flex flex-col gap-6 md:col-span-7 md:items-end">
-            <a
-              href={`mailto:${contact.email}`}
-              onClick={() =>
-                trackEvent({ name: "email_click", address: contact.email, location: "contact" })
-              }
-              className="text-2xl font-medium underline decoration-foreground/20 underline-offset-[6px] transition-colors hover:decoration-accent md:text-4xl"
+    <section id="contact" className="on-glaze">
+      <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <h2 className={cn(h2Class, "max-w-[13ch] text-[clamp(2.2rem,6vw,5.75rem)]")}>
+            {t.title}
+          </h2>
+        </div>
+        <div className="lg:col-span-5">
+          <p className="max-w-[36rem] text-lg leading-snug md:text-xl">{t.lead}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <ButtonLink
+              href={localePath(lang, "/start-project")}
+              variant="sun"
+              onClick={() => trackEvent({ name: "start_project_click", location: "contact" })}
             >
-              {contact.email}
-            </a>
-            <div className="flex flex-wrap gap-3">
-              <ButtonLink
-                href={localePath(lang, "/start-project")}
-                onClick={() => trackEvent({ name: "start_project_click", location: "contact" })}
-              >
-                {t.cta}
-                <Arrow />
-              </ButtonLink>
-              <ButtonLink href={contact.whatsapp} variant="outline">
-                {t.whatsapp}
-              </ButtonLink>
-            </div>
+              {t.cta}
+            </ButtonLink>
+            <ButtonLink href={contact.whatsapp} variant="outline">
+              {t.whatsapp}
+            </ButtonLink>
           </div>
+          <a
+            href={`mailto:${contact.email}`}
+            onClick={() =>
+              trackEvent({ name: "email_click", address: contact.email, location: "contact" })
+            }
+            className="link mt-7 inline-block text-lg font-semibold"
+          >
+            {contact.email}
+          </a>
         </div>
       </div>
     </section>
@@ -71,21 +67,18 @@ export function ContactBlock({ lang }: { lang: Language }) {
 function Footer({ lang }: { lang: Language }) {
   const nav = siteContent[lang].nav;
   const t = siteContent[lang].footer;
-  const c = siteContent[lang].contact;
-  const link = "text-foreground/75 transition-colors hover:text-foreground";
+  const link =
+    "inline-block py-1 underline decoration-transparent underline-offset-4 transition-colors hover:decoration-current";
 
   return (
-    <footer className="on-ink">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5">
-          <p className="eyebrow">{t.tagline}</p>
-          <p className="mt-4 max-w-xs text-[0.9375rem] text-muted-foreground">
-            {siteContent[lang].hero.lead}
-          </p>
-          <p className="spec mt-6 text-muted-foreground">{c.location}</p>
-        </div>
-        <nav className="flex flex-col gap-2 text-[0.9375rem] md:col-span-3">
-          <p className="eyebrow mb-2">{t.menu}</p>
+    <footer className="on-glaze-deep">
+      <div className="wrap pt-14 md:pt-20">
+        <Link to={localePath(lang, "/")} aria-label="100KRAFT" className="block">
+          <TiledWordmark className="h-auto w-full" />
+        </Link>
+      </div>
+      <div className="wrap grid gap-x-8 gap-y-8 py-12 text-lg grid-cols-2 md:py-16 lg:grid-cols-4">
+        <nav className="flex flex-col items-start">
           <Link to={localePath(lang, "/work")} className={link}>
             {nav.work}
           </Link>
@@ -98,9 +91,8 @@ function Footer({ lang }: { lang: Language }) {
           <Link to="/blog" className={link}>
             {nav.blog}
           </Link>
-          <Link to={localePath(lang, "/start-project")} className={link}>
-            {nav.startProject}
-          </Link>
+        </nav>
+        <nav className="flex flex-col items-start">
           <Link
             to="/kendin-yap"
             className={link}
@@ -108,9 +100,9 @@ function Footer({ lang }: { lang: Language }) {
           >
             {nav.diy}
           </Link>
-        </nav>
-        <div className="flex flex-col gap-2 text-[0.9375rem] md:col-span-4">
-          <p className="eyebrow mb-2">{t.reach}</p>
+          <Link to={localePath(lang, "/start-project")} className={link}>
+            {nav.startProject}
+          </Link>
           <a
             href={contact.store}
             target="_blank"
@@ -118,52 +110,37 @@ function Footer({ lang }: { lang: Language }) {
             onClick={() =>
               trackEvent({ name: "store_click", destination: contact.store, location: "footer" })
             }
-            className={`inline-flex items-center gap-1 ${link}`}
+            className={link}
           >
-            store.100kraft.com <ArrowUpRight />
+            {nav.store}
           </a>
-          <a
-            href={contact.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 ${link}`}
-          >
-            <InstagramIcon className="h-4 w-4" />
-            @100kraft
+          <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className={link}>
+            Instagram
           </a>
+        </nav>
+        <div className="flex flex-col items-start">
           <a href={`mailto:${contact.email}`} className={link}>
             {contact.email}
           </a>
           <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className={link}>
             {contact.phone}
           </a>
+          <span className="py-1">{siteContent[lang].contact.location}</span>
+        </div>
+        <div className="flex flex-col items-start lg:items-end">
+          <a href="#top" className={link}>
+            {t.top}
+          </a>
         </div>
       </div>
-      <div className="wrap pb-8">
-        <Link to={localePath(lang, "/")} aria-label="100KRAFT" className="block">
-          <Reveal variant="print">
-            <Wordmark className="h-auto w-full text-foreground" />
-          </Reveal>
-        </Link>
-      </div>
-      <div className="wrap eyebrow flex flex-col items-center gap-4 border-t border-border py-6 text-center sm:flex-row sm:flex-wrap sm:justify-between sm:text-left">
-        <span>
-          © {new Date().getFullYear()} 100KRAFT ·{" "}
-          <a
-            href="https://grainzdigital.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            Grainz Digital
-          </a>
-        </span>
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pb-8 text-[0.9375rem] text-muted-foreground">
+        <span>© {new Date().getFullYear()} 100KRAFT</span>
         <a
           href="https://www.varsakrehberi.com/isletme/100kraft"
           rel="nofollow noopener"
           target="_blank"
-          title="100KRAFT · Varsak Rehberi"
-          className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+          title="100KRAFT, Varsak Rehberi"
+          className="inline-flex items-center gap-2 hover:text-foreground"
         >
           <img
             src="/varsak-rehberi-rozet.webp"
@@ -177,16 +154,17 @@ function Footer({ lang }: { lang: Language }) {
           Varsak Rehberi
         </a>
         {analyticsEnabled && (
-          <button
-            type="button"
-            onClick={openConsentSettings}
-            className="eyebrow cursor-pointer transition-colors hover:text-foreground"
-          >
+          <button type="button" onClick={openConsentSettings} className="hover:text-foreground">
             {lang === "tr" ? "Çerez tercihi" : "Cookie choice"}
           </button>
         )}
-        <a href="#top" className="transition-colors hover:text-foreground">
-          {t.top} ↑
+        <a
+          href="https://grainzdigital.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-foreground"
+        >
+          {t.by}
         </a>
       </div>
     </footer>

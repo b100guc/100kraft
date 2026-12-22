@@ -111,12 +111,12 @@ export const projects: ProjectItem[] = [
       configuratorHref: "/kendin-yap",
     },
     summary: {
-      tr: "Ön yüzeyinde açık kitap cepli, el yapımı 10 × 10 cm seramik karo yan sehpa.",
-      en: "Handmade 10 × 10 cm glazed ceramic tile side table with an integrated front book pocket.",
+      tr: "Önünde kitap cebi olan, 10 × 10 cm seramik karoyla kaplı yan sehpa.",
+      en: "A side table clad in 10 × 10 cm ceramic tiles, with a book pocket in front.",
     },
     body: {
-      tr: "Antalya atölyesinde üretilen Y Koleksiyon yan sehpa, güçlendirilmiş MDF iskelet üzerine tek tek elde hizalanan 10 × 10 cm sırlı seramik karolardan oluşur. Gövde içinde açılan dikey cep bölümü kitap ve dergiler için ayrıldı; karo rengi, derz tonu ve ölçüsü siparişe göre özelleştirilebilir.",
-      en: "Built around a reinforced MDF structural core at our Antalya workshop, the Y Collection side table is hand-clad in 10 × 10 cm glazed ceramic tiles with coloured epoxy grout. Its signature recessed pocket keeps bedside or sofa-side books within reach, with bespoke glaze, grout and sizing made to order.",
+      tr: "Gövdesi güçlendirilmiş MDF, yüzeyi elde tek tek dizilen sırlı seramik karo. Önündeki dikey cebe kitap, altındaki boşluğa dergi sığıyor. Karo rengini, derz tonunu ve ölçüyü siparişte siz seçiyorsunuz.",
+      en: "The body is reinforced MDF; the surface is glazed ceramic tile, set by hand one at a time. Books fit in the upright pocket and magazines in the gap below. You choose the tile colour, the grout and the size when you order.",
     },
     specs: [
       {
@@ -129,7 +129,7 @@ export const projects: ProjectItem[] = [
       },
       {
         label: { tr: "Gövde", en: "Structure" },
-        value: { tr: "MDF iskelet · Renkli epoksi derz", en: "MDF core · Tinted epoxy grout" },
+        value: { tr: "MDF iskelet, renkli epoksi derz", en: "MDF core, tinted epoxy grout" },
       },
       {
         label: { tr: "Yüzey", en: "Finishes" },
@@ -188,12 +188,12 @@ export const projects: ProjectItem[] = [
       configuratorHref: "/kendin-yap",
     },
     summary: {
-      tr: "Çevresel alt raf boşluğu ve H kesitli kaidesiyle geniş karo orta sehpa.",
-      en: "Architectural low coffee table on an 8 × 8 ceramic tile grid with a perimeter lower shelf.",
+      tr: "Tablası sekize sekiz karo olan, dört yandan raflı orta sehpa.",
+      en: "A coffee table eight tiles by eight, with a shelf open on all four sides.",
     },
     body: {
-      tr: "80 × 80 cm üst tablaya sahip H Koleksiyon orta sehpa, merkez kaideyi saran sürekli alt raf boşluğu sayesinde kitaplar, dergiler ve tasarım objeleri için geniş depolama alanı sunar. Her parça Antalya’daki atölyemizde seçilen karo sırrı ve derz rengiyle elde üretilir.",
-      en: "Centered on an 8 × 8 grid of 10 × 10 cm tiles, the H Collection coffee table introduces a continuous perimeter recess beneath its tabletop to house books and objects. Every piece is hand-tiled and grouted to order in our Antalya workshop.",
+      tr: "Üst tabla ile kaidenin arası boş; kitaplar ve dergiler hangi yandan uzanırsanız uzanın elinizin altında kalıyor. Her sehpa, seçtiğiniz karo ve derz rengiyle Antalya’daki atölyemizde elde yapılıyor.",
+      en: "The space between the top and the base is open, so books and magazines are within reach from any side. Each table is tiled and grouted by hand in our Antalya workshop, in the colours you choose.",
     },
     specs: [
       {
@@ -207,8 +207,8 @@ export const projects: ProjectItem[] = [
       {
         label: { tr: "Form", en: "Profile" },
         value: {
-          tr: "H kesitli gövde · Çevreleyen alt raf",
-          en: "H-profile base · Perimeter shelf",
+          tr: "H kesitli gövde, çevreleyen alt raf",
+          en: "H-profile base, shelf on all four sides",
         },
       },
       {
@@ -277,8 +277,8 @@ export const projects: ProjectItem[] = [
       {
         label: { tr: "Ölçü", en: "Size" },
         value: {
-          tr: "10 × 10 cm tekli · 10 × 28 cm üçlü",
-          en: "10 × 10 cm single · 10 × 28 cm triptych",
+          tr: "10 × 10 cm tekli, 10 × 28 cm üçlü",
+          en: "10 × 10 cm single, 10 × 28 cm triptych",
         },
       },
       {
@@ -470,14 +470,14 @@ export function formatPrice(value: number): string {
 }
 
 const labels: Record<string, Localized> = {
-  "wall-decor-1": { tr: "Wall Decor #1 · Tekli", en: "Wall Decor #1 · Single" },
-  "wall-decor-2": { tr: "Wall Decor #2 · Tekli", en: "Wall Decor #2 · Single" },
-  "wall-decor-1-uclu": { tr: "Wall Decor #1 · Üçlü", en: "Wall Decor #1 · Triptych" },
-  "wall-decor-2-uclu": { tr: "Wall Decor #2 · Üçlü", en: "Wall Decor #2 · Triptych" },
+  "wall-decor-1": { tr: "Wall Decor #1, tekli", en: "Wall Decor #1, single" },
+  "wall-decor-2": { tr: "Wall Decor #2, tekli", en: "Wall Decor #2, single" },
+  "wall-decor-1-uclu": { tr: "Wall Decor #1, üçlü", en: "Wall Decor #1, triptych" },
+  "wall-decor-2-uclu": { tr: "Wall Decor #2, üçlü", en: "Wall Decor #2, triptych" },
   [DRAGON]: { tr: "The Dragon’s Keeper", en: "The Dragon’s Keeper" },
   [TOOTHLESS]: { tr: "Toothless", en: "Toothless" },
   [LIGHT_FURY]: { tr: "Light Fury", en: "Light Fury" },
-  [FLEXI_SET]: { tr: "Toothless & Light Fury · İkili set", en: "Toothless & Light Fury · Pair" },
+  [FLEXI_SET]: { tr: "Toothless & Light Fury, ikili set", en: "Toothless & Light Fury, pair" },
   "kamp-atesi": { tr: "Kamp Ateşi", en: "Kamp Ateşi" },
   "grainztag-pet": { tr: "GrainzTag #Pet", en: "GrainzTag #Pet" },
   "grainztag-pet2": { tr: "GrainzTag #Pet2", en: "GrainzTag #Pet2" },
@@ -495,14 +495,14 @@ const optionNames: Record<string, Localized> = {
   Miktar: { tr: "paket", en: "pack sizes" },
 };
 
-/** "4 renk · 3 çerçeve" — distinct option groups, duplicates (per-section colour pickers) merged. */
+/** "4 renk, 3 çerçeve": distinct option groups, duplicates (per-section colour pickers) merged. */
 export function optionSummary(p: StoreProduct, lang: Language): string {
   const seen = new Map<string, number>();
   for (const o of p.options) {
     const label = optionNames[o.name]?.[lang] ?? o.name.toLowerCase();
     seen.set(label, Math.max(seen.get(label) ?? 0, o.values.length));
   }
-  return [...seen].map(([label, n]) => `${n} ${label}`).join(" · ");
+  return [...seen].map(([label, n]) => `${n} ${label}`).join(", ");
 }
 
 /** Every store product with an image to show (falls back to its collection cover). */
