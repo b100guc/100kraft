@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { contact, localePath, siteContent, type Language } from "@/data/translations";
-import { trackEvent } from "@/lib/analytics";
+import { analyticsEnabled, openConsentSettings, trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "./Button";
 import { TiledWordmark } from "./Brand";
@@ -93,7 +93,11 @@ function Footer({ lang }: { lang: Language }) {
           </Link>
         </nav>
         <nav className="flex flex-col items-start">
-          <Link to="/kendin-yap" className={link}>
+          <Link
+            to="/kendin-yap"
+            className={link}
+            onClick={() => trackEvent({ name: "configurator_click", location: "footer" })}
+          >
             {nav.diy}
           </Link>
           <Link to={localePath(lang, "/start-project")} className={link}>
@@ -149,6 +153,11 @@ function Footer({ lang }: { lang: Language }) {
           />
           Varsak Rehberi
         </a>
+        {analyticsEnabled && (
+          <button type="button" onClick={openConsentSettings} className="hover:text-foreground">
+            {lang === "tr" ? "Çerez tercihi" : "Cookie choice"}
+          </button>
+        )}
         <a
           href="https://grainzdigital.com"
           target="_blank"

@@ -200,7 +200,12 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
                 <h2 className="title text-2xl">{c.order}</h2>
                 <p className="mt-2 max-w-[48ch]">{c.orderLead}</p>
                 <div className="mt-5 flex flex-wrap gap-3">
-                  <ButtonLink href={project.customOrder.configuratorHref}>
+                  <ButtonLink
+                    href={project.customOrder.configuratorHref}
+                    onClick={() =>
+                      trackEvent({ name: "configurator_click", location: `work_${project.slug}` })
+                    }
+                  >
                     {c.configurator}
                   </ButtonLink>
                   <ButtonLink

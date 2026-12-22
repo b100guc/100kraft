@@ -40,7 +40,12 @@ function Hero({ lang }: { lang: Language }) {
         </h1>
         <p className="mt-3 max-w-[27rem] leading-snug sm:text-lg lg:mt-6 lg:text-xl">{t.lead}</p>
         <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 self-start lg:mt-7">
-          <ButtonLink href="/kendin-yap">{t.cta}</ButtonLink>
+          <ButtonLink
+            href="/kendin-yap"
+            onClick={() => trackEvent({ name: "configurator_click", location: "hero" })}
+          >
+            {t.cta}
+          </ButtonLink>
           <a
             href={whatsappLink(t.whatsappText)}
             target="_blank"
@@ -108,7 +113,13 @@ function TableField({
         >
           {c.look}
         </Link>
-        <Link to="/kendin-yap" className="link">
+        <Link
+          to="/kendin-yap"
+          className="link"
+          onClick={() =>
+            trackEvent({ name: "configurator_click", location: `home_${project.slug}` })
+          }
+        >
           {c.make}
         </Link>
         {project.customOrder && (

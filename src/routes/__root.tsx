@@ -11,6 +11,7 @@ import {
 import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { ButtonLink, buttonClass } from "@/components/site/Button";
+import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { businessLd } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -130,5 +131,11 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  return <Outlet />;
+  const { pathname } = useLocation();
+  return (
+    <>
+      <Outlet />
+      <ConsentBanner lang={pathname.startsWith("/en") ? "en" : "tr"} />
+    </>
+  );
 }
