@@ -1,8 +1,9 @@
 /**
- * Site analytics: loads Plausible and/or Google Analytics 4 and sends events to them.
+ * Site analytics: Google Analytics 4, loaded only after the visitor accepts the consent banner
+ * (src/components/site/ConsentBanner.tsx).
  *
- * Which tool runs is decided by build-time env vars (see .env.example). With neither set,
- * no script is requested and trackEvent does nothing.
+ * The measurement ID comes from VITE_GA_MEASUREMENT_ID at build time (see .env.example). Without it
+ * there is no banner, no script is requested and trackEvent does nothing.
  */
 
 export type AnalyticsEvent =
@@ -18,74 +19,90 @@ export type AnalyticsEvent =
 
 declare global {
   interface ImportMetaEnv {
-    readonly VITE_PLAUSIBLE_SCRIPT_URL?: string;
     readonly VITE_GA_MEASUREMENT_ID?: string;
   }
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    plausible?: PlausibleFn;
   }
 }
 
-interface PlausibleFn {
-  (eventName: string, options?: { props: Record<string, unknown> }): void;
-  q?: unknown[];
-  o?: Record<string, unknown>;
-  init?: (options?: Record<string, unknown>) => void;
-}
-
-const plausibleSrc = import.meta.env.VITE_PLAUSIBLE_SCRIPT_URL?.trim();
 const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID?.trim();
+export const analyticsEnabled = Boolean(gaId);
 
-let loaded = false;
+export type Consent = "granted" | "denied";
+const CONSENT_KEY = "analytics-consent";
+const OPEN_EVENT = "analytics-consent-open";
 
-/** Call once in the browser. Both tools count page views themselves, client-side navigation included. */
+export function readConsent(): Consent | null {
+  try {
+    const value = localStorage.getItem(CONSENT_KEY);
+    return value === "granted" || value === "denied" ? value : null;
+  } catch {
+    return null; // storage blocked: ask again on the next visit
+  }
+}
+
+export function saveConsent(consent: Consent): void {
+  try {
+    localStorage.setItem(CONSENT_KEY, consent);
+  } catch {
+    // storage blocked: the choice still applies to this page load
+  }
+  if (consent === "granted") {
+    loadAnalytics();
+  } else if (window.gtag) {
+    // Consent withdrawn: clear GA's cookies and reload so its script is gone from the page.
+    window.gtag("consent", "update", { analytics_storage: "denied" });
+    deleteAnalyticsCookies();
+    window.location.reload();
+  }
+}
+
+/** Reopens the consent banner, for the footer link. */
+export function openConsentSettings(): void {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
+export function onOpenConsentSettings(listener: () => void): () => void {
+  window.addEventListener(OPEN_EVENT, listener);
+  return () => window.removeEventListener(OPEN_EVENT, listener);
+}
+
+/** Loads GA4 once. GA4 counts page views itself, client-side navigation included. */
 export function loadAnalytics(): void {
-  if (typeof window === "undefined" || loaded) return;
-  loaded = true;
-  if (plausibleSrc) loadPlausible(plausibleSrc);
-  if (gaId) loadGoogleAnalytics(gaId);
-}
-
-function addScript(src: string): void {
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = src;
-  document.head.appendChild(script);
-}
-
-// Plausible's own install snippet: queue calls until the script arrives.
-function loadPlausible(src: string): void {
-  const plausible: PlausibleFn = (...args) => {
-    (plausible.q = plausible.q || []).push(args);
-  };
-  plausible.init = (options) => {
-    plausible.o = options || {};
-  };
-  window.plausible = plausible;
-  plausible.init();
-  addScript(src);
-}
-
-function loadGoogleAnalytics(id: string): void {
+  if (!gaId || window.gtag) return;
   const dataLayer = (window.dataLayer = window.dataLayer || []);
   window.gtag = function () {
     // gtag.js only understands the Arguments object, not a plain array.
     // eslint-disable-next-line prefer-rest-params
     dataLayer.push(arguments);
   };
-  // No cookies until the visitor agrees. A consent banner would call
-  // gtag("consent", "update", { analytics_storage: "granted" }).
+  // The banner asks about measurement only, so advertising use stays off.
   window.gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
-    analytics_storage: "denied",
+    analytics_storage: "granted",
   });
   window.gtag("js", new Date());
-  window.gtag("config", id);
-  addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
+  window.gtag("config", gaId);
+
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+  document.head.appendChild(script);
+}
+
+function deleteAnalyticsCookies(): void {
+  // GA sets its cookies on the widest domain it can, so try the host and each parent.
+  const labels = window.location.hostname.split(".");
+  const domains = ["", ...labels.map((_, i) => `; domain=.${labels.slice(i).join(".")}`)];
+  for (const cookie of document.cookie.split("; ")) {
+    const name = cookie.split("=")[0] ?? "";
+    if (!name.startsWith("_ga")) continue;
+    for (const domain of domains) document.cookie = `${name}=; max-age=0; path=/${domain}`;
+  }
 }
 
 export function trackEvent(event: AnalyticsEvent): void {
@@ -95,13 +112,8 @@ export function trackEvent(event: AnalyticsEvent): void {
     console.debug("[Analytics Event]", event.name, event);
   }
 
-  if (typeof window.gtag === "function") {
+  if (window.gtag) {
     const { name, ...params } = event;
     window.gtag("event", name, params);
-  }
-
-  if (typeof window.plausible === "function") {
-    const { name, ...params } = event;
-    window.plausible(name, { props: params });
   }
 }

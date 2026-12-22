@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { contact, localePath, siteContent, type Language } from "@/data/translations";
-import { trackEvent } from "@/lib/analytics";
+import { analyticsEnabled, openConsentSettings, trackEvent } from "@/lib/analytics";
 import { Arrow, ArrowUpRight, ButtonLink } from "./Button";
 import { Wordmark } from "./Brand";
 import { InstagramIcon } from "./Instagram";
@@ -176,6 +176,15 @@ function Footer({ lang }: { lang: Language }) {
           />
           Varsak Rehberi
         </a>
+        {analyticsEnabled && (
+          <button
+            type="button"
+            onClick={openConsentSettings}
+            className="eyebrow cursor-pointer transition-colors hover:text-foreground"
+          >
+            {lang === "tr" ? "Çerez tercihi" : "Cookie choice"}
+          </button>
+        )}
         <a href="#top" className="transition-colors hover:text-foreground">
           {t.top} ↑
         </a>

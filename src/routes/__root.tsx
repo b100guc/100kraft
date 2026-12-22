@@ -8,10 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { ButtonLink } from "@/components/site/Button";
-import { loadAnalytics } from "@/lib/analytics";
+import { ConsentBanner } from "@/components/site/ConsentBanner";
 import { businessLd } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -135,6 +135,11 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  useEffect(loadAnalytics, []);
-  return <Outlet />;
+  const { pathname } = useLocation();
+  return (
+    <>
+      <Outlet />
+      <ConsentBanner lang={pathname.startsWith("/en") ? "en" : "tr"} />
+    </>
+  );
 }
