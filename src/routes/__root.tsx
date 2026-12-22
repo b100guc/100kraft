@@ -8,9 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { ButtonLink } from "@/components/site/Button";
+import { loadAnalytics } from "@/lib/analytics";
 import { businessLd } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -134,5 +135,6 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  useEffect(loadAnalytics, []);
   return <Outlet />;
 }

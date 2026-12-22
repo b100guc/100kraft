@@ -257,7 +257,16 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
                     <h2 className="eyebrow">{c.bespoke}</h2>
                     <p className="mt-3 text-[0.9375rem] text-muted-foreground">{c.bespokeLead}</p>
                     <div className="mt-5 flex flex-wrap gap-3">
-                      <ButtonLink href={project.customOrder.configuratorHref} variant="solid">
+                      <ButtonLink
+                        href={project.customOrder.configuratorHref}
+                        variant="solid"
+                        onClick={() =>
+                          trackEvent({
+                            name: "configurator_click",
+                            location: `work_${project.slug}`,
+                          })
+                        }
+                      >
                         {c.configurator}
                         <Arrow />
                       </ButtonLink>

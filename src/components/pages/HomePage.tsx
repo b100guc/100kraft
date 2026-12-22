@@ -207,7 +207,11 @@ function TileSpotlight({ lang }: { lang: Language }) {
                     : "Choose your glaze colour, grout tone and table proportions in 3D."}
                 </p>
               </div>
-              <ButtonLink href="/kendin-yap" variant="outline">
+              <ButtonLink
+                href="/kendin-yap"
+                variant="outline"
+                onClick={() => trackEvent({ name: "configurator_click", location: "home" })}
+              >
                 {lang === "tr" ? "Kendin Yap 3D" : "Open 3D Studio"}
                 <Arrow />
               </ButtonLink>

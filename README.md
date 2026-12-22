@@ -30,6 +30,27 @@ The form posts to `/api/contact`, which sends mail through [Resend](https://rese
 Set `RESEND_API_KEY` (and optionally `CONTACT_TO`, `CONTACT_FROM`) in the hosting environment;
 see `.env.example`. Without a key the form falls back to opening the visitor's mail app.
 
+## Analytics
+
+`src/lib/analytics.ts` loads the analytics tool and sends the click and form events. Set one of these
+in the hosting environment (Vercel → Settings → Environment Variables, Production only, so previews
+are not counted) and redeploy, because `VITE_` values are read at build time:
+
+| Variable | Value |
+| --- | --- |
+| `VITE_PLAUSIBLE_SCRIPT_URL` | Script address from Plausible's install snippet, `https://plausible.io/js/pa-….js` |
+| `VITE_GA_MEASUREMENT_ID` | GA4 measurement ID, `G-…` |
+
+With neither set, no analytics script is loaded.
+
+- **Plausible** sets no cookies. Add each event name below as a custom event goal in Plausible to see it.
+- **GA4** starts with all consent denied, so it sets no cookies and reports are limited. Full GA4
+  reporting needs a consent banner that calls `gtag("consent", "update", …)`; the site has none yet.
+
+Events: `start_project_click`, `project_form_submit`, `email_click`, `store_click`, `project_view`,
+`service_view`, `configurator_click` (links to Kendin Yap). Steps inside the configurator are not
+measured here; it is a separate app (`gokmency/100kraft-tiles`).
+
 ## Brand
 
 Logo files traced from the official mark: `public/brand/` (wordmark and circle mark, SVG + PNG).

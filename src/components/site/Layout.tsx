@@ -101,7 +101,11 @@ function Footer({ lang }: { lang: Language }) {
           <Link to={localePath(lang, "/start-project")} className={link}>
             {nav.startProject}
           </Link>
-          <Link to="/kendin-yap" className={link}>
+          <Link
+            to="/kendin-yap"
+            className={link}
+            onClick={() => trackEvent({ name: "configurator_click", location: "footer" })}
+          >
             {nav.diy}
           </Link>
         </nav>
