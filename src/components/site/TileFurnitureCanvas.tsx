@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer } from "@react-three/drei";
 import {
   buildTileFurniture,
   createBeveledTileGeometry,
@@ -11,351 +11,385 @@ import {
   type TableModelId,
 } from "./tileGeometry";
 
-interface SceneContentProps {
+/**
+ * Sunlit floor and the colour its shadows take on, per glaze. `shade` is floor
+ * and shadow already mixed; it has to match --shade in styles.css.
+ */
+const LIGHT: Record<
+  GlazeFinishId,
+  { floor: string; shadow: string; opacity: number; shade: string }
+> = {
+  cobalt: { floor: "#ffe6b3", shadow: "#1f57b8", opacity: 0.5, shade: "#8f9fb6" },
+  taupe: { floor: "#ffe7b8", shadow: "#4a3a30", opacity: 0.42, shade: "#b39e7f" },
+  terracotta: { floor: "#ffe3b8", shadow: "#8c3f2c", opacity: 0.42, shade: "#cf9e7d" },
+  concrete: { floor: "#fff0cf", shadow: "#3d434b", opacity: 0.4, shade: "#b1a99a" },
+};
+
+const MDF = "#9f8468";
+const SUN: [number, number, number] = [9, 7.2, 1.2];
+const CLAD_SECONDS = 2.6;
+/** Share of the cladding time one tile needs to land. */
+const TILE_WINDOW = 0.22;
+
+const smooth = (from: number, to: number, rate: number, dt: number) =>
+  THREE.MathUtils.lerp(from, to, 1 - Math.exp(-rate * dt));
+
+interface DragState {
+  isDragging: boolean;
+  yaw: number;
+  tilt: number;
+  velocity: number;
+}
+
+export type StageVariant = "hero" | "detail";
+
+interface SceneProps {
   model: TableModelId;
   finish: GlazeFinishId;
   exploded: boolean;
-  scrollProgressRef: React.MutableRefObject<number>;
-  dragStateRef: React.MutableRefObject<{
-    isDragging: boolean;
-    targetYaw: number;
-    targetPitch: number;
-    velocityYaw: number;
-    pointerX: number;
-    pointerY: number;
-  }>;
+  variant: StageVariant;
+  still: boolean;
+  dragRef: React.MutableRefObject<DragState>;
   onReady?: (() => void) | undefined;
 }
 
-function FurnitureAssembly({
-  model,
-  finish,
-  exploded,
-  scrollProgressRef,
-  dragStateRef,
-  onReady,
-}: SceneContentProps) {
-  const rootGroupRef = useRef<THREE.Group>(null);
-  const tileMeshRef = useRef<THREE.InstancedMesh>(null);
-  const groutMeshRef = useRef<THREE.InstancedMesh>(null);
-  const mdfMeshRef = useRef<THREE.InstancedMesh>(null);
+/** Large pale floor tiles, drawn once into a repeating texture (joints only, transparent). */
+function useFloorTexture() {
+  const texture = useMemo(() => {
+    const size = 512;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "rgba(255,255,255,0.62)";
+    ctx.fillRect(0, 0, size, 7);
+    ctx.fillRect(0, 0, 7, size);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(24, 24);
+    tex.anisotropy = 8;
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, []);
+  useEffect(() => () => texture.dispose(), [texture]);
+  return texture;
+}
 
-  const explodeValueRef = useRef(0);
-  const lastPaintedExRef = useRef(-1);
-  const modelScaleRef = useRef(1);
-  const prevModelRef = useRef<TableModelId>(model);
-  const readyFiredRef = useRef(false);
+/**
+ * A window between the sun and the floor. Its frame is never drawn (colorWrite
+ * off); it only casts the shadows that put the table in a patch of daylight.
+ */
+function WindowFrame() {
+  const ref = useRef<THREE.Group>(null);
+  useLayoutEffect(() => {
+    ref.current?.lookAt(0, 0.8, 0);
+  }, []);
+  // [x, y, width, height] in the window's own plane; the opening is 6.6 x 4.6.
+  const bars: [number, number, number, number][] = [
+    [-23.3, 0, 40, 80],
+    [23.3, 0, 40, 80],
+    [0, 22.4, 8, 40],
+    [0, -22.2, 8, 40],
+    [-1.1, 0, 0.13, 6],
+    [1.1, 0, 0.13, 6],
+    [0, 1.05, 7, 0.13],
+  ];
+  return (
+    <group ref={ref} position={[SUN[0] * 0.72, SUN[1] * 0.72 + 0.2, SUN[2] * 0.72]}>
+      {bars.map(([x, y, w, h], i) => (
+        <mesh key={i} position={[x, y, 0]} castShadow>
+          <boxGeometry args={[w, h, 0.08]} />
+          <meshBasicMaterial colorWrite={false} depthWrite={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
 
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const targetTileColor = useMemo(() => new THREE.Color(), []);
-  const targetGroutColor = useMemo(() => new THREE.Color(), []);
-  const camTarget = useMemo(() => new THREE.Vector3(), []);
+function Scene({ model, finish, exploded, variant, still, dragRef, onReady }: SceneProps) {
+  const rootRef = useRef<THREE.Group>(null);
+  const tileRef = useRef<THREE.InstancedMesh>(null);
+  const bodyRef = useRef<THREE.InstancedMesh>(null);
+  const coreRef = useRef<THREE.InstancedMesh>(null);
+
+  const explodeRef = useRef(0);
+  const cladRef = useRef(still ? 1 : 0);
+  const paintedRef = useRef("");
+  const modelRef = useRef(model);
+  const readyRef = useRef(false);
+  const timeRef = useRef(0);
 
   const { camera, size } = useThree();
+  const scratch = useMemo(
+    () => ({ dummy: new THREE.Object3D(), color: new THREE.Color(), pos: new THREE.Vector3() }),
+    [],
+  );
 
-  const buildData = useMemo(() => buildTileFurniture(model), [model]);
-  const finishSpec = FINISH_SPECS[finish];
+  const build = useMemo(() => buildTileFurniture(model), [model]);
+  /** Landing time of every tile, 0-1: bottom course first, running round the table. */
+  const order = useMemo(() => {
+    const keys = build.tiles.map((t) => {
+      const level = (t.position[1] + build.boundsHeight / 2) / build.boundsHeight;
+      const angle = (Math.atan2(t.position[2], t.position[0]) + Math.PI) / (Math.PI * 2);
+      return level * 0.8 + angle * 0.2;
+    });
+    const min = Math.min(...keys);
+    const max = Math.max(...keys);
+    return keys.map((k) => ((k - min) / (max - min)) * (1 - TILE_WINDOW));
+  }, [build]);
+
+  const spec = FINISH_SPECS[finish];
+  const light = LIGHT[finish];
 
   const tileGeometry = useMemo(
-    () => createBeveledTileGeometry(buildData.tileSize, buildData.tileThickness),
-    [buildData.tileSize, buildData.tileThickness],
+    () => createBeveledTileGeometry(build.tileSize, build.tileThickness),
+    [build],
   );
-
-  const groutGeometry = useMemo(
-    () =>
-      new THREE.BoxGeometry(
-        buildData.pitch * 0.992,
-        buildData.pitch * 0.992,
-        buildData.pitch * 0.992,
-      ),
-    [buildData.pitch],
-  );
-
-  const mdfGeometry = useMemo(
-    () =>
-      new THREE.BoxGeometry(buildData.pitch * 0.74, buildData.pitch * 0.74, buildData.pitch * 0.74),
-    [buildData.pitch],
-  );
-
-  const kilnNormalMap = useMemo(() => createKilnNormalTexture(), []);
-
-  useEffect(() => {
-    return () => {
+  const bodyGeometry = useMemo(() => {
+    const s = build.pitch * 0.998;
+    return new THREE.BoxGeometry(s, s, s);
+  }, [build]);
+  const coreGeometry = useMemo(() => {
+    const s = build.pitch * 0.74;
+    return new THREE.BoxGeometry(s, s, s);
+  }, [build]);
+  useEffect(
+    () => () => {
       tileGeometry.dispose();
-      groutGeometry.dispose();
-      mdfGeometry.dispose();
+      bodyGeometry.dispose();
+      coreGeometry.dispose();
+    },
+    [tileGeometry, bodyGeometry, coreGeometry],
+  );
+
+  const first = useRef({ spec, light, still });
+  const materials = useMemo(() => {
+    const { spec: s, light: l, still: dressed } = first.current;
+    const normalMap = createKilnNormalTexture();
+    return {
+      normalMap,
+      tile: new THREE.MeshPhysicalMaterial({
+        color: s.tileColor,
+        roughness: s.roughness,
+        metalness: s.metalness,
+        clearcoat: s.clearcoat,
+        clearcoatRoughness: s.clearcoatRoughness,
+        ior: 1.52,
+        normalMap,
+        normalScale: new THREE.Vector2(s.normalScale, s.normalScale),
+        envMapIntensity: 1.2,
+      }),
+      // Bare MDF while the tiles go on, grout once they are all in place.
+      body: new THREE.MeshStandardMaterial({
+        color: dressed ? s.groutColor : MDF,
+        roughness: 0.94,
+      }),
+      core: new THREE.MeshStandardMaterial({ color: MDF, roughness: 0.9 }),
+      floor: new THREE.MeshBasicMaterial({ color: l.floor, toneMapped: false, depthWrite: false }),
+      far: new THREE.MeshBasicMaterial({ color: l.shade, toneMapped: false, depthWrite: false }),
+      shadow: new THREE.ShadowMaterial({
+        color: l.shadow,
+        opacity: l.opacity,
+        toneMapped: false,
+      }),
     };
-  }, [tileGeometry, groutGeometry, mdfGeometry]);
-
-  useEffect(() => {
-    return () => {
-      kilnNormalMap.dispose();
-    };
-  }, [kilnNormalMap]);
-
-  const initialFinish = useRef(finishSpec);
-  const tileMaterial = useMemo(() => {
-    const spec = initialFinish.current;
-    return new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(spec.tileColor),
-      roughness: spec.roughness,
-      metalness: spec.metalness,
-      clearcoat: spec.clearcoat,
-      clearcoatRoughness: spec.clearcoatRoughness,
-      reflectivity: 0.9,
-      ior: 1.52,
-      normalMap: kilnNormalMap,
-      normalScale: new THREE.Vector2(spec.normalScale, spec.normalScale),
-      envMapIntensity: 1.35,
-    });
-  }, [kilnNormalMap]);
-
-  const groutMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color(initialFinish.current.groutColor),
-      roughness: 0.94,
-      metalness: 0.0,
-    });
   }, []);
+  useEffect(() => () => Object.values(materials).forEach((m) => m.dispose()), [materials]);
 
-  const mdfMaterial = useMemo(() => {
-    return new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#A28360"),
-      roughness: 0.88,
-      metalness: 0.02,
-    });
-  }, []);
+  const floorTexture = useFloorTexture();
 
   useEffect(() => {
-    return () => {
-      tileMaterial.dispose();
-      groutMaterial.dispose();
-      mdfMaterial.dispose();
+    if (modelRef.current === model) return;
+    modelRef.current = model;
+    paintedRef.current = "";
+    if (!still) {
+      cladRef.current = 0;
+      materials.body.color.set(MDF);
+    }
+  }, [model, still, materials]);
+
+  const paint = (ex: number, clad: number) => {
+    const { dummy } = scratch;
+    const place = (mesh: THREE.InstancedMesh | null, spread: number, scale: number) => {
+      if (!mesh) return;
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(scale);
+      build.voxels.forEach((v, i) => {
+        dummy.position.set(
+          v.position[0] + v.radialDir[0] * spread,
+          v.position[1] + v.radialDir[1] * spread,
+          v.position[2] + v.radialDir[2] * spread,
+        );
+        dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+      });
+      mesh.instanceMatrix.needsUpdate = true;
     };
-  }, [tileMaterial, groutMaterial, mdfMaterial]);
+    place(coreRef.current, ex * 0.04, 1);
+    place(bodyRef.current, ex * 0.14, 1 - ex * 0.08);
 
-  useEffect(() => {
-    if (prevModelRef.current !== model) {
-      prevModelRef.current = model;
-      modelScaleRef.current = 0.92;
-      dragStateRef.current.velocityYaw += 0.026;
-      lastPaintedExRef.current = -1;
-    }
-  }, [model, dragStateRef]);
-
-  const writeInstances = (ex: number) => {
-    const mdfMesh = mdfMeshRef.current;
-    const groutMesh = groutMeshRef.current;
-    const tileMesh = tileMeshRef.current;
-
-    if (mdfMesh) {
-      const mDist = ex * 0.04;
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.setScalar(1);
-      for (let i = 0; i < buildData.voxels.length; i++) {
-        const v = buildData.voxels[i];
-        if (!v) continue;
-        dummy.position.set(
-          v.position[0] + v.radialDir[0] * mDist,
-          v.position[1] + v.radialDir[1] * mDist,
-          v.position[2] + v.radialDir[2] * mDist,
-        );
-        dummy.updateMatrix();
-        mdfMesh.setMatrixAt(i, dummy.matrix);
-      }
-      mdfMesh.instanceMatrix.needsUpdate = true;
-    }
-
-    if (groutMesh) {
-      const gDist = ex * 0.14;
-      dummy.rotation.set(0, 0, 0);
-      dummy.scale.setScalar(1 - ex * 0.08);
-      for (let i = 0; i < buildData.voxels.length; i++) {
-        const v = buildData.voxels[i];
-        if (!v) continue;
-        dummy.position.set(
-          v.position[0] + v.radialDir[0] * gDist,
-          v.position[1] + v.radialDir[1] * gDist,
-          v.position[2] + v.radialDir[2] * gDist,
-        );
-        dummy.updateMatrix();
-        groutMesh.setMatrixAt(i, dummy.matrix);
-      }
-      groutMesh.instanceMatrix.needsUpdate = true;
-    }
-
-    if (tileMesh) {
-      const nDist = ex * (model === "y" ? 0.58 : 0.44);
-      const rDist = ex * (model === "y" ? 0.22 : 0.16);
-      dummy.scale.setScalar(1);
-      for (let i = 0; i < buildData.tiles.length; i++) {
-        const t = buildData.tiles[i];
-        if (!t) continue;
-        dummy.position.set(
-          t.position[0] + t.normal[0] * nDist + t.radialDir[0] * rDist,
-          t.position[1] + t.normal[1] * nDist + t.radialDir[1] * rDist,
-          t.position[2] + t.normal[2] * nDist + t.radialDir[2] * rDist,
-        );
-        dummy.rotation.set(t.rotation[0], t.rotation[1], t.rotation[2]);
-        dummy.updateMatrix();
-        tileMesh.setMatrixAt(i, dummy.matrix);
-      }
-      tileMesh.instanceMatrix.needsUpdate = true;
-    }
-
-    lastPaintedExRef.current = ex;
+    const tileMesh = tileRef.current;
+    if (!tileMesh) return;
+    const out = ex * build.pitch * 1.1;
+    const radial = ex * build.pitch * 0.42;
+    build.tiles.forEach((t, i) => {
+      const p = THREE.MathUtils.clamp((clad - order[i]!) / TILE_WINDOW, 0, 1);
+      const landed = 1 - Math.pow(1 - p, 3);
+      const n = out + (1 - landed) * build.pitch * 1.5;
+      dummy.position.set(
+        t.position[0] + t.normal[0] * n + t.radialDir[0] * radial,
+        t.position[1] + t.normal[1] * n + t.radialDir[1] * radial,
+        t.position[2] + t.normal[2] * n + t.radialDir[2] * radial,
+      );
+      dummy.rotation.set(t.rotation[0], t.rotation[1], t.rotation[2]);
+      dummy.scale.setScalar(p <= 0 ? 0.0001 : Math.min(1, 0.35 + landed * 0.65));
+      dummy.updateMatrix();
+      tileMesh.setMatrixAt(i, dummy.matrix);
+    });
+    tileMesh.instanceMatrix.needsUpdate = true;
   };
 
   useLayoutEffect(() => {
-    lastPaintedExRef.current = -1;
-    writeInstances(explodeValueRef.current);
+    paintedRef.current = "";
+    paint(explodeRef.current, cladRef.current);
   });
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
-
-    if (!readyFiredRef.current && onReady) {
-      readyFiredRef.current = true;
-      onReady();
+    timeRef.current += dt;
+    if (!readyRef.current) {
+      readyRef.current = true;
+      onReady?.();
     }
 
-    const matAlpha = 1 - Math.exp(-9 * dt);
-    targetTileColor.set(finishSpec.tileColor);
-    targetGroutColor.set(finishSpec.groutColor);
-
-    tileMaterial.color.lerp(targetTileColor, matAlpha);
-    tileMaterial.roughness = THREE.MathUtils.lerp(
-      tileMaterial.roughness,
-      finishSpec.roughness,
-      matAlpha,
-    );
-    tileMaterial.clearcoat = THREE.MathUtils.lerp(
-      tileMaterial.clearcoat,
-      finishSpec.clearcoat,
-      matAlpha,
-    );
-    tileMaterial.clearcoatRoughness = THREE.MathUtils.lerp(
-      tileMaterial.clearcoatRoughness,
-      finishSpec.clearcoatRoughness,
-      matAlpha,
-    );
-    tileMaterial.metalness = THREE.MathUtils.lerp(
-      tileMaterial.metalness,
-      finishSpec.metalness,
-      matAlpha,
-    );
-    const ns = THREE.MathUtils.lerp(tileMaterial.normalScale.x, finishSpec.normalScale, matAlpha);
-    tileMaterial.normalScale.set(ns, ns);
-    groutMaterial.color.lerp(targetGroutColor, matAlpha);
-
-    const targetExplode = exploded ? 1 : 0;
-    explodeValueRef.current = THREE.MathUtils.lerp(
-      explodeValueRef.current,
-      targetExplode,
-      1 - Math.exp(-6.5 * dt),
-    );
-    const ex = explodeValueRef.current;
-
-    if (Math.abs(ex - lastPaintedExRef.current) > 0.0004) {
-      writeInstances(ex);
+    cladRef.current = Math.min(1, cladRef.current + dt / CLAD_SECONDS);
+    explodeRef.current = still
+      ? Number(exploded)
+      : smooth(explodeRef.current, exploded ? 1 : 0, 5.5, dt);
+    const ex = explodeRef.current;
+    const key = `${ex.toFixed(3)}|${cladRef.current.toFixed(4)}`;
+    if (key !== paintedRef.current) {
+      paint(ex, cladRef.current);
+      paintedRef.current = key;
     }
 
-    modelScaleRef.current = THREE.MathUtils.lerp(modelScaleRef.current, 1, 1 - Math.exp(-10 * dt));
+    const { tile, body, floor, far, shadow } = materials;
+    const k = still ? 1 : 1 - Math.exp(-6 * dt);
+    const lerp = THREE.MathUtils.lerp;
+    tile.color.lerp(scratch.color.set(spec.tileColor), k);
+    tile.roughness = lerp(tile.roughness, spec.roughness, k);
+    tile.clearcoat = lerp(tile.clearcoat, spec.clearcoat, k);
+    tile.clearcoatRoughness = lerp(tile.clearcoatRoughness, spec.clearcoatRoughness, k);
+    tile.metalness = lerp(tile.metalness, spec.metalness, k);
+    tile.normalScale.setScalar(lerp(tile.normalScale.x, spec.normalScale, k));
+    if (cladRef.current > 0.94) body.color.lerp(scratch.color.set(spec.groutColor), k * 0.7);
+    floor.color.lerp(scratch.color.set(light.floor), k);
+    far.color.lerp(scratch.color.set(light.shade), k);
+    shadow.color.lerp(scratch.color.set(light.shadow), k);
+    shadow.opacity = lerp(shadow.opacity, light.opacity, k);
 
-    const scrollP = scrollProgressRef.current;
-    if (!dragStateRef.current.isDragging) {
-      dragStateRef.current.targetYaw += dt * 0.13 + dragStateRef.current.velocityYaw;
-      dragStateRef.current.velocityYaw *= Math.exp(-5.5 * dt);
+    const drag = dragRef.current;
+    if (!drag.isDragging) {
+      drag.yaw += drag.velocity;
+      drag.velocity *= Math.exp(-4.5 * dt);
+    }
+    const root = rootRef.current;
+    if (root) {
+      const sway = still ? 0 : Math.sin(timeRef.current * 0.28) * 0.22;
+      const yaw = drag.yaw + sway;
+      root.rotation.y = still ? yaw : smooth(root.rotation.y, yaw, 7, dt);
+      root.position.y = build.boundsHeight / 2 + build.tileThickness + ex * build.pitch * 1.5;
     }
 
-    if (rootGroupRef.current) {
-      const floatY = Math.sin(state.clock.elapsedTime * 0.72) * 0.035;
-      const desiredRotY =
-        dragStateRef.current.targetYaw + dragStateRef.current.pointerX * 0.22 + scrollP * 0.65;
-      const desiredRotX =
-        dragStateRef.current.targetPitch + dragStateRef.current.pointerY * 0.08 - scrollP * 0.12;
-
-      rootGroupRef.current.position.y = THREE.MathUtils.lerp(
-        rootGroupRef.current.position.y,
-        floatY + buildData.boundsHeight * 0.06,
-        1 - Math.exp(-5 * dt),
-      );
-      rootGroupRef.current.rotation.y = THREE.MathUtils.lerp(
-        rootGroupRef.current.rotation.y,
-        desiredRotY,
-        1 - Math.exp(-6 * dt),
-      );
-      rootGroupRef.current.rotation.x = THREE.MathUtils.lerp(
-        rootGroupRef.current.rotation.x,
-        THREE.MathUtils.clamp(desiredRotX, -0.35, 0.45),
-        1 - Math.exp(-6 * dt),
-      );
-      rootGroupRef.current.scale.setScalar(modelScaleRef.current);
-    }
-
+    // Frame the table: a share of the stage's width or height, whichever binds first.
+    const cam = camera as THREE.PerspectiveCamera;
     const aspect = size.width / Math.max(size.height, 1);
-    const portraitScale = aspect < 1 ? Math.min(1.42, 1.02 / Math.max(aspect, 0.7)) : 1;
-    const explodeZoom = 1 + ex * 0.16;
-
-    if (model === "y") {
-      camTarget.set(
-        (4.55 - scrollP * 0.7) * portraitScale * explodeZoom,
-        (2.95 - scrollP * 0.5) * portraitScale * explodeZoom,
-        (5.05 - scrollP * 0.7) * portraitScale * explodeZoom,
-      );
+    const wide = aspect > 1.05;
+    const [spanW, spanH] = model === "y" ? [3.05, 3.7] : [4.1, 3.0];
+    const [fracW, fracH] = variant === "detail" ? [0.72, 0.68] : wide ? [0.4, 0.66] : [0.68, 0.42];
+    const tan = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    const dist =
+      Math.max(spanW / (2 * tan * aspect * fracW), spanH / (2 * tan * fracH)) * (1 + ex * 0.2);
+    const elevation = 0.5 + drag.tilt;
+    scratch.pos.set(
+      Math.cos(elevation) * dist * 0.62,
+      Math.sin(elevation) * dist + build.boundsHeight * 0.45,
+      Math.cos(elevation) * dist * 0.785,
+    );
+    if (paintedRef.current && cam.userData["placed"] && !still) {
+      cam.position.lerp(scratch.pos, 1 - Math.exp(-4.5 * dt));
     } else {
-      camTarget.set(
-        (5.1 - scrollP * 0.65) * portraitScale * explodeZoom,
-        (3.2 - scrollP * 0.45) * portraitScale * explodeZoom,
-        (5.45 - scrollP * 0.65) * portraitScale * explodeZoom,
-      );
+      cam.position.copy(scratch.pos);
+      cam.userData["placed"] = true;
     }
-    camera.position.lerp(camTarget, 1 - Math.exp(-5.5 * dt));
-    camera.lookAt(0, 0.02, 0);
+    cam.lookAt(0, build.boundsHeight * 0.45, 0);
+    const [ox, oy] = variant === "detail" ? [0, 0.02] : wide ? [-0.22, -0.02] : [0, -0.17];
+    cam.setViewOffset(
+      size.width,
+      size.height,
+      size.width * ox,
+      size.height * oy,
+      size.width,
+      size.height,
+    );
   });
 
   return (
     <>
-      <group ref={rootGroupRef}>
+      <group ref={rootRef} rotation={[0, dragRef.current.yaw, 0]}>
         <instancedMesh
-          key={`mdf-${model}-${buildData.voxels.length}`}
-          ref={mdfMeshRef}
-          args={[mdfGeometry, mdfMaterial, buildData.voxels.length]}
+          key={`core-${model}`}
+          ref={coreRef}
+          args={[coreGeometry, materials.core, build.voxels.length]}
+          frustumCulled={false}
+        />
+        <instancedMesh
+          key={`body-${model}`}
+          ref={bodyRef}
+          args={[bodyGeometry, materials.body, build.voxels.length]}
           castShadow
           receiveShadow
           frustumCulled={false}
         />
-
         <instancedMesh
-          key={`grout-${model}-${buildData.voxels.length}`}
-          ref={groutMeshRef}
-          args={[groutGeometry, groutMaterial, buildData.voxels.length]}
-          castShadow
-          receiveShadow
-          frustumCulled={false}
-        />
-
-        <instancedMesh
-          key={`tile-${model}-${buildData.tiles.length}`}
-          ref={tileMeshRef}
-          args={[tileGeometry, tileMaterial, buildData.tiles.length]}
+          key={`tile-${model}`}
+          ref={tileRef}
+          args={[tileGeometry, materials.tile, build.tiles.length]}
           castShadow
           receiveShadow
           frustumCulled={false}
         />
       </group>
 
-      <ContactShadows
-        key={`shadow-${model}-${exploded ? "e" : "a"}`}
-        frames={1}
-        position={[0, -buildData.boundsHeight * 0.56, 0]}
-        opacity={0.32}
-        scale={11}
-        blur={2.3}
-        far={5}
-        resolution={256}
-        color="#1d1812"
-      />
+      {/* Past the reach of the shadow map the floor is simply in shade. */}
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -0.01, 0]}
+        material={materials.far}
+        renderOrder={-3}
+      >
+        <planeGeometry args={[160, 160]} />
+      </mesh>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -0.01, 0]}
+        material={materials.floor}
+        renderOrder={-2}
+      >
+        <circleGeometry args={[15, 48]} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0.18]} position={[0.4, -0.01, 0.3]}>
+        <planeGeometry args={[60, 60]} />
+        <meshBasicMaterial map={floorTexture} transparent toneMapped={false} depthWrite={false} />
+      </mesh>
+      <mesh
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[0, -0.01, 0]}
+        material={materials.shadow}
+        receiveShadow
+        renderOrder={1}
+      >
+        <circleGeometry args={[15, 48]} />
+      </mesh>
     </>
   );
 }
@@ -364,8 +398,8 @@ export interface TileFurnitureCanvasProps {
   model: TableModelId;
   finish: GlazeFinishId;
   exploded: boolean;
+  variant: StageVariant;
   paused?: boolean | undefined;
-  scrollProgressRef: React.MutableRefObject<number>;
   onReady?: (() => void) | undefined;
   onWebGLError?: (() => void) | undefined;
 }
@@ -374,146 +408,114 @@ export default function TileFurnitureCanvas({
   model,
   finish,
   exploded,
+  variant,
   paused = false,
-  scrollProgressRef,
   onReady,
   onWebGLError,
 }: TileFurnitureCanvasProps) {
-  const dragStateRef = useRef({
-    isDragging: false,
-    targetYaw: 0.34,
-    targetPitch: 0.06,
-    velocityYaw: 0,
-    pointerX: 0,
-    pointerY: 0,
-  });
-  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
+  const dragRef = useRef<DragState>({ isDragging: false, yaw: 0.12, tilt: 0, velocity: 0 });
+  const pointerRef = useRef<{ x: number; y: number } | null>(null);
+  const still = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
+  const shadowMap = useMemo(() => (window.innerWidth >= 1024 ? 4096 : 2048), []);
+
+  const release = () => {
+    dragRef.current.isDragging = false;
+    pointerRef.current = null;
+  };
 
   return (
     <div
-      style={{ width: "100%", height: "100%", cursor: "grab", touchAction: "pan-y" }}
+      className="h-full w-full cursor-grab touch-pan-y active:cursor-grabbing"
       onPointerDown={(e) => {
-        dragStateRef.current.isDragging = true;
-        dragStateRef.current.velocityYaw = 0;
-        lastPointerRef.current = { x: e.clientX, y: e.clientY };
+        dragRef.current.isDragging = true;
+        dragRef.current.velocity = 0;
+        pointerRef.current = { x: e.clientX, y: e.clientY };
       }}
       onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-        dragStateRef.current.pointerX = nx;
-        dragStateRef.current.pointerY = ny;
-
-        if (dragStateRef.current.isDragging && lastPointerRef.current) {
-          const dx = e.clientX - lastPointerRef.current.x;
-          const dy = e.clientY - lastPointerRef.current.y;
-          dragStateRef.current.targetYaw += dx * 0.0085;
-          dragStateRef.current.velocityYaw = THREE.MathUtils.clamp(dx * 0.004, -0.055, 0.055);
-          dragStateRef.current.targetPitch = THREE.MathUtils.clamp(
-            dragStateRef.current.targetPitch + dy * 0.005,
-            -0.32,
-            0.38,
-          );
-          lastPointerRef.current = { x: e.clientX, y: e.clientY };
-        }
+        const drag = dragRef.current;
+        const last = pointerRef.current;
+        if (!drag.isDragging || !last) return;
+        const dx = e.clientX - last.x;
+        const dy = e.clientY - last.y;
+        drag.yaw += dx * 0.0085;
+        drag.velocity = THREE.MathUtils.clamp(dx * 0.003, -0.05, 0.05);
+        drag.tilt = THREE.MathUtils.clamp(drag.tilt + dy * 0.003, -0.1, 0.45);
+        pointerRef.current = { x: e.clientX, y: e.clientY };
       }}
-      onPointerUp={() => {
-        dragStateRef.current.isDragging = false;
-        lastPointerRef.current = null;
-      }}
-      onPointerLeave={() => {
-        dragStateRef.current.isDragging = false;
-        lastPointerRef.current = null;
-      }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
     >
       <Canvas
         shadows
         frameloop={paused ? "demand" : "always"}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.75]}
         gl={{
           antialias: true,
-          alpha: true,
+          alpha: false,
           powerPreference: "high-performance",
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.06,
+          toneMappingExposure: 1.0,
         }}
-        camera={{ fov: 32, position: [4.55, 2.95, 5.05], near: 0.1, far: 40 }}
+        camera={{ fov: 26, near: 0.5, far: 90 }}
         onCreated={({ gl }) => {
-          gl.domElement.addEventListener("webglcontextlost", () => {
-            onWebGLError?.();
-          });
+          gl.domElement.addEventListener("webglcontextlost", () => onWebGLError?.());
         }}
       >
-        <ambientLight intensity={0.42} color="#f5efe6" />
-        <hemisphereLight args={["#fff8ee", "#c8b9a6", 0.55]} />
-
+        <hemisphereLight args={["#dfe9ff", "#e8c48a", 0.7]} />
         <directionalLight
-          position={[6.5, 9.0, 5.5]}
-          intensity={2.4}
-          color="#fff1d8"
+          position={SUN}
+          intensity={4.2}
+          color="#ffecca"
           castShadow
-          shadow-mapSize-width={1024}
-          shadow-mapSize-height={1024}
-          shadow-camera-near={1}
-          shadow-camera-far={24}
-          shadow-camera-left={-4}
-          shadow-camera-right={4}
-          shadow-camera-top={4}
-          shadow-camera-bottom={-4}
-          shadow-bias={-0.0004}
+          shadow-mapSize-width={shadowMap}
+          shadow-mapSize-height={shadowMap}
+          shadow-camera-near={0.5}
+          shadow-camera-far={48}
+          shadow-camera-left={-18}
+          shadow-camera-right={18}
+          shadow-camera-top={18}
+          shadow-camera-bottom={-18}
+          shadow-bias={-0.0006}
+          shadow-normalBias={0.02}
         />
-
-        <directionalLight position={[-5.5, 4.0, -4.0]} intensity={0.85} color="#d9e7ff" />
-
-        <spotLight
-          position={[0.5, 6.0, -6.0]}
-          angle={0.48}
-          penumbra={0.8}
-          intensity={1.3}
-          color="#ffdfb8"
-        />
+        <WindowFrame />
 
         <Environment resolution={256} frames={1}>
+          <color attach="background" args={["#1d2636"]} />
           <Lightformer
             form="rect"
-            intensity={2.6}
-            color="#fff4e2"
-            scale={[6, 3, 1]}
-            position={[4, 4, 4]}
+            intensity={3.2}
+            color="#ffe9c4"
+            scale={[4, 5, 1]}
+            position={[7, 4, 1]}
             target={[0, 0, 0]}
           />
           <Lightformer
             form="rect"
-            intensity={1.9}
-            color="#fff9f0"
-            scale={[4, 1.4, 1]}
-            position={[4, 1.8, 4]}
-            target={[0, 0, 0]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.4}
-            color="#d8e6f8"
-            scale={[7, 5, 1]}
-            position={[-5, 3, -3]}
-            target={[0, 0, 0]}
-          />
-          <Lightformer
-            form="ring"
             intensity={1.1}
-            color="#ffffff"
-            scale={[5, 5, 1]}
-            position={[0, 7, 0]}
-            rotation={[Math.PI / 2, 0, 0]}
+            color="#dfeaff"
+            scale={[7, 4, 1]}
+            position={[-2, 5, 7]}
+            target={[0, 0, 0]}
+          />
+          <Lightformer
+            form="rect"
+            intensity={0.22}
+            color="#ffd9a0"
+            scale={[20, 20, 1]}
+            position={[0, -4, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
           />
         </Environment>
 
-        <FurnitureAssembly
+        <Scene
           model={model}
           finish={finish}
           exploded={exploded}
-          scrollProgressRef={scrollProgressRef}
-          dragStateRef={dragStateRef}
+          variant={variant}
+          still={still}
+          dragRef={dragRef}
           onReady={onReady}
         />
       </Canvas>

@@ -1,7 +1,27 @@
 {
   "handle": "100kraft",
-  "fetchedAt": "2026-11-01",
+  "fetchedAt": "2026-12-22",
   "posts": [
+    {
+      "code": "Dg-jd9RIoS7",
+      "type": "reel",
+      "date": "2026-12-15",
+      "url": "https://www.instagram.com/reel/Dg-jd9RIoS7/",
+      "alt": {
+        "tr": "Vizon karolu H Koleksiyon orta sehpa, reels",
+        "en": "H Collection coffee table in taupe tile, reel"
+      }
+    },
+    {
+      "code": "DgpYk0rgs8Z",
+      "type": "reel",
+      "date": "2026-12-07",
+      "url": "https://www.instagram.com/reel/DgpYk0rgs8Z/",
+      "alt": {
+        "tr": "Kobalt karolu Y Koleksiyon yan sehpa, reels",
+        "en": "Y Collection side table in cobalt tile, reel"
+      }
+    },
     {
       "code": "DfNiB_0ovnT",
       "type": "reel",
@@ -50,26 +70,6 @@
       "alt": {
         "tr": "Toothless ve Light Fury",
         "en": "Toothless and Light Fury"
-      }
-    },
-    {
-      "code": "DecjcGgD85O",
-      "type": "reel",
-      "date": "2026-10-13",
-      "url": "https://www.instagram.com/reel/DecjcGgD85O/",
-      "alt": {
-        "tr": "Ejderha ikilisi kampanyası, reels",
-        "en": "Dragon pair campaign, reel"
-      }
-    },
-    {
-      "code": "DeUTIr-CMf_",
-      "type": "carousel",
-      "date": "2026-10-10",
-      "url": "https://www.instagram.com/p/DeUTIr-CMf_/",
-      "alt": {
-        "tr": "Rafta Light Fury figürü",
-        "en": "Light Fury figure on a shelf"
       }
     },
     {

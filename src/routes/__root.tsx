@@ -10,7 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
-import { ButtonLink } from "@/components/site/Button";
+import { ButtonLink, buttonClass } from "@/components/site/Button";
 import { businessLd } from "@/lib/seo";
 
 function NotFoundComponent() {
@@ -18,14 +18,13 @@ function NotFoundComponent() {
   const isEn = pathname.startsWith("/en");
   return (
     <div className="wrap flex min-h-screen flex-col justify-center py-20">
-      <p className="eyebrow">404</p>
-      <h1 className="display mt-4 text-[18vw] md:text-[9rem]">
-        {isEn ? "Not found." : "Sayfa yok."}
+      <h1 className="display text-[clamp(2.5rem,8vw,6.5rem)]">
+        {isEn ? "This tile is missing." : "Bu karo eksik."}
       </h1>
       <p className="mt-6 max-w-md text-lg text-muted-foreground">
         {isEn
           ? "This page doesn’t exist or has moved."
-          : "Aradığınız sayfa bulunamadı ya da taşındı."}
+          : "Aradığınız sayfa yok ya da başka bir adrese taşındı."}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <ButtonLink href={isEn ? "/en" : "/"}>{isEn ? "Home" : "Ana sayfa"}</ButtonLink>
@@ -43,9 +42,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   return (
     <div className="wrap flex min-h-screen flex-col justify-center py-20">
-      <h1 className="display text-6xl md:text-8xl">Bir şeyler ters gitti.</h1>
+      <h1 className="display text-[clamp(2.5rem,8vw,6.5rem)]">Sayfa yüklenemedi.</h1>
       <p className="mt-6 max-w-md text-lg text-muted-foreground">
-        Sayfa yüklenemedi. Tekrar deneyin ya da ana sayfaya dönün.
+        Bağlantınızı kontrol edip tekrar deneyin ya da ana sayfaya dönün.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <button
@@ -54,14 +53,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             router.invalidate();
             reset();
           }}
-          className="inline-flex h-12 items-center bg-foreground px-6 text-[0.9375rem] font-medium text-background hover:bg-accent"
+          className={buttonClass("solid")}
         >
           Tekrar dene
         </button>
-        <a
-          href="/"
-          className="inline-flex h-12 items-center border border-foreground/25 px-6 text-[0.9375rem] font-medium hover:border-foreground"
-        >
+        <a href="/" className={buttonClass("outline")}>
           Ana sayfa
         </a>
       </div>
@@ -74,7 +70,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#f1eeea" },
+      { name: "theme-color", content: "#edf0f1" },
       {
         name: "google-site-verification",
         content: "Ppyjaz2wp6BpZ23k_gKUDsabwpb4nDjzzO_v7zsNtVU",
@@ -96,7 +92,7 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       {
         rel: "preload",
-        href: "/fonts/archivo-latin.woff2",
+        href: "/fonts/special-gothic-latin.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",

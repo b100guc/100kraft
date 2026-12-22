@@ -4,23 +4,23 @@ import { projects } from "@/data/projects";
 import type { ServiceItem } from "@/data/services";
 import { localePath, siteContent, type Language } from "@/data/translations";
 import { PostCard } from "@/components/pages/BlogPages";
-import { Arrow, ButtonLink } from "@/components/site/Button";
+import { ButtonLink } from "@/components/site/Button";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { Reveal } from "@/components/site/Reveal";
 import {
+  FaqList,
   FaqSection,
-  Label,
+  h2Class,
   PageHeader,
   ProcessSection,
-  SectionHead,
   ServiceList,
+  Steps,
 } from "@/components/site/Sections";
 
 const copy = {
   tr: {
-    lead: "Bir peçete eskizinden, hazır bir STL'den ya da kırık bir parçadan başlayabiliriz. Projeye hangi noktada katılmamızı isterseniz.",
-    startTitle: "Nereden başlamalı?",
+    lead: "Bir eskizle, hazır bir STL dosyasıyla ya da kırık bir parçayla gelebilirsiniz. Gerisini atölyede birlikte yapıyoruz.",
+    startTitle: "Hangisi size benziyor?",
     starts: [
       {
         title: "Bir fikrim var",
@@ -43,20 +43,20 @@ const copy = {
         slug: "mold-design",
       },
     ],
-    includes: "Kapsam",
+    includes: "Neler dahil",
     forWhom: "Kimler için",
-    steps: "Süreç",
-    deliverables: "Teslim edilenler",
+    steps: "Nasıl ilerliyor?",
+    deliverables: "Ne teslim alıyorsunuz",
     faq: "Sık sorulanlar",
     examples: "Bu hizmetle yapılanlar",
     reading: "İlgili yazılar",
     other: "Diğer hizmetler",
-    back: "Hizmetler",
-    cta: "Bu hizmet için proje başlat",
+    back: "Tüm hizmetler",
+    cta: "Projenizi anlatın",
   },
   en: {
-    lead: "We can start from a napkin sketch, a ready STL or a broken part. Bring us in wherever you are.",
-    startTitle: "Where to start?",
+    lead: "Come with a sketch, a finished STL or a broken part. We do the rest together in the workshop.",
+    startTitle: "Which one sounds like you?",
     starts: [
       {
         title: "I have an idea",
@@ -81,14 +81,14 @@ const copy = {
     ],
     includes: "What’s included",
     forWhom: "Who it’s for",
-    steps: "Process",
-    deliverables: "You receive",
-    faq: "FAQ",
+    steps: "How it goes",
+    deliverables: "What you receive",
+    faq: "Common questions",
     examples: "Made with this service",
     reading: "Further reading (Turkish)",
     other: "Other services",
-    back: "Services",
-    cta: "Start a project for this",
+    back: "All services",
+    cta: "Tell us about your project",
   },
 };
 
@@ -97,34 +97,31 @@ export function ServicesIndexPage({ lang }: { lang: Language }) {
   return (
     <SiteLayout lang={lang}>
       <PageHeader title={siteContent[lang].services.title} lead={c.lead} />
-
       <section className="wrap pb-20 md:pb-28">
-        <Label>{c.startTitle}</Label>
-        <div className="mt-6 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {c.starts.map((s, i) => (
-            <Link
-              key={s.title}
-              to={localePath(lang, `/services/${s.slug}`)}
-              className="group relative isolate flex min-h-56 overflow-hidden flex-col justify-between bg-background p-6 transition-colors duration-300 before:absolute before:inset-0 before:-z-10 before:translate-y-full before:bg-foreground before:transition-transform before:duration-300 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-background hover:before:translate-y-0 motion-reduce:before:transition-none"
-            >
-              <div>
-                <span className="spec text-accent">{String.fromCharCode(65 + i)}</span>
-                <h3 className="display mt-4 text-3xl">{s.title}</h3>
-                <p className="mt-3 text-[0.9375rem] text-muted-foreground transition-colors duration-300 group-hover:text-background/70">
-                  {s.body}
-                </p>
-              </div>
-              <Arrow className="mt-6 transition-transform duration-300 group-hover:translate-x-2" />
-            </Link>
-          ))}
+        <ServiceList lang={lang} />
+      </section>
+
+      <section className="bg-card">
+        <div className="wrap grid gap-10 py-20 md:py-28 lg:grid-cols-12">
+          <h2 className={`${h2Class} lg:col-span-5`}>{c.startTitle}</h2>
+          <ul className="lg:col-span-7">
+            {c.starts.map((s) => (
+              <li key={s.title} className="border-b border-border first:border-t">
+                <Link
+                  to={localePath(lang, `/services/${s.slug}`)}
+                  className="group grid gap-1 py-5 md:grid-cols-2 md:items-baseline md:gap-6"
+                >
+                  <span className="title text-2xl underline decoration-transparent decoration-2 underline-offset-4 transition-colors group-hover:decoration-current md:text-[1.75rem]">
+                    {s.title}
+                  </span>
+                  <span className="text-lg leading-snug">{s.body}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="border-t border-border">
-        <div className="wrap py-20 md:py-28">
-          <ServiceList lang={lang} />
-        </div>
-      </section>
       <ProcessSection lang={lang} />
       <FaqSection lang={lang} />
       <ContactBlock lang={lang} />
@@ -135,14 +132,10 @@ export function ServicesIndexPage({ lang }: { lang: Language }) {
 function ListBlock({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
-      <Label>{title}</Label>
-      <ul className="mt-2">
-        {items.map((item, i) => (
-          <li
-            key={item}
-            className="grid grid-cols-[2rem_1fr] items-baseline border-b border-border py-3 text-[1.0625rem]"
-          >
-            <span className="spec text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+      <h2 className="title text-2xl">{title}</h2>
+      <ul className="mt-4 border-t border-border">
+        {items.map((item) => (
+          <li key={item} className="border-b border-border py-3 text-lg leading-snug">
             {item}
           </li>
         ))}
@@ -153,123 +146,71 @@ function ListBlock({ title, items }: { title: string; items: string[] }) {
 
 export function ServiceDetailPage({ lang, service }: { lang: Language; service: ServiceItem }) {
   const c = copy[lang];
-  const examples = projects.filter((p) => p.services.includes(service.slug));
-  const reading = postsBySlugs(service.posts);
+  const examples = projects.filter((p) => p.services.includes(service.slug)).slice(0, 3);
+  const reading = postsBySlugs(service.posts).slice(0, 3);
 
   return (
     <SiteLayout lang={lang}>
       <PageHeader
-        eyebrow={
-          <Link
-            to={localePath(lang, "/services")}
-            className="group inline-flex items-center gap-2 transition-colors hover:text-foreground"
-          >
-            <Arrow className="h-3 w-3 rotate-180 transition-transform group-hover:-translate-x-1" />
-            {c.back} / {service.number}
-          </Link>
-        }
+        back={{ href: localePath(lang, "/services"), label: c.back }}
         title={service.title[lang]}
         lead={service.short[lang]}
       />
 
-      <section className="wrap grid gap-10 pb-20 md:grid-cols-12 md:pb-28">
-        <div className="md:col-span-7">
-          <p className="text-2xl leading-snug md:text-3xl">{service.intro[lang]}</p>
-          <div className="mt-10">
-            <ButtonLink href={localePath(lang, "/start-project")}>
-              {c.cta}
-              <Arrow />
-            </ButtonLink>
-          </div>
-        </div>
-        <div className="md:col-span-4 md:col-start-9">
+      <section className="wrap pb-20 md:pb-28">
+        <p className="max-w-[62ch] text-lg md:text-xl">{service.intro[lang]}</p>
+        <ButtonLink href={localePath(lang, "/start-project")} className="mt-8">
+          {c.cta}
+        </ButtonLink>
+        <div className="mt-16 grid gap-x-8 gap-y-12 md:mt-24 lg:grid-cols-3">
           <ListBlock title={c.includes} items={service.includes[lang]} />
+          <ListBlock title={c.deliverables} items={service.deliverables[lang]} />
+          <ListBlock title={c.forWhom} items={service.forWhom[lang]} />
         </div>
       </section>
 
-      <section className="on-ink layers">
-        <div className="wrap py-20 md:py-28">
-          <SectionHead title={c.steps} label={service.title[lang]} aside={service.number} />
-          <ol className="mt-12 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-3">
-            {service.steps.map((s, i) => (
-              <li key={s.title.en}>
-                <Reveal delay={i * 0.08}>
-                  <div className="flex items-center gap-3">
-                    <span className="spec text-accent">0{i + 1}</span>
-                    <span aria-hidden className="h-px flex-1 bg-border" />
-                  </div>
-                  <h3 className="display mt-5 text-4xl">{s.title[lang]}</h3>
-                  <p className="mt-3 max-w-sm text-[0.9375rem] text-muted-foreground">
-                    {s.body[lang]}
-                  </p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="wrap grid gap-12 py-20 md:grid-cols-2 md:py-28">
-        <ListBlock title={c.forWhom} items={service.forWhom[lang]} />
-        <ListBlock title={c.deliverables} items={service.deliverables[lang]} />
-      </section>
-
-      <section className="border-t border-border">
-        <div className="wrap grid gap-10 py-20 md:grid-cols-12 md:py-28">
-          <div className="md:col-span-4">
-            <SectionHead title={c.faq} />
-          </div>
-          <div className="md:col-span-8">
-            {service.faq.map((item) => (
-              <details key={item.q.en} className="group border-t border-border last:border-b">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium md:text-xl [&::-webkit-details-marker]:hidden">
-                  {item.q[lang]}
-                  <span
-                    aria-hidden
-                    className="relative h-3.5 w-3.5 shrink-0 before:absolute before:top-1/2 before:left-0 before:h-px before:w-full before:bg-current after:absolute after:top-0 after:left-1/2 after:h-full after:w-px after:bg-current after:transition-transform group-open:after:scale-y-0"
-                  />
-                </summary>
-                <p className="max-w-2xl pb-6 text-[1.0625rem] text-muted-foreground">
-                  {item.a[lang]}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Steps
+        title={c.steps}
+        steps={service.steps.map((s) => ({ title: s.title[lang], body: s.body[lang] }))}
+      />
 
       {examples.length > 0 && (
-        <section className="border-t border-border">
-          <div className="wrap py-20 md:py-28">
-            <SectionHead title={c.examples} />
-            <div className="mt-10 grid gap-x-3 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-              {examples.map((p, i) => (
-                <ProjectCard key={p.slug} project={p} lang={lang} index={i} />
-              ))}
-            </div>
+        <section className="wrap py-20 md:py-28">
+          <h2 className={h2Class}>{c.examples}</h2>
+          <div
+            className={`mt-10 grid gap-x-5 gap-y-12 sm:grid-cols-2 ${examples.length === 3 ? "lg:grid-cols-3" : ""}`}
+          >
+            {examples.map((p) => (
+              <ProjectCard key={p.slug} project={p} lang={lang} />
+            ))}
           </div>
         </section>
       )}
+
+      <section className="bg-card">
+        <div className="wrap grid gap-8 py-20 md:py-28 lg:grid-cols-12">
+          <h2 className={`${h2Class} lg:col-span-5`}>{c.faq}</h2>
+          <div className="lg:col-span-7">
+            <FaqList items={service.faq.map((f) => ({ q: f.q[lang], a: f.a[lang] }))} />
+          </div>
+        </div>
+      </section>
 
       {reading.length > 0 && (
-        <section className="border-t border-border">
-          <div className="wrap py-20 md:py-28">
-            <SectionHead title={c.reading} />
-            <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-              {reading.slice(0, 3).map((p) => (
-                <PostCard key={p.slug} post={p} />
-              ))}
-            </div>
+        <section className="wrap pt-20 md:pt-28">
+          <h2 className={h2Class}>{c.reading}</h2>
+          <div className="mt-10 grid gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {reading.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
           </div>
         </section>
       )}
 
-      <section className="border-t border-border">
-        <div className="wrap grid gap-10 py-20 md:grid-cols-12 md:py-28">
-          <h2 className="display text-5xl md:col-span-4 md:text-7xl">{c.other}</h2>
-          <div className="md:col-span-8">
-            <ServiceList lang={lang} exclude={service.slug} />
-          </div>
+      <section className="wrap py-20 md:py-28">
+        <h2 className={h2Class}>{c.other}</h2>
+        <div className="mt-10">
+          <ServiceList lang={lang} exclude={service.slug} />
         </div>
       </section>
 

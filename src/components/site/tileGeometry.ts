@@ -1,8 +1,7 @@
 import * as THREE from "three";
+import { isSolid as solids, TABLE_GRID, type GlazeFinishId, type TableModelId } from "./tileVoxels";
 
-export type TableModelId = "y" | "h";
-
-export type GlazeFinishId = "cobalt" | "taupe" | "terracotta" | "concrete";
+export type { GlazeFinishId, TableModelId } from "./tileVoxels";
 
 export interface FinishMaterialSpec {
   id: GlazeFinishId;
@@ -18,7 +17,7 @@ export interface FinishMaterialSpec {
 export const FINISH_SPECS: Record<GlazeFinishId, FinishMaterialSpec> = {
   cobalt: {
     id: "cobalt",
-    tileColor: "#183563",
+    tileColor: "#22499a",
     groutColor: "#F4EFE6",
     roughness: 0.14,
     clearcoat: 1.0,
@@ -28,7 +27,7 @@ export const FINISH_SPECS: Record<GlazeFinishId, FinishMaterialSpec> = {
   },
   taupe: {
     id: "taupe",
-    tileColor: "#9B846C",
+    tileColor: "#ab9a86",
     groutColor: "#F2ECE2",
     roughness: 0.15,
     clearcoat: 1.0,
@@ -81,33 +80,15 @@ export interface FurnitureBuildData {
   boundsHeight: number;
 }
 
-function isSolidY(x: number, y: number, z: number): boolean {
-  if (x < 0 || x >= 4 || y < 0 || y >= 5 || z < 0 || z >= 4) return false;
-  if (y === 0) return true;
-  if (y === 1) return x === 3 || z === 0;
-  if (y === 2) return true;
-  // y === 3 || y === 4: 1x2x2 vertical book pocket on front edge (x=1, z=2..3)
-  return !(x === 1 && (z === 2 || z === 3));
-}
-
-function isSolidH(x: number, y: number, z: number): boolean {
-  if (x < 0 || x >= 8 || y < 0 || y >= 4 || z < 0 || z >= 8) return false;
-  if (y === 0 || y === 1) return true;
-  if (y === 2) return x >= 2 && x <= 5 && z >= 2 && z <= 5;
-  return true;
-}
-
 export function buildTileFurniture(model: TableModelId): FurnitureBuildData {
   const isY = model === "y";
-  const nxMax = isY ? 4 : 8;
-  const nyMax = isY ? 5 : 4;
-  const nzMax = isY ? 4 : 8;
+  const [nxMax, nyMax, nzMax] = TABLE_GRID[model];
 
   const pitch = isY ? 0.56 : 0.36;
-  const tileSize = pitch * 0.918;
+  const tileSize = pitch * 0.905;
   const tileThickness = pitch * 0.095;
 
-  const isSolid = isY ? isSolidY : isSolidH;
+  const isSolid = solids[model];
 
   const centerX = (nxMax - 1) / 2;
   const centerY = (nyMax - 1) / 2;
@@ -154,7 +135,7 @@ export function buildTileFurniture(model: TableModelId): FurnitureBuildData {
         for (const d of dirs) {
           if (isSolid(x + d.dx, y + d.dy, z + d.dz)) continue;
 
-          const surfaceOffset = pitch * 0.5 + tileThickness * 0.25;
+          const surfaceOffset = pitch * 0.5 - tileThickness * 0.22;
           tiles.push({
             id: `t-${x}-${y}-${z}-${d.dx}${d.dy}${d.dz}`,
             position: [

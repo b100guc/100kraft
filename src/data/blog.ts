@@ -103,9 +103,8 @@ export const posts: BlogPost[] = (blogData.posts as RawPost[]).flatMap((p) => {
       ...p,
       category: m.category,
       date: PUBLISHED,
-      // Generated editorial cover when available, otherwise a product photo.
-      cover: p.cover ?? storeImage(m.cover[0], m.cover[1]),
-      coverAlt: p.cover ? p.title : m.alt,
+      cover: storeImage(m.cover[0], m.cover[1]),
+      coverAlt: m.alt,
     },
   ];
 });
