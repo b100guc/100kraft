@@ -131,6 +131,7 @@ export function MakingOf({ lang }: { lang: Language }) {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let shown = -1;
+    let last = 0;
 
     const target = () => {
       const el = ref.current;
@@ -152,18 +153,21 @@ export function MakingOf({ lang }: { lang: Language }) {
       setLaid(Math.round(clamp(pos / (N - 0.6)) * TILES.length));
     };
     // Follow the scroll with a little weight, so a mouse wheel doesn't make the wipe jump.
-    const tick = () => {
+    // Timed rather than counted in frames, so a slow phone keeps up.
+    const tick = (now: number) => {
       raf = 0;
+      const dt = last ? now - last : 16;
       const to = target();
-      const next = still || shown < 0 ? to : shown + (to - shown) * 0.18;
+      const next = still || shown < 0 ? to : shown + (to - shown) * (1 - Math.exp(-dt / 80));
       shown = Math.abs(to - next) < 0.002 ? to : next;
       draw(shown);
+      last = shown === to ? 0 : now;
       if (shown !== to) raf = requestAnimationFrame(tick);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(tick);
     };
-    tick();
+    tick(0);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
@@ -216,11 +220,11 @@ export function MakingOf({ lang }: { lang: Language }) {
                 <li
                   key={s.clip}
                   className={cn(
-                    "col-start-1 row-start-1 transition-[opacity,translate] duration-300",
+                    "col-start-1 row-start-1 transition-[opacity,translate]",
                     i === index
-                      ? "opacity-100"
+                      ? "opacity-100 delay-75 duration-200"
                       : cn(
-                          "pointer-events-none opacity-0",
+                          "pointer-events-none opacity-0 duration-75",
                           i < index ? "-translate-y-4" : "translate-y-4",
                         ),
                   )}
