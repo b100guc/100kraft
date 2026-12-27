@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { posts, type BlogPost, type FullBlogPost } from "@/data/blog";
 import { services } from "@/data/services";
 import { localePath } from "@/data/translations";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { ButtonLink } from "@/components/site/Button";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
@@ -61,7 +62,7 @@ export function BlogIndexPage() {
     <SiteLayout lang="tr">
       <PageHeader
         title="Blog"
-        lead="Malzeme seçimi, baskı teknikleri, kalıp ve döküm üzerine atölyede öğrendiklerimiz."
+        lead="Karo mobilya, malzeme seçimi, baskı teknikleri, kalıp ve döküm üzerine atölyede öğrendiklerimiz."
       />
       <section className="wrap pb-20 md:pb-28">
         <h2 className="sr-only">Yazılar</h2>
@@ -79,7 +80,12 @@ export function BlogIndexPage() {
 
 export function BlogPostPage({ post }: { post: FullBlogPost }) {
   const related = services.filter((s) => s.posts.includes(post.slug));
-  const more = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const others = posts.filter((p) => p.slug !== post.slug);
+  const more = [
+    ...others.filter((p) => p.category === post.category),
+    ...others.filter((p) => p.category !== post.category),
+  ].slice(0, 3);
+  const isTile = post.category === "Karo";
 
   return (
     <SiteLayout lang="tr">
@@ -116,14 +122,30 @@ export function BlogPostPage({ post }: { post: FullBlogPost }) {
             <div className="prose-kraft" dangerouslySetInnerHTML={{ __html: post.html }} />
 
             <div className="on-glaze mt-14 rounded-md p-6 md:p-9">
-              <p className="title text-2xl md:text-3xl">Benzer bir parça mı düşünüyorsunuz?</p>
+              <p className="title text-2xl md:text-3xl">
+                {isTile ? "Kendi karo sehpanızı tasarlayın" : "Benzer bir parça mı düşünüyorsunuz?"}
+              </p>
               <p className="mt-3 text-lg leading-snug">
-                Eskizinizi gönderin, nasıl yapılacağını birlikte konuşalım.
+                {isTile
+                  ? "Formu, ölçüyü, karoyu ve derzi 3D olarak seçin, tasarımı bize gönderin."
+                  : "Eskizinizi gönderin, nasıl yapılacağını birlikte konuşalım."}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href="/start-project" variant="sun">
-                  Proje başlat
-                </ButtonLink>
+                {isTile ? (
+                  <ButtonLink
+                    href="/kendin-yap"
+                    variant="sun"
+                    onClick={() =>
+                      trackEvent({ name: "configurator_click", location: `blog_${post.slug}` })
+                    }
+                  >
+                    Kendin Yap’ı aç
+                  </ButtonLink>
+                ) : (
+                  <ButtonLink href="/start-project" variant="sun">
+                    Proje başlat
+                  </ButtonLink>
+                )}
                 {related.map((s) => (
                   <ButtonLink
                     key={s.slug}

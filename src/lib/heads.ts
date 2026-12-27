@@ -82,7 +82,7 @@ export function blogPostHead(post: FullBlogPost) {
   const head = pageHead({
     lang: "tr",
     path: url,
-    title: `${post.title} | 100KRAFT Blog`,
+    title: post.seoTitle ?? `${post.title} | 100KRAFT Blog`,
     description: post.description,
     image,
     jsonLd: [
@@ -108,5 +108,13 @@ export function blogPostHead(post: FullBlogPost) {
     ],
   });
   // Articles are Turkish only: no English alternate.
-  return { ...head, links: head.links.filter((l) => l.hrefLang !== "en") };
+  return {
+    ...head,
+    meta: [
+      ...head.meta.filter((m) => !("property" in m && m.property === "og:type")),
+      { property: "og:type", content: "article" },
+      { property: "article:published_time", content: post.date },
+    ],
+    links: head.links.filter((l) => l.hrefLang !== "en"),
+  };
 }

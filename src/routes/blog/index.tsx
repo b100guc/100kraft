@@ -7,9 +7,9 @@ export const Route = createFileRoute("/blog/")({
     const head = pageHead({
       lang: "tr",
       path: "/blog",
-      title: "Blog — 3D baskı, prototip ve kalıp rehberleri | 100KRAFT",
+      title: "Blog — Karo mobilya, 3D baskı ve kalıp rehberleri | 100KRAFT",
       description:
-        "3D baskı fiyatları, malzeme seçimi, dosya hazırlama, silikon kalıp ve ürün geliştirme üzerine atölyeden pratik rehberler.",
+        "Karo sehpa, derz rengi, 3D baskı fiyatları, malzeme seçimi, silikon kalıp ve ürün geliştirme üzerine atölyeden pratik rehberler.",
     });
     return { ...head, links: head.links.filter((l) => l.hrefLang !== "en") };
   },

@@ -23,7 +23,7 @@
       "slug": "3d-baski-icin-dosya-hazirlama-stl-step",
       "title": "3D baskı için dosya hazırlama: STL, STEP ve tasarım kuralları",
       "description": "3D baskı tasarım kuralları, STL dosyası hazırlama ve STEP dosyası farkları: Üretimde sorunsuz sonuç almak için pratik atölye rehberi ve kontrol listesi.",
-      "words": 1364,
+      "words": 1359,
       "minutes": 7,
       "cover": {
         "src": "/blog/3d-baski-icin-dosya-hazirlama-stl-step",
@@ -42,7 +42,7 @@
       "slug": "3d-baski-malzeme-secimi-pla-petg-abs-tpu",
       "title": "PLA, PETG, ABS, TPU: 3D baskı malzemesi seçme rehberi",
       "description": "PLA, PETG, ABS ve TPU arasındaki farklar nelerdir? Dayanım, ısı direnci ve dış mekan kullanımına göre doğru 3D baskı malzemesi seçme rehberi.",
-      "words": 1493,
+      "words": 1486,
       "minutes": 7,
       "cover": {
         "src": "/blog/3d-baski-malzeme-secimi-pla-petg-abs-tpu",
@@ -61,7 +61,7 @@
       "slug": "3d-baski-yuzey-islemleri-zimpara-astar-boya",
       "title": "3D baskı parçalarda yüzey işlemleri: Zımpara, astar ve boya",
       "description": "3D baskı parçalarda katman izlerini yok etme, doğru zımpara sırası, dolgu astar ve boyama teknikleri üzerine atölye deneyimlerimiz.",
-      "words": 1449,
+      "words": 1427,
       "minutes": 7,
       "cover": {
         "src": "/blog/3d-baski-yuzey-islemleri-zimpara-astar-boya",
@@ -75,6 +75,16 @@
         "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAkAA4BaJZQC7AELh0vJbZ8AAP7zmsuIBuf7qu37iOC84LysMu4tZ2aJBa8VtKLaQ8dm2LuypdxmRFlzRIw1WRNCMUlAAAA=",
         "color": "#e8e8e8"
       }
+    },
+    {
+      "slug": "derz-rengi-secimi",
+      "title": "Derz rengi nasıl seçilir? Karo ve derz uyumu",
+      "seoTitle": "Derz Rengi Seçimi: Karoya Göre Derz Rengi Rehberi | 100KRAFT",
+      "description": "Derz rengi seçimi için karo rengine göre tablo, açık ve koyu derzin farkı, epoksi mi çimento mu sorusu ve karar vermeden önce yapılacak deneme.",
+      "date": "2026-12-27",
+      "words": 872,
+      "minutes": 4,
+      "cover": null
     },
     {
       "slug": "eklemli-flexi-figur-nasil-tasarlanir",
@@ -96,11 +106,21 @@
       }
     },
     {
+      "slug": "fayans-sehpa-yapimi",
+      "title": "Fayans sehpa yapımı: MDF gövdeden derze 8 adım",
+      "seoTitle": "Fayans Sehpa Yapımı: 8 Adımda Karo Sehpa | 100KRAFT",
+      "description": "Fayans sehpa yapımı adım adım: karoya göre ölçü hesabı, MDF gövde, astar, yapıştırıcı, derz ve temizlik. Atölyeden fotoğraflarla ve sık hatalarla.",
+      "date": "2026-12-27",
+      "words": 1073,
+      "minutes": 5,
+      "cover": null
+    },
+    {
       "slug": "fdm-sla-sls-hangi-3d-baski-teknolojisi",
       "title": "FDM, SLA ve SLS: Hangi 3D baskı teknolojisi projenize uygun?",
       "description": "FDM, SLA ve SLS 3D baskı teknolojileri arasındaki yüzey, dayanım ve maliyet farklarını karşılaştırarak projeniz için doğru üretim yöntemini seçin.",
-      "words": 1502,
-      "minutes": 8,
+      "words": 1493,
+      "minutes": 7,
       "cover": {
         "src": "/blog/fdm-sla-sls-hangi-3d-baski-teknolojisi",
         "widths": [
@@ -118,7 +138,7 @@
       "slug": "fikirden-prototipe-urun-gelistirme-sureci",
       "title": "Fikirden prototipe: Ürün geliştirme süreci adım adım",
       "description": "Fikirden üretime uzanan ürün geliştirme sürecinde brief, 3D modelleme, prototip yaptırma, test ve doğru üretim yöntemi seçiminin tüm adımları.",
-      "words": 1463,
+      "words": 1464,
       "minutes": 7,
       "cover": {
         "src": "/blog/fikirden-prototipe-urun-gelistirme-sureci",
@@ -151,6 +171,16 @@
         "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJZwC7ADdHGSVsAAA/vWdvCWor8WrdVbdjVbNiBtQglqda6M8zgqJ+d6FmoMwbBaIkhlLk0sC4unMUQOsDLETvAA=",
         "color": "#181818"
       }
+    },
+    {
+      "slug": "karo-sehpa-fayans-sehpa-rehberi",
+      "title": "Karo sehpa rehberi: Fayans kaplı sehpa nasıl seçilir?",
+      "seoTitle": "Karo Sehpa Rehberi: Fayans Kaplı Sehpa Seçimi | 100KRAFT",
+      "description": "Karo sehpa alırken ölçü, gövde, karo ve derz nasıl seçilir? Orta ve yan sehpa ölçüleri, renk, bakım ve fiyatı belirleyenler tek rehberde.",
+      "date": "2026-12-27",
+      "words": 1037,
+      "minutes": 5,
+      "cover": null
     },
     {
       "slug": "moduler-duvar-dekoru-wall-decor",

@@ -1,9 +1,12 @@
 import blogData from "@/data/blog.generated.json";
 import { storeProducts, type StoreImage } from "@/data/projects";
+import tileCollections from "@/data/tileCollections.generated.json";
 
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Title for search results, when the headline is too long or worded differently. */
+  seoTitle?: string;
   description: string;
   words: number;
   minutes: number;
@@ -27,7 +30,10 @@ const bodies = import.meta.glob<BlogBody>("./blog/*.json", { import: "default" }
 const PUBLISHED = "2026-11-01";
 
 function storeImage(slug: string, index: number): StoreImage {
-  const image = storeProducts.find((p) => p.slug === slug)?.images[index];
+  const image =
+    slug === "y-koleksiyon" || slug === "h-koleksiyon"
+      ? (tileCollections[slug] as StoreImage[])[index]
+      : storeProducts.find((p) => p.slug === slug)?.images[index];
   if (!image) throw new Error(`Blog cover ${slug}#${index} missing — run npm run sync:store`);
   return image;
 }
@@ -37,6 +43,21 @@ const FLEXI_SET = "toothless-light-fury-ikili-sevgili-koleksiyon-paketi-avantajl
 
 /** Editorial details per post: category and a cover from the real product photography. */
 const meta: Record<string, { category: string; cover: [string, number]; alt: string }> = {
+  "karo-sehpa-fayans-sehpa-rehberi": {
+    category: "Karo",
+    cover: ["h-koleksiyon", 3],
+    alt: "Oturma odasında vizon rengi karo kaplı H Koleksiyon orta sehpa",
+  },
+  "derz-rengi-secimi": {
+    category: "Karo",
+    cover: ["h-koleksiyon", 4],
+    alt: "Vizon rengi karo ve krem derz çizgileri, yakın plan",
+  },
+  "fayans-sehpa-yapimi": {
+    category: "Karo",
+    cover: ["y-koleksiyon", 2],
+    alt: "Kobalt mavi karo kaplı, kitap cepli Y Koleksiyon yan sehpa",
+  },
   "3d-baski-fiyatlari-nasil-belirlenir": {
     category: "Rehber",
     cover: ["kamp-atesi", 0],
@@ -100,6 +121,7 @@ const meta: Record<string, { category: string; cover: [string, number]; alt: str
 };
 
 type RawPost = Omit<BlogPost, "category" | "date" | "cover" | "coverAlt"> & {
+  date?: string;
   cover: StoreImage | null;
 };
 
@@ -110,7 +132,7 @@ export const posts: BlogPost[] = (blogData.posts as RawPost[]).flatMap((p) => {
     {
       ...p,
       category: m.category,
-      date: PUBLISHED,
+      date: p.date ?? PUBLISHED,
       cover: storeImage(m.cover[0], m.cover[1]),
       coverAlt: m.alt,
     },

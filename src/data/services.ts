@@ -103,7 +103,11 @@ export const services: ServiceItem[] = [
         },
       },
     ],
-    posts: ["fikirden-prototipe-urun-gelistirme-sureci", "moduler-duvar-dekoru-wall-decor"],
+    posts: [
+      "fikirden-prototipe-urun-gelistirme-sureci",
+      "fayans-sehpa-yapimi",
+      "moduler-duvar-dekoru-wall-decor",
+    ],
   },
   {
     slug: "3d-design-cad",

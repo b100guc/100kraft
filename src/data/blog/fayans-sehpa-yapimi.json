@@ -1,0 +1,71 @@
+{
+  "html": "<p><strong>Fayans sehpa yapımı sekiz adımdan oluşur: ölçüyü karoya göre hesaplamak, gövdeyi kesmek, birleştirmek, astarlamak, kuru dizim yapmak, karoları yapıştırmak, derzlemek ve temizlemek.</strong> En çok hata ilk adımda yapılır, sonucu ise son adımda görülür. Aşağıda atölyemizde <a href=\"/work/y-koleksiyon\">Y Koleksiyon karo sehpayı</a> yaparken çektiğimiz fotoğraflar eşliğinde, evde denemek isteyenler için bu sırayı anlatıyoruz.</p>\n<h2 id=\"malzeme-ve-alet-listesi\">Malzeme ve alet listesi</h2>\n<ul>\n<li><strong>Gövde:</strong> 18 mm MDF ya da kontrplak, ahşap tutkalı, vida</li>\n<li><strong>Karo:</strong> 10 × 10 cm sırlı seramik; hesaptan yüzde 10 fazlası</li>\n<li><strong>Astar ve yapıştırıcı:</strong> Ahşap yüzeye uygun astar ve esnek karo yapıştırıcısı</li>\n<li><strong>Derz:</strong> Epoksi ya da çimento esaslı derz dolgusu, derz malası, sünger, kova</li>\n<li><strong>Yardımcılar:</strong> 3 mm karo artısı, dişli mala, gönye, su terazisi, maskeleme bandı</li>\n<li><strong>Koruyucu:</strong> MDF keserken toz maskesi ve gözlük, epoksiyle çalışırken nitril eldiven</li>\n</ul>\n<h2 id=\"1-olcuyu-karoya-gore-hesaplayin\">1. Ölçüyü karoya göre hesaplayın</h2>\n<p>Önce sehpayı çizip sonra karo aramayın. Karoyu alın, kumpasla ölçün, sehpayı ona göre çizin. Paketinde 10 × 10 yazan bir karo 97 ya da 98 mm çıkabilir. Hesap şöyle:</p>\n<p><strong>Yüzey ölçüsü = (karo sayısı × karo boyu) + (derz sayısı × derz genişliği)</strong></p>\n<p>Örneğin 97 mm karo, 3 mm derz ve sekiz karoluk bir tabla için: 8 × 97 + 7 × 3 = <strong>797 mm</strong>. Bu, bitmiş üst yüzeyin ölçüsüdür. Üst karolar yan karoların üstünü örtecekse gövde daha küçük kesilir. Karo 7 mm, yapıştırıcı 2 mm ise iki yandan 9’ar mm düşersiniz ve MDF tabla 779 mm olur. Yan yüzlerin yüksekliğinde de aynı hesabı yapın.</p>\n<p>Bizim çizimlerimizde her ölçü 10 santimin katı. Böylece kesik karo hiç çıkmıyor.</p>\n<div class=\"photo-pair\"><figure><img src=\"/making/cizim.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Karo sehpanın gövde parçaları bilgisayarda çizilirken\"><figcaption>Gövdenin parçaları önce ekranda çiziliyor.</figcaption></figure><figure><img src=\"/making/maket.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Karo sehpanın avuç içi büyüklüğündeki maketi\"><figcaption>Oranlara avuç içi kadar bir makette bakıyoruz.</figcaption></figure></div>\n<h2 id=\"2-govdeyi-kesin\">2. Gövdeyi kesin</h2>\n<p>Biz MDF’yi CNC tezgâhında kesiyoruz. Evde deneyecekseniz ölçü listesini çıkarıp kesimi levhayı aldığınız yerde yaptırın. Karo ızgarası bir iki milimetrelik kaçıklığı affetmez, el testeresiyle bu hassasiyeti yakalamak zordur. Kenarları hafifçe zımparalayın ve tozu tamamen alın.</p>\n<h2 id=\"3-govdeyi-birlestirin\">3. Gövdeyi birleştirin</h2>\n<p>Parçaları tutkal ve vidayla birleştirin, vida başlarını yüzeyin altına gömün. Her köşeyi gönyeyle kontrol edin. Gövde dönükse karolar bunu düzeltmez, tam tersine çizgi çizgi gösterir. Raf ve cep gibi boşluklar da bu adımda ortaya çıkar; içlerine karo gireceğini unutmayın, boşluğu iki yandan karo ve yapıştırıcı payı kadar geniş bırakın.</p>\n<div class=\"photo-pair\"><figure><img src=\"/making/kesim.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"MDF levha CNC tezgâhında kesilirken\"><figcaption>MDF, CNC’de kesiliyor.</figcaption></figure><figure><img src=\"/making/govde.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Karo sehpanın birleştirilmiş MDF gövdesi\"><figcaption>Gövde birleşti: kitap cebi ve raf boşluğu görünüyor.</figcaption></figure></div>\n<h2 id=\"4-yuzeyi-astarlayin\">4. Yüzeyi astarlayın</h2>\n<p>Ahşap esaslı levhalar su çeker ve şişer. Weber’in <a href=\"https://www.tr.weber/seramik-yapistiricilari/ahsap-doseme-uzerine-seramik-nasil-dosenir\" target=\"_blank\" rel=\"noopener noreferrer\">ahşap üzerine seramik rehberi</a> de aynı nedenle standart seramik yapıştırıcısı yerine önce astar, sonra esnek yapıştırıcı öneriyor. MDF’nin en çok su çeken yeri kesik kenarlarıdır, oralara ikinci kat sürün. Astarın kuruma süresi ürüne göre değişir; ambalajdaki süreyi bekleyin.</p>\n<h2 id=\"5-kuru-dizim-yapin\">5. Kuru dizim yapın</h2>\n<p>Yapıştırıcıyı açmadan önce bütün karoları artılarla yerine dizin. Üç şeye bakın: çizgiler köşede buluşuyor mu, kenarda taşan karo var mı, karolar arasında ton farkı var mı? Seramikte tondan tona küçük fark olağandır. Koyu ve açık karoları karıştırarak dizerseniz göze batmaz.</p>\n<h2 id=\"6-karolari-yapistirin\">6. Karoları yapıştırın</h2>\n<ol>\n<li>Üst yüzeyden değil, <strong>en görünür köşeden</strong> başlayın ve o köşeyi referans alın.</li>\n<li>Yapıştırıcıyı dişli malayla ince ve eşit sürün; bir seferde birkaç karoluk alan yeter.</li>\n<li>Karoyu bastırıp hafifçe oynatın, altında boşluk kalmasın. Boşluk, ileride çatlayan karo demektir.</li>\n<li>Artıları takın, her sırada düzlemi kontrol edin.</li>\n<li>Derz aralığına taşan yapıştırıcıyı kurumadan temizleyin.</li>\n<li>Dik yüzlerde kaymayı önlemek için karoları maskeleme bandıyla tutturun.</li>\n</ol>\n<p>Biz karoları tek tek elle yapıştırıyoruz, cep ve raf içleri de dahil. Bittiğinde yapıştırıcının sertleşmesini bekleyin; acele edilen derz karoları yerinden oynatır.</p>\n<div class=\"photo-pair\"><figure><img src=\"/making/karo.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Kobalt mavi karolar MDF gövdeye elle yapıştırılırken\"><figcaption>Karolar tek tek elle yerine oturuyor.</figcaption></figure><figure><img src=\"/making/derz.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Karo sehpanın derz aralıkları doldurulurken\"><figcaption>Derz bütün aralıklara dolduruluyor.</figcaption></figure></div>\n<h2 id=\"7-derzi-doldurun\">7. Derzi doldurun</h2>\n<p>Artıları çıkarın, aralıkları temizleyin. Derzi malayla çizgilere çapraz sürerek dibe kadar bastırın. Ne kadar gerektiğini şu formülle kabaca hesaplayabilirsiniz:</p>\n<p><strong>kg/m² = (karo eni + boyu) ÷ (eni × boyu) × karo kalınlığı × derz genişliği × 1,6</strong> (ölçüler mm)</p>\n<p>100 × 100 × 7 mm karo ve 3 mm derzde bu, metrekareye yaklaşık 0,7 kg eder. Küçük bir sehpada kayıp oranı yüksek olduğu için bir miktar fazlasını alın.</p>\n<p>Kahve ve çay dökülecek bir yüzeyde epoksi derz daha uygundur, ama zamanla yarışırsınız. Örneğin Mapei, <a href=\"https://www.mapei.com/au/en/products-and-solutions/products/detail/kerapoxy\" target=\"_blank\" rel=\"noopener noreferrer\">Kerapoxy</a> için karışımın kullanım süresini 45 dakika olarak veriyor. Küçük partiler hazırlayın. İlk kez yapıyorsanız çimento esaslı derz ve üstüne koruyucu daha rahat bir başlangıçtır. Rengi henüz seçmediyseniz önce <a href=\"/blog/derz-rengi-secimi\">derz rengi seçimi</a> yazısını okuyun.</p>\n<h2 id=\"8-temizleyin-ve-bekleyin\">8. Temizleyin ve bekleyin</h2>\n<p>Fazla derzi sertleşmeden, iyi sıkılmış nemli süngerle ve dairesel hareketlerle alın. Süngeri sık yıkayın. Çok ıslak sünger çimento esaslı derzin rengini açar, derzi de aralıktan çeker. Kuruyunca kalan ince tozu kuru bezle silin; sır ilk defa o zaman parlar. Epoksi derz sertleştikten sonra karodan çok zor çıkar, o yüzden bu adımı ertelemeyin. Sehpayı kullanmaya başlamadan önce derzin ambalajındaki tam sertleşme süresini bekleyin.</p>\n<div class=\"photo-pair\"><figure><img src=\"/making/temizlik.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Karo sehpanın üstündeki fazla derz süngerle silinirken\"><figcaption>Fazla derz süngerle alınıyor.</figcaption></figure><figure><img src=\"/making/evde.webp\" width=\"540\" height=\"960\" loading=\"lazy\" decoding=\"async\" alt=\"Bitmiş karo yan sehpa evde, üstünde kahve ve cebinde kitap\"><figcaption>Bitmiş sehpa: kitap cebinde, kahve üstünde.</figcaption></figure></div>\n<h2 id=\"en-sik-yapilan-bes-hata\">En sık yapılan beş hata</h2>\n<ul>\n<li><strong>Derz payını unutmak:</strong> Sekiz karoluk sırada 3 mm derz 21 mm eder. Hesaba katılmazsa son karo taşar.</li>\n<li><strong>Astarı atlamak:</strong> MDF şişer, karolar aylar sonra kalkar.</li>\n<li><strong>İnce levha kullanmak:</strong> Esneyen tablada derz çatlar.</li>\n<li><strong>Tek kutu karo almak:</strong> Sonradan alınan partinin tonu tutmayabilir.</li>\n<li><strong>Köşeyi sona bırakmak:</strong> Çıplak karo kenarı görünür kalır. Kenarı sırlı karo ya da köşe profili seçimini baştan yapın.</li>\n</ul>\n<h2 id=\"kendiniz-mi-yapmali-yaptirmali-mi\">Kendiniz mi yapmalı, yaptırmalı mı?</h2>\n<p>Düz bir kutu ya da eski bir sehpanın yalnız tablası, sabırlı bir hafta sonu işidir ve iyi bir ilk projedir. Cep, raf ve her yüzünde karo olan bir formda köşe sayısı artar, ölçü hatasının payı azalır. Orada CNC kesim fark yaratır.</p>\n<p>Tasarımı siz yapıp üretimi bize bırakmak da mümkün. <a href=\"/kendin-yap\">Kendin Yap aracında</a> formu, ölçüyü, karoyu ve derzi seçin, atölyeye gönderin; fiyatını yazalım. Hazır modellere bakmak isterseniz <a href=\"/work/h-koleksiyon\">H Koleksiyon orta sehpa</a> ve <a href=\"/blog/karo-sehpa-fayans-sehpa-rehberi\">karo sehpa rehberi</a> iyi bir başlangıç.</p>\n<h2 id=\"sik-sorulanlar\">Sık sorulanlar</h2>\n<h3>MDF üzerine fayans yapıştırılır mı?</h3>\n<p>Evet, yüzey astarlanır ve ahşap esaslı yüzeye uygun esnek bir yapıştırıcı kullanılırsa. Standart çimento esaslı yapıştırıcının suyu MDF’yi şişirebilir. Kesik kenarları iki kat astarlayın ve levhayı kalın seçin.</p>\n<h3>Eski bir sehpa fayansla kaplanabilir mi?</h3>\n<p>Gövde sağlamsa ve sallanmıyorsa kaplanabilir. Cilayı zımparalayıp matlaştırın, tozunu alın, astarlayın. Karo ve yapıştırıcının ekleyeceği ağırlığı ve kalınlığı hesaba katın; ince ayaklı sehpalar bu yükü taşımayabilir.</p>\n<h3>Fayans sehpa için kaç karo gerekir?</h3>\n<p>Kaplanacak her yüzün enini ve boyunu karo boyuna bölün, çıkan iki sayıyı çarpın, sonra yüzleri toplayın. 10 cm karoyla 40 × 40 cm bir üst yüzey 16, 40 × 50 cm bir yan yüz 20 karo eder. Kırılma ve ton farkı için yüzde 10 fazlasını alın.</p>\n<h3>Karo sehpa yapımı ne kadar sürer?</h3>\n<p>Evde ilk kez yapıyorsanız çalışma için iki üç gün, beklemelerle birlikte kabaca bir hafta ayırın. Süreyi astarın, yapıştırıcının ve derzin sertleşmesi belirler; bunları kısaltmak en sık pişman olunan adımdır.</p>\n<h3>Fayans sehpada derz aralığı kaç mm olmalı?</h3>\n<p>10 × 10 cm karoda 2–3 mm dengeli durur. Kenarı düzensiz, el yapımı karolarda 4–5 mm’ye çıkmak boy farklarını gizler. Derzin ambalajında yazan en az ve en çok genişliğe uyun.</p>",
+  "toc": [
+    {
+      "id": "malzeme-ve-alet-listesi",
+      "title": "Malzeme ve alet listesi"
+    },
+    {
+      "id": "1-olcuyu-karoya-gore-hesaplayin",
+      "title": "1. Ölçüyü karoya göre hesaplayın"
+    },
+    {
+      "id": "2-govdeyi-kesin",
+      "title": "2. Gövdeyi kesin"
+    },
+    {
+      "id": "3-govdeyi-birlestirin",
+      "title": "3. Gövdeyi birleştirin"
+    },
+    {
+      "id": "4-yuzeyi-astarlayin",
+      "title": "4. Yüzeyi astarlayın"
+    },
+    {
+      "id": "5-kuru-dizim-yapin",
+      "title": "5. Kuru dizim yapın"
+    },
+    {
+      "id": "6-karolari-yapistirin",
+      "title": "6. Karoları yapıştırın"
+    },
+    {
+      "id": "7-derzi-doldurun",
+      "title": "7. Derzi doldurun"
+    },
+    {
+      "id": "8-temizleyin-ve-bekleyin",
+      "title": "8. Temizleyin ve bekleyin"
+    },
+    {
+      "id": "en-sik-yapilan-bes-hata",
+      "title": "En sık yapılan beş hata"
+    },
+    {
+      "id": "kendiniz-mi-yapmali-yaptirmali-mi",
+      "title": "Kendiniz mi yapmalı, yaptırmalı mı?"
+    }
+  ],
+  "faq": [
+    {
+      "q": "MDF üzerine fayans yapıştırılır mı?",
+      "a": "Evet, yüzey astarlanır ve ahşap esaslı yüzeye uygun esnek bir yapıştırıcı kullanılırsa. Standart çimento esaslı yapıştırıcının suyu MDF’yi şişirebilir. Kesik kenarları iki kat astarlayın ve levhayı kalın seçin."
+    },
+    {
+      "q": "Eski bir sehpa fayansla kaplanabilir mi?",
+      "a": "Gövde sağlamsa ve sallanmıyorsa kaplanabilir. Cilayı zımparalayıp matlaştırın, tozunu alın, astarlayın. Karo ve yapıştırıcının ekleyeceği ağırlığı ve kalınlığı hesaba katın; ince ayaklı sehpalar bu yükü taşımayabilir."
+    },
+    {
+      "q": "Fayans sehpa için kaç karo gerekir?",
+      "a": "Kaplanacak her yüzün enini ve boyunu karo boyuna bölün, çıkan iki sayıyı çarpın, sonra yüzleri toplayın. 10 cm karoyla 40 × 40 cm bir üst yüzey 16, 40 × 50 cm bir yan yüz 20 karo eder. Kırılma ve ton farkı için yüzde 10 fazlasını alın."
+    },
+    {
+      "q": "Karo sehpa yapımı ne kadar sürer?",
+      "a": "Evde ilk kez yapıyorsanız çalışma için iki üç gün, beklemelerle birlikte kabaca bir hafta ayırın. Süreyi astarın, yapıştırıcının ve derzin sertleşmesi belirler; bunları kısaltmak en sık pişman olunan adımdır."
+    },
+    {
+      "q": "Fayans sehpada derz aralığı kaç mm olmalı?",
+      "a": "10 × 10 cm karoda 2–3 mm dengeli durur. Kenarı düzensiz, el yapımı karolarda 4–5 mm’ye çıkmak boy farklarını gizler. Derzin ambalajında yazan en az ve en çok genişliğe uyun."
+    }
+  ]
+}

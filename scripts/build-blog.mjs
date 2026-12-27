@@ -3,6 +3,10 @@
 // sanitised HTML (allow-listed tags, no attributes), heading ids, table of contents,
 // FAQ pairs for FAQPage schema and reading time.
 // Usage: npm run build:blog
+//
+// Drafts may link (<a href="/…"> or https) and place the site's own photos with
+// {{foto:y-koleksiyon/0|alt|caption}} — a second photo after "||" sits next to the first.
+// Images come from public/collections (y-koleksiyon/N, h-koleksiyon/N) or public/making (making/name).
 
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
@@ -31,7 +35,15 @@ const ALLOWED = new Set([
   "td",
   "blockquote",
   "br",
+  "a",
 ]);
+
+/** What the last run wrote, for images whose source PNG is not in the repo. */
+const previous = new Map(
+  JSON.parse(await readFile(path.join(root, "src/data/blog.generated.json"), "utf8")).posts.map(
+    (p) => [p.slug, p],
+  ),
+);
 
 const slugify = (s) =>
   s
@@ -46,6 +58,51 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** Only links to our own pages or https sources survive sanitising. */
+function anchor(tag) {
+  const href = tag.match(/\shref="(\/[^"\s]*|https:\/\/[^"\s]+)"/i)?.[1];
+  if (!href) return "<a>";
+  return href.startsWith("/")
+    ? `<a href="${href}">`
+    : `<a href="${href}" target="_blank" rel="noopener noreferrer">`;
+}
+
+const collections = JSON.parse(
+  await readFile(path.join(root, "src/data/tileCollections.generated.json"), "utf8"),
+);
+const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** Expands {{foto:…}} into responsive figures; two photos make a side-by-side pair. */
+async function photos(html) {
+  let out = html;
+  for (const [token, inner] of html.matchAll(/\{\{foto:([\s\S]*?)\}\}/g)) {
+    const items = inner.split("||").map((p) => p.split("|"));
+    const pair = items.length > 1;
+    const sizes = pair ? "(min-width: 1024px) 22rem, 50vw" : "(min-width: 1024px) 44rem, 100vw";
+    const figures = [];
+    for (const [ref, alt, caption] of items) {
+      const [set, name] = ref.split("/");
+      let img;
+      if (set === "making") {
+        const src = `/making/${name}.webp`;
+        const { width, height } = await sharp(path.join(root, "public", src)).metadata();
+        img = `<img src="${src}" width="${width}" height="${height}" loading="lazy" decoding="async" alt="${attr(alt)}">`;
+      } else {
+        const photo = collections[set]?.[Number(name)];
+        if (!photo) throw new Error(`Unknown photo ${ref}`);
+        const srcset = (ext) =>
+          photo.widths.map((w) => `${photo.src}-${w}.${ext} ${w}w`).join(", ");
+        img = `<picture><source type="image/avif" srcset="${srcset("avif")}" sizes="${sizes}"><img src="${photo.src}-${photo.widths.at(-1)}.webp" srcset="${srcset("webp")}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" alt="${attr(alt)}"></picture>`;
+      }
+      figures.push(`<figure>${img}<figcaption>${attr(caption)}</figcaption></figure>`);
+    }
+    out = out.replace(token, () =>
+      pair ? `<div class="photo-pair">${figures.join("")}</div>` : figures[0],
+    );
+  }
+  return out;
+}
+
 const text = (html) =>
   html
     .replace(/<[^>]+>/g, "")
@@ -57,9 +114,10 @@ function sanitize(html) {
   let out = html
     .replace(/<(script|style|svg|button)[\s\S]*?<\/\1>/gi, "")
     .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/<(\/?)([a-z0-9]+)[^>]*>/gi, (_, close, tag) => {
+    .replace(/<(\/?)([a-z0-9]+)[^>]*>/gi, (raw, close, tag) => {
       const t = tag.toLowerCase();
       const norm = t === "b" ? "strong" : t === "i" ? "em" : t;
+      if (t === "a" && !close) return anchor(raw);
       return ALLOWED.has(t) ? `<${close}${norm}>` : "";
     });
   // Cut to the article markers, dropping the META line and the markers themselves.
@@ -80,7 +138,8 @@ function sanitize(html) {
 /** Encodes content/blog/covers/<slug>.png (if present) into public/blog/<slug>-<w>.(avif|webp). */
 async function cover(slug) {
   const src = path.join(dir, "covers", `${slug}.png`);
-  if (!existsSync(src)) return null;
+  // Source PNG not in the repo: keep the cover encoded earlier.
+  if (!existsSync(src)) return previous.get(slug)?.cover ?? null;
   const outDir = path.join(root, "public/blog");
   await mkdir(outDir, { recursive: true });
   const input = await sharp(src).resize({ width: 1600, height: 900, fit: "cover" }).toBuffer();
@@ -111,12 +170,16 @@ async function cover(slug) {
  */
 async function figure(slug, title) {
   const src = path.join(dir, "inline", `${slug}.png`);
-  if (!existsSync(src)) return null;
   const outDir = path.join(root, "public/blog");
-  await mkdir(outDir, { recursive: true });
-  const input = await sharp(src).resize({ width: 1600, height: 900, fit: "cover" }).toBuffer();
   const widths = [640, 1024, 1600];
-  for (const w of widths) {
+  // The source PNGs are not in the repo: without one, keep using the images already encoded.
+  const encoded = widths.every((w) => existsSync(path.join(outDir, `${slug}-figure-${w}.avif`)));
+  if (!existsSync(src) && !encoded) return null;
+  await mkdir(outDir, { recursive: true });
+  const input = existsSync(src)
+    ? await sharp(src).resize({ width: 1600, height: 900, fit: "cover" }).toBuffer()
+    : null;
+  for (const w of input ? widths : []) {
     const base = path.join(outDir, `${slug}-figure-${w}`);
     if (existsSync(`${base}.avif`)) continue;
     const img = sharp(input).resize(w);
@@ -160,13 +223,16 @@ for (const f of files) {
     }
   }
 
+  html = await photos(html);
   const body = { html, toc: toc.filter((t) => t.id !== "sik-sorulanlar"), faq };
   await writeFile(path.join(bodyDir, `${raw.slug}.json`), `${JSON.stringify(body, null, 2)}\n`);
   const words = text(html).split(" ").length;
   posts.push({
     slug: raw.slug,
     title: raw.title,
+    ...(raw.seoTitle ? { seoTitle: raw.seoTitle } : {}),
     description: raw.meta,
+    ...(raw.date ? { date: raw.date } : {}),
     words,
     minutes: Math.max(1, Math.round(words / 200)),
     cover: await cover(raw.slug),

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { posts } from "@/data/blog";
 import {
   getNextProject,
   optionSummary,
@@ -274,6 +275,19 @@ export function WorkDetailPage({ lang, project }: { lang: Language; project: Pro
                   ))}
                 </span>
               </SpecRow>
+              {lang === "tr" && project.customOrder && (
+                <SpecRow label="Blogdan">
+                  <span className="grid gap-1">
+                    {posts
+                      .filter((p) => p.category === "Karo")
+                      .map((p) => (
+                        <Link key={p.slug} to={`/blog/${p.slug}` as string} className="link">
+                          {p.title}
+                        </Link>
+                      ))}
+                  </span>
+                </SpecRow>
+              )}
             </dl>
 
             <p className="mt-8">
