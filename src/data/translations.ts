@@ -5,7 +5,7 @@ export const contact = {
   phone: "+90 545 590 25 06",
   whatsapp: "https://wa.me/905455902506",
   instagram: "https://www.instagram.com/100kraft/",
-  studio: "https://100kraft-studio.vercel.app",
+  studio: "https://studio.100kraft.com",
   store: "https://store.100kraft.com",
 };
 
@@ -23,6 +23,7 @@ export const siteContent = {
       atelier: "Hakkımızda",
       blog: "Blog",
       store: "Mağaza",
+      studio: "Stüdyo",
       startProject: "Proje başlat",
       diy: "Kendin Yap",
       menu: "Menü",
@@ -88,6 +89,7 @@ export const siteContent = {
       atelier: "About",
       blog: "Journal",
       store: "Store",
+      studio: "Studio",
       startProject: "Start a project",
       diy: "Make Your Own",
       menu: "Menu",

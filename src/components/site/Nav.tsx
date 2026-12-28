@@ -98,6 +98,9 @@ export function Nav({ lang }: { lang: Language }) {
           >
             {t.store}
           </a>
+          <a href={contact.studio} target="_blank" rel="noopener" className={item}>
+            {t.studio}
+          </a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -144,6 +147,14 @@ export function Nav({ lang }: { lang: Language }) {
               className="display py-2 text-[clamp(2rem,10.5vw,3.5rem)]"
             >
               {t.store}
+            </a>
+            <a
+              href={contact.studio}
+              target="_blank"
+              rel="noopener"
+              className="display py-2 text-[clamp(2rem,10.5vw,3.5rem)]"
+            >
+              {t.studio}
             </a>
           </nav>
           <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg">
