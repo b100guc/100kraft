@@ -168,9 +168,11 @@ export function HeroTileStage({
 
   const meta = TILE_TABLES[model];
   const finishMeta = TILE_FINISHES.find((f) => f.id === finish) ?? TILE_FINISHES[0]!;
+  // On the home page the Y table's cover follows right below, so the hero shows its other angle.
+  const shot = variant === "hero" && model === "y" ? 2 : 0;
   const photo = (
     <Picture
-      image={tileCollections[model === "y" ? "y-koleksiyon" : "h-koleksiyon"][0]!}
+      image={tileCollections[model === "y" ? "y-koleksiyon" : "h-koleksiyon"][shot]!}
       alt={meta.name[lang]}
       sizes={variant === "hero" ? "(min-width: 1024px) 50vw, 100vw" : "100vw"}
       priority
