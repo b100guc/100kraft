@@ -5,6 +5,7 @@ export const contact = {
   phone: "+90 545 590 25 06",
   whatsapp: "https://wa.me/905455902506",
   instagram: "https://www.instagram.com/100kraft/",
+  studio: "https://100kraft-studio.vercel.app",
   store: "https://store.100kraft.com",
 };
 

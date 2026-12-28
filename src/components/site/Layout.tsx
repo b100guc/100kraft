@@ -117,6 +117,9 @@ function Footer({ lang }: { lang: Language }) {
           <a href={contact.instagram} target="_blank" rel="noopener noreferrer" className={link}>
             Instagram
           </a>
+          <a href={contact.studio} target="_blank" rel="noopener" className={link}>
+            100Kraft Studio
+          </a>
         </nav>
         <div className="flex flex-col items-start">
           <a href={`mailto:${contact.email}`} className={link}>
