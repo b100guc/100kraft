@@ -9,7 +9,6 @@ import { Clip } from "@/components/site/Clip";
 import { Elevation } from "@/components/site/Elevation";
 import { HeroTileStage } from "@/components/site/HeroTileStage";
 import { ContactBlock, SiteLayout } from "@/components/site/Layout";
-import { MakingOf } from "@/components/site/MakingOf";
 import { PanelWall } from "@/components/site/PanelWall";
 import { Picture } from "@/components/site/Picture";
 import { priceLine } from "@/components/site/ProjectCard";
@@ -20,7 +19,6 @@ export function HomePage({ lang }: { lang: Language }) {
   return (
     <SiteLayout lang={lang}>
       <Hero lang={lang} />
-      <MakingOf lang={lang} />
       <Tables lang={lang} />
       <PanelWall lang={lang} />
       <Busts lang={lang} />
